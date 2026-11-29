@@ -12,7 +12,8 @@ else
     homebrew_dir="${USER_LOCAL}/homebrew"
 fi
 cert_file="${homebrew_dir}/etc/ca-certificates/cert.pem"
-libarchive_pkgconfig="${homebrew_dir}/opt/libarchive/lib/pkgconfig"
+# keg-only libarchive first, then the prefix-wide .pc directories
+brew_pkg_config_path="${homebrew_dir}/opt/libarchive/lib/pkgconfig:${homebrew_dir}/lib/pkgconfig:${homebrew_dir}/share/pkgconfig"
 
 # The inherited SSL_CERT_FILE may point at a cert.pem that does not exist yet;
 # keep it unset until ca-certificates is installed, or curl exits 77.
@@ -47,12 +48,12 @@ update_bash_plugin_block "homebrew" \
     '/^export HOMEBREW_/d' \
     '/^export PATH=.*homebrew\/bin/d' \
     '/^export SSL_CERT_FILE=.*ca-certificates/d' \
-    '/^export PKG_CONFIG_PATH=.*libarchive/d' \
+    '/PKG_CONFIG_PATH=.*homebrew/d' \
     '/^\[ -z "\${MANPATH-}" \] || export MANPATH=/d' \
     '/^export INFOPATH=.*homebrew/d' <<EOF
 ${brew_shellenv}
 if [ -s "${cert_file}" ]; then export SSL_CERT_FILE="${cert_file}"; fi
-if [ -d "${libarchive_pkgconfig}" ]; then case ":\${PKG_CONFIG_PATH:-}:" in *":${libarchive_pkgconfig}:"*) ;; *) export PKG_CONFIG_PATH="${libarchive_pkgconfig}\${PKG_CONFIG_PATH:+:\$PKG_CONFIG_PATH}" ;; esac; fi
+case ":\${PKG_CONFIG_PATH:-}:" in *":${homebrew_dir}/lib/pkgconfig:"*) ;; *) export PKG_CONFIG_PATH="${brew_pkg_config_path}\${PKG_CONFIG_PATH:+:\$PKG_CONFIG_PATH}" ;; esac
 EOF
 
 # Load the target Homebrew environment directly so inherited HOMEBREW_* / PATH
@@ -86,12 +87,10 @@ if [ "${OS}" = "darwin" ] && [ -f "${brewfile}" ]; then
     brew bundle --file="${brewfile}"
 fi
 
-if [ -d "${libarchive_pkgconfig}" ]; then
-    case ":${PKG_CONFIG_PATH:-}:" in
-        *":${libarchive_pkgconfig}:"*) ;;
-        *) export PKG_CONFIG_PATH="${libarchive_pkgconfig}${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" ;;
-    esac
-fi
+case ":${PKG_CONFIG_PATH:-}:" in
+    *":${homebrew_dir}/lib/pkgconfig:"*) ;;
+    *) export PKG_CONFIG_PATH="${brew_pkg_config_path}${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" ;;
+esac
 
 if [ -d "$(brew --prefix)/share/zsh" ]; then
     chmod -R go-w "$(brew --prefix)/share/zsh"
