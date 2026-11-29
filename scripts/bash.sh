@@ -1,33 +1,42 @@
 #!/bin/bash
+# Install Homebrew Bash and make it the login shell.
+# Idempotent: safe to re-run after brew.sh migrates the Homebrew prefix
+# (e.g. ~/.local/homebrew -> /opt/homebrew); stale entries are replaced.
+set -euo pipefail
 
-# 1. 檢查是否已安裝 Homebrew
 if ! command -v brew &> /dev/null; then
-    echo "錯誤: 未檢測到 Homebrew，請先安裝 Homebrew。"
+    echo "錯誤: 未檢測到 Homebrew, 請先執行 scripts/brew.sh." >&2
     exit 1
 fi
 
-# 2. 安裝最新版 Bash
-echo "正在安裝最新版 Bash..."
-brew install bash
+brew install bash bash-completion@2
 
-# 3. 獲取新版 Bash 的路徑
-NEW_BASH=$(brew --prefix)/bin/bash
-
-# 4. 將新版 Bash 路徑加入 /etc/shells (需要 sudo 權限)
-if ! grep -Fxq "$NEW_BASH" /etc/shells; then
-    echo "將新版 Bash 加入系統信任列表..."
-    echo "$NEW_BASH" | sudo tee -a /etc/shells
+NEW_BASH="$(brew --prefix)/bin/bash"
+if [ ! -x "$NEW_BASH" ]; then
+    echo "錯誤: 安裝後仍找不到 $NEW_BASH" >&2
+    exit 1
 fi
 
-# 5. 切換預設 Shell 為新版 Bash
-echo "正在切換預設 Shell 至 $NEW_BASH..."
-chsh -s "$NEW_BASH"
+# /etc/shells: drop Homebrew bash entries whose binary no longer exists, then add the current one.
+stale_shells="$(grep -E '/homebrew/bin/bash$' /etc/shells | while IFS= read -r s; do [ -x "$s" ] || echo "$s"; done || true)"
+if [ -n "$stale_shells" ]; then
+    echo "移除 /etc/shells 中失效的 Bash 路徑: $stale_shells"
+    tmp_shells="$(mktemp)"
+    grep -vxF "$stale_shells" /etc/shells > "$tmp_shells"
+    sudo cp "$tmp_shells" /etc/shells
+    rm -f "$tmp_shells"
+fi
+if ! grep -Fxq "$NEW_BASH" /etc/shells; then
+    echo "將 $NEW_BASH 加入 /etc/shells..."
+    echo "$NEW_BASH" | sudo tee -a /etc/shells > /dev/null
+fi
 
-echo "=========================================="
-echo "設定完成！請關閉目前的終端機視窗並重新開啟。"
-echo "重新開啟後，請輸入 'bash --version' 確認版本。"
-echo "=========================================="
-
-
-brew install bash-completion@2
-
+# Login shell: switch only when it differs (covers a login shell left on a removed prefix).
+current_shell="$(dscl . -read "$HOME" UserShell | awk '{print $2}')"
+if [ "$current_shell" != "$NEW_BASH" ]; then
+    echo "切換預設 Shell: $current_shell -> $NEW_BASH"
+    chsh -s "$NEW_BASH"
+    echo "請重新開啟終端機, 再重新 apply PM2 ecosystem 讓 task 環境快照更新."
+else
+    echo "預設 Shell 已是 $NEW_BASH"
+fi
