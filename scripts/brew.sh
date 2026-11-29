@@ -103,6 +103,15 @@ if [ "${homebrew_dir}" != "${legacy_homebrew_dir}" ] && [ -e "${legacy_homebrew_
     rm -rf "${legacy_homebrew_dir}"
 fi
 
+if [ "${OS}" = "darwin" ] && command -v terminal-notifier >/dev/null 2>&1; then
+    cat <<'EOF'
+
+Reminder: enable macOS notifications for terminal-notifier:
+  System Settings -> Notifications -> terminal-notifier -> Allow Notifications
+  Verify with: terminal-notifier -title "Test" -message "Notifications enabled"
+EOF
+fi
+
 
 
 

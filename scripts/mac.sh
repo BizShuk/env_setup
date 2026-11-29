@@ -54,3 +54,6 @@ unset _brew_bin _brew_cert _brew_prefix
 "${SCRIPT_DIR}/uv.sh"
 
 echo "macOS bootstrap complete."
+if command -v terminal-notifier >/dev/null 2>&1; then
+    echo "Reminder: enable macOS Notifications for terminal-notifier in System Settings -> Notifications."
+fi
