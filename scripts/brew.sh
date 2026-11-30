@@ -38,15 +38,25 @@ else
     curl -fL "https://github.com/Homebrew/brew/archive/refs/tags/${homebrew_ver}.tar.gz" | tar xz --strip 1 -C "${homebrew_dir}"
 fi
 
-# Append Homebrew bin/sbin to PATH instead of prepending so it never shadows
-# managed toolchains (e.g., ~/.local/go<ver>/bin, ~/bin, nvm) in ~/.bash_plugin.
-brew_shellenv="$(SHELL=/bin/bash "${homebrew_dir}/bin/brew" shellenv | sed "s|export PATH=\"${homebrew_dir}/bin:${homebrew_dir}/sbin\${PATH+:\\\$PATH}\"|export PATH=\"\${PATH:+\$PATH:}${homebrew_dir}/bin:${homebrew_dir}/sbin\"|")"
+# Homebrew bin/sbin is appended, never prepended, so custom installs under ~/
+# (~/bin, ~/.local/bin, ~/.local/go<ver>/bin, nvm, venv) always win.
+# Written explicitly: `brew shellenv` prints nothing when the inherited env
+# already has Homebrew, and its PATH line prepends.
+brew_shellenv="$(cat <<SHELLENV
+export HOMEBREW_PREFIX="${homebrew_dir}"
+export HOMEBREW_CELLAR="${homebrew_dir}/Cellar"
+export HOMEBREW_REPOSITORY="${homebrew_dir}"
+case ":\${PATH}:" in *":${homebrew_dir}/bin:"*) ;; *) export PATH="\${PATH:+\$PATH:}${homebrew_dir}/bin:${homebrew_dir}/sbin" ;; esac
+export INFOPATH="${homebrew_dir}/share/info:\${INFOPATH:-}"
+SHELLENV
+)"
 
 update_bash_plugin_block "homebrew" \
     '/^# Homebrew$/d' \
     '/^# Homwbrew$/d' \
     '/^export HOMEBREW_/d' \
     '/^export PATH=.*homebrew\/bin/d' \
+    '/^case .*homebrew\/bin/d' \
     '/^export SSL_CERT_FILE=.*ca-certificates/d' \
     '/PKG_CONFIG_PATH=.*homebrew/d' \
     '/^\[ -z "\${MANPATH-}" \] || export MANPATH=/d' \

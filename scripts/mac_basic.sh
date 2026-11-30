@@ -25,7 +25,7 @@ brew install curl wget jq
 update_bash_plugin_block "curl" \
     '/^# \[curl\]$/d' \
     '/^export PATH=.*\/curl\/bin/d' <<EOF
-export PATH="$(brew --prefix curl)/bin:\${PATH}"
+export PATH="\${PATH}:$(brew --prefix curl)/bin"
 EOF
 
 echo "Basic CLI utilities installed successfully."
