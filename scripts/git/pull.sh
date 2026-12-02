@@ -25,8 +25,13 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
         skipped=$((skipped + 1)); continue
     fi
 
+    # fetch + merge --ff-only @{upstream} instead of `git pull --ff-only`:
+    # pull reads .git/FETCH_HEAD, which a concurrent fetch in the same repo
+    # (IDE / agent) can rewrite with >1 merge candidate -> "Cannot rebase
+    # onto multiple branches." (git 2.54 checks pull.rebase before --ff-only).
+    # Merging the upstream ref directly does not depend on FETCH_HEAD.
     before=$(git -C "$dir" rev-parse HEAD)
-    if ! out=$(git -C "$dir" pull --ff-only --quiet 2>&1); then
+    if ! out=$( { git -C "$dir" fetch --quiet && git -C "$dir" merge --ff-only --quiet '@{upstream}'; } 2>&1); then
         echo "FAIL    $dir: ${out//$'\n'/ }"; failed=$((failed + 1)); continue
     fi
     after=$(git -C "$dir" rev-parse HEAD)
