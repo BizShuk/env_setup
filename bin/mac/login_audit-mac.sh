@@ -55,7 +55,7 @@ run_cmd "last | head -50"
 
 # 3. 只列出遠端登入 (SSH)
 header "3. 遠端 SSH 登入紀錄 (Remote SSH Logins)"
-SSH_LOGINS=$(last | grep -v "^wtmp\|^reboot\|^shutdown\|console\|ttyv" | grep "\." | head -20)
+SSH_LOGINS=$(last | grep -v "^wtmp\|^reboot\|^shutdown\|console\|ttyv" | grep "\." | head -20 || true)
 if [ -z "$SSH_LOGINS" ]; then
   log "✅ 無遠端 SSH 登入紀錄"
 else
@@ -73,7 +73,7 @@ run_cmd "last shutdown | head -10"
 # 5. 失敗的登入嘗試 (近 7 天)
 header "5. 失敗的登入嘗試 - 近 7 天 (Failed Login Attempts - Last 7 Days)"
 log "正在查詢系統日誌，可能需要幾秒..."
-FAILED=$(log show --predicate 'eventMessage contains "Failed password" OR eventMessage contains "Invalid user" OR eventMessage contains "authentication error"' --last 7d 2>/dev/null | grep -v "^Filtering" | head -30)
+FAILED=$(log show --predicate 'eventMessage contains "Failed password" OR eventMessage contains "Invalid user" OR eventMessage contains "authentication error"' --last 7d 2>/dev/null | grep -v "^Filtering" | head -30 || true)
 if [ -z "$FAILED" ]; then
   log "✅ 近 7 天無失敗登入嘗試"
 else
@@ -83,7 +83,7 @@ fi
 
 # 6. sudo 使用紀錄 (近 24 小時)
 header "6. sudo 權限提升紀錄 - 近 24 小時 (sudo Usage - Last 24 Hours)"
-SUDO_LOG=$(log show --predicate 'eventMessage contains "sudo"' --last 24h 2>/dev/null | grep -v "^Filtering" | head -20)
+SUDO_LOG=$(log show --predicate 'eventMessage contains "sudo"' --last 24h 2>/dev/null | grep -v "^Filtering" | head -20 || true)
 if [ -z "$SUDO_LOG" ]; then
   log "近 24 小時無 sudo 使用紀錄"
 else
@@ -98,7 +98,7 @@ run_cmd "log show --predicate 'eventMessage contains \"screensaver\" OR eventMes
 header "8. 🔍 異常偵測摘要 (Anomaly Detection Summary)"
 
 # 統計不同 IP 的 SSH 嘗試
-UNIQUE_IPS=$(last | grep "\." | awk '{print $3}' | sort -u | grep -v "^$")
+UNIQUE_IPS=$(last | grep "\." | awk '{print $3}' | sort -u | grep -v "^$" || true)
 if [ -n "$UNIQUE_IPS" ]; then
   log "⚠️  曾有遠端連線來自以下 IP："
   run_cmd "last | grep '\.' | awk '{print \$3}' | sort -u | grep -v '^$'"
@@ -111,7 +111,7 @@ log "\n深夜登入檢查（凌晨 0-6 點）："
 LATE_LOGINS=$(last | grep -E " [0-2][0-9]:[0-9][0-9]" | awk '{
   split($7, t, ":")
   if (t[1]+0 >= 0 && t[1]+0 <= 5) print $0
-}' | head -10)
+}' | head -10 || true)
 if [ -n "$LATE_LOGINS" ]; then
   log "⚠️  發現深夜登入（凌晨 0-6 點）："
   run_cmd "last | grep -E ' [0-2][0-9]:[0-9][0-9]' | awk '{ split(\$7, t, \":\"); if (t[1]+0 >= 0 && t[1]+0 <= 5) print \$0 }' | head -10"

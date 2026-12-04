@@ -117,10 +117,10 @@ scan_dir() {
     size=$(du -h "$plist" 2>/dev/null | cut -f1)
 
     # 取出 plist 裡的關鍵欄位
-    program=$(defaults read "$plist" ProgramArguments 2>/dev/null | tr -d '\n ()' | head -c 100)
-    run_at_load=$(defaults read "$plist" RunAtLoad 2>/dev/null)
-    keep_alive=$(defaults read "$plist" KeepAlive 2>/dev/null)
-    disabled=$(defaults read "$plist" Disabled 2>/dev/null)
+    program=$(defaults read "$plist" ProgramArguments 2>/dev/null | tr -d '\n ()' | head -c 100 || true)
+    run_at_load=$(defaults read "$plist" RunAtLoad 2>/dev/null || true)
+    keep_alive=$(defaults read "$plist" KeepAlive 2>/dev/null || true)
+    disabled=$(defaults read "$plist" Disabled 2>/dev/null || true)
 
     # 判斷是否可疑
     flags=""
@@ -175,7 +175,7 @@ plist_out=$(for dir in \
   "$HOME/Library/LaunchAgents" \
   "/Library/LaunchAgents" \
   "/Library/LaunchDaemons"; do
-  find "$dir" -name "*.plist" -newer "$(date -v-30d +%Y%m%d 2>/dev/null || date -d '30 days ago' +%Y%m%d 2>/dev/null || echo '20260501')" 2>/dev/null \
+  find "$dir" -name "*.plist" -mtime -30 2>/dev/null \
     | while read f; do
         echo "  $(stat -f "%Sm  %N" -t "%Y-%m-%d" "$f" 2>/dev/null)"
       done
