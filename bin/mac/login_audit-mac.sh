@@ -73,26 +73,26 @@ run_cmd "last shutdown | head -10"
 # 5. 失敗的登入嘗試 (近 7 天)
 header "5. 失敗的登入嘗試 - 近 7 天 (Failed Login Attempts - Last 7 Days)"
 log "正在查詢系統日誌，可能需要幾秒..."
-FAILED=$(log show --predicate 'eventMessage contains "Failed password" OR eventMessage contains "Invalid user" OR eventMessage contains "authentication error"' --last 7d 2>/dev/null | grep -v "^Filtering" | head -30 || true)
+FAILED=$(/usr/bin/log show --predicate 'eventMessage contains "Failed password" OR eventMessage contains "Invalid user" OR eventMessage contains "authentication error"' --last 7d 2>/dev/null | grep -v "^Filtering" | head -30 || true)
 if [ -z "$FAILED" ]; then
   log "✅ 近 7 天無失敗登入嘗試"
 else
   log "⚠️  發現失敗登入嘗試："
-  run_cmd "log show --predicate 'eventMessage contains \"Failed password\" OR eventMessage contains \"Invalid user\" OR eventMessage contains \"authentication error\"' --last 7d 2>/dev/null | grep -v '^Filtering' | head -30"
+  run_cmd "/usr/bin/log show --predicate 'eventMessage contains \"Failed password\" OR eventMessage contains \"Invalid user\" OR eventMessage contains \"authentication error\"' --last 7d 2>/dev/null | grep -v '^Filtering' | head -30"
 fi
 
 # 6. sudo 使用紀錄 (近 24 小時)
 header "6. sudo 權限提升紀錄 - 近 24 小時 (sudo Usage - Last 24 Hours)"
-SUDO_LOG=$(log show --predicate 'eventMessage contains "sudo"' --last 24h 2>/dev/null | grep -v "^Filtering" | head -20 || true)
+SUDO_LOG=$(/usr/bin/log show --predicate 'eventMessage contains "sudo"' --last 24h 2>/dev/null | grep -v "^Filtering" | head -20 || true)
 if [ -z "$SUDO_LOG" ]; then
   log "近 24 小時無 sudo 使用紀錄"
 else
-  run_cmd "log show --predicate 'eventMessage contains \"sudo\"' --last 24h 2>/dev/null | grep -v '^Filtering' | head -20"
+  run_cmd "/usr/bin/log show --predicate 'eventMessage contains \"sudo\"' --last 24h 2>/dev/null | grep -v '^Filtering' | head -20"
 fi
 
 # 7. 螢幕解鎖/鎖定紀錄 (近 24 小時)
 header "7. 螢幕解鎖/鎖定紀錄 - 近 24 小時 (Screen Lock/Unlock - Last 24 Hours)"
-run_cmd "log show --predicate 'eventMessage contains \"screensaver\" OR eventMessage contains \"unlocked\" OR eventMessage contains \"locked\"' --last 24h 2>/dev/null | grep -v '^Filtering' | tail -20"
+run_cmd "/usr/bin/log show --predicate 'eventMessage contains \"screensaver\" OR eventMessage contains \"unlocked\" OR eventMessage contains \"locked\"' --last 24h 2>/dev/null | grep -v '^Filtering' | tail -20"
 
 # 8. 異常偵測
 header "8. 🔍 異常偵測摘要 (Anomaly Detection Summary)"
@@ -109,12 +109,12 @@ fi
 # 非正常時間登入 (午夜 00:00 - 06:00)
 log "\n深夜登入檢查（凌晨 0-6 點）："
 LATE_LOGINS=$(last | grep -E " [0-2][0-9]:[0-9][0-9]" | awk '{
-  split($7, t, ":")
+  split($6, t, ":")
   if (t[1]+0 >= 0 && t[1]+0 <= 5) print $0
 }' | head -10 || true)
 if [ -n "$LATE_LOGINS" ]; then
   log "⚠️  發現深夜登入（凌晨 0-6 點）："
-  run_cmd "last | grep -E ' [0-2][0-9]:[0-9][0-9]' | awk '{ split(\$7, t, \":\"); if (t[1]+0 >= 0 && t[1]+0 <= 5) print \$0 }' | head -10"
+  run_cmd "last | grep -E ' [0-2][0-9]:[0-9][0-9]' | awk '{ split(\$6, t, \":\"); if (t[1]+0 >= 0 && t[1]+0 <= 5) print \$0 }' | head -10"
 else
   log "✅ 無深夜異常登入"
 fi
