@@ -76,8 +76,8 @@ declare -a SYMLINKS=(
 
     # User home directory configurations
     "${HOME}/.bash_plugin:${REPO_DIR}/tmp/.bash_plugin"
-    "${HOME}/.config:${REPO_DIR}/tmp/.config"
     "${HOME}/.config/env_setup:${REPO_DIR}/tmp/env_setup"
+    "${HOME}/.config/env_setup:${REPO_DIR}/tmp/config"
     "${HOME}/.gemini:${REPO_DIR}/tmp/.gemini"
     "${HOME}/.screenrc:${REPO_DIR}/tmp/.screenrc"
     "${HOME}/.ssh:${REPO_DIR}/tmp/.ssh"
