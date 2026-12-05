@@ -16,8 +16,6 @@ TOOLS=(
     bizshuk/mdserver
     bizshuk/vdl
     bizshuk/gx
-    bizshuk/img
-    bizshuk/inf
 )
 
 command -v go >/dev/null || {
@@ -33,8 +31,20 @@ for tool in "${TOOLS[@]}"; do
     fi
 done
 
+printf '==> CGO_ENABLED=1 go install github.com/bizshuk/img@master\n'
+if ! CGO_ENABLED=1 go install "github.com/bizshuk/img@master"; then
+    failed+=("bizshuk/img")
+fi
+
+inf_dir="${HOME}/projects/platform/inf"
+printf '==> %s: git pull && go install .\n' "$inf_dir"
+if ! (cd "$inf_dir" && git pull && go install .); then
+    failed+=("bizshuk/inf")
+fi
+
+total=$(( ${#TOOLS[@]} + 2 ))
 printf '\ninstalled %d/%d tools into %s\n' \
-    "$(( ${#TOOLS[@]} - ${#failed[@]} ))" "${#TOOLS[@]}" \
+    "$(( total - ${#failed[@]} ))" "$total" \
     "$(go env GOBIN | grep . || printf '%s/bin' "$(go env GOPATH)")"
 if (( ${#failed[@]} > 0 )); then
     printf 'failed: %s\n' "${failed[*]}" >&2
