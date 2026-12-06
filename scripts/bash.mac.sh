@@ -4,8 +4,18 @@
 # (e.g. ~/.local/homebrew -> /opt/homebrew); stale entries are replaced.
 set -euo pipefail
 
+source "$(dirname "$0")/settings.sh"
+# shellcheck source=./_lib_brew.sh
+source "$(dirname "$0")/_lib_brew.sh"
+
+if [ "$(uname -s)" != "Darwin" ]; then
+    echo "Notice: bash.mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
+    exit 0
+fi
+
+ensure_brew_in_path
 if ! command -v brew &> /dev/null; then
-    echo "錯誤: 未檢測到 Homebrew, 請先執行 scripts/brew.sh." >&2
+    echo "錯誤: 未檢測到 Homebrew, 請先執行 scripts/brew.mac.sh." >&2
     exit 1
 fi
 

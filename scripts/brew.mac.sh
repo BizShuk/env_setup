@@ -5,6 +5,11 @@ source "$(dirname "$0")/settings.sh"
 # shellcheck source=./_lib_bash_plugin.sh
 source "$(dirname "$0")/_lib_bash_plugin.sh"
 
+if [ "$(uname -s)" != "Darwin" ]; then
+    echo "Notice: brew.mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
+    exit 0
+fi
+
 homebrew_ver="5.0.3"
 if [ "${OS}" = "darwin" ] && [ "${CPU_ARCH}" = "arm64" ]; then
     homebrew_dir="/opt/homebrew"

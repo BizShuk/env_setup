@@ -10,13 +10,13 @@
 
 `領域流程 (Domain Flow):`
 
-1. 使用者在新機器 clone repo 並執行 `./scripts/mac.sh` (或 `./scripts/ubuntu.sh`)。
-2. `mac.sh` 內部 `source settings.sh`，再依序呼叫 `bash_env_setup.sh`、`brew.sh`、`go.sh`，並補上 `curl / wget / jq` 與 `uv` (Python toolchain installer)。
-3. `brew.sh` 安裝指定版本 Homebrew 並輸出 `~/.bash_plugin`；`go.sh` 下載 `go1.26.11` tarball 解到 `~/.local/`，同時把 `go` 軟連結到 `~/bin/`。
+1. 使用者在新機器 clone repo 並執行 `pnpm run install`（依 OS 分派 `install:mac` / `install:ubuntu`，依序執行 `install:<package>`）或 `./scripts/mac.sh` / `./scripts/ubuntu.sh`。
+2. `mac.sh` 內部 `source settings.sh`，再依序呼叫 `bash_env_setup.sh`、`brew.mac.sh`、`basic.mac.sh`、`go.sh`、`uv.sh`。
+3. `brew.mac.sh` 安裝指定版本 Homebrew 並輸出 `~/.bash_plugin`；`go.sh` 下載 `go1.26.11` tarball 解到 `~/.local/`，同時把 `go` 軟連結到 `~/bin/`。
 
 `核心實體 (Key Entities):` `安裝腳本 (Install Script)`, `Homebrew`, `Go Toolchain`, `Brewfile`
 
-`相關處理器 (Related Handlers):` [scripts/mac.sh](scripts/mac.sh), [scripts/ubuntu.sh](scripts/ubuntu.sh), [scripts/brew.sh](scripts/brew.sh), [scripts/go.sh](scripts/go.sh), [scripts/bash_env_setup.sh](scripts/bash_env_setup.sh)
+`相關處理器 (Related Handlers):` [scripts/mac.sh](scripts/mac.sh), [scripts/ubuntu.sh](scripts/ubuntu.sh), [scripts/brew.mac.sh](scripts/brew.mac.sh), [scripts/go.sh](scripts/go.sh), [scripts/bash_env_setup.sh](scripts/bash_env_setup.sh)
 
 ---
 
@@ -70,18 +70,18 @@
 
 ### 開發環境清單同步 (Development Manifest Sync)
 
-`scripts/dump/` 將目前機器的 Homebrew 與 IDE extension 狀態寫回 repo 內的 canonical manifests：`mac.sh` 更新 `scripts/Brewfile`；`vscode.sh` 與 `antigravity.sh` 分別更新 `bin/vscode/*_extension_list.txt`。`scripts/install/` 則依 tracked manifest 安裝對應 IDE 的 extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run run:install:*` 提供統一任務入口。
+`scripts/dump/` 將目前機器的 Homebrew 與 IDE extension 狀態寫回 repo 內的 canonical manifests：`mac.sh` 更新 `scripts/Brewfile`；`vscode.sh` 與 `antigravity.sh` 分別更新 `bin/vscode/*_extension_list.txt`。`scripts/install/` 則依 tracked manifest 安裝對應 IDE 的 extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` / `pnpm run install:antigravity` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
 1. 使用者在 repo 內執行 `pnpm run run:dump:mac`、`pnpm run run:dump:vscode` 或 `pnpm run run:dump:antigravity` (或直接執行 `scripts/dump/*.sh`)。
 2. 腳本先驗證 repo root 與必要 CLI，再執行 `brew bundle dump` 或 `<ide> --list-extensions`。
 3. IDE manifests 會排序、去重並以原子覆寫方式寫入，external command 失敗時保留舊檔。
-4. 使用者執行 `pnpm run run:install:vscode` 或 `pnpm run run:install:antigravity` (或直接執行 `scripts/install/*.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
+4. 使用者執行 `pnpm run install:vscode` 或 `pnpm run install:antigravity` (或直接執行 `scripts/install/*.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
 
 `核心實體 (Key Entities):` `Mac Manifest`, `IDE Extension Manifest`, `Extension Sync`, `Repository Root`
 
-`相關處理器 (Related Handlers):` [scripts/dump/mac.sh](scripts/dump/mac.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/dump/antigravity.sh](scripts/dump/antigravity.sh), [scripts/install/vscode.sh](scripts/install/vscode.sh), [scripts/install/antigravity.sh](scripts/install/antigravity.sh), `pnpm run run:dump:*`, `pnpm run run:install:*`
+`相關處理器 (Related Handlers):` [scripts/dump/mac.sh](scripts/dump/mac.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/dump/antigravity.sh](scripts/dump/antigravity.sh), [scripts/install/vscode.sh](scripts/install/vscode.sh), [scripts/install/antigravity.sh](scripts/install/antigravity.sh), `pnpm run run:dump:*`, `pnpm run install:*`
 
 ---
 
@@ -205,10 +205,14 @@ flowchart TD
 
 ### 1. 機器初始化
 ```bash
-# macOS
-./scripts/mac.sh
+# 依當前 OS 自動執行 install:mac / install:ubuntu（依相依順序安裝各 package）
+pnpm run install
 
-# Ubuntu
+# 單獨執行特定 package
+pnpm run install:go
+
+# 或直接執行 bootstrap 腳本（macOS / Ubuntu）
+./scripts/mac.sh
 ./scripts/ubuntu.sh
 ```
 
@@ -239,8 +243,8 @@ pnpm run run:system:disk-verify -- /Volumes/backup
 pnpm run run:dump:mac
 pnpm run run:dump:vscode
 pnpm run run:dump:antigravity
-pnpm run run:install:vscode
-pnpm run run:install:antigravity
+pnpm run install:vscode
+pnpm run install:antigravity
 
 # 直接執行腳本
 ./scripts/dump/mac.sh

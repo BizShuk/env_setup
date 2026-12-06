@@ -1,9 +1,18 @@
 #!/bin/bash
 set -euo pipefail
 
-. "$(dirname "$0")/settings.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/settings.sh"
 # shellcheck source=./_lib_bash_plugin.sh
-. "$(dirname "$0")/_lib_bash_plugin.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/_lib_bash_plugin.sh"
+# shellcheck source=./_lib_brew.sh
+. "$(dirname "${BASH_SOURCE[0]}")/_lib_brew.sh"
+
+if [ "$(uname -s)" != "Darwin" ]; then
+    echo "Notice: ctags.mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
+    exit 0
+fi
+
+ensure_brew_in_path
 
 # ctags 5.8 vendored 來源 (pkg/ctags-5.8) 已於 2026-07-09 結構清理時
 # 改為 git submodule (見 .gitmodules), 改用 Homebrew 安裝 universal-ctags。

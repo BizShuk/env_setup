@@ -71,6 +71,8 @@ EOF
 [ -L "$USER_BIN"/go ] && echo "go has already installed , now switch to $GO_FULLVER"
 
 ln -sf "$GO_ROOT"/bin/go "$USER_BIN"/go
+export PATH="${GO_ROOT}/bin:${USER_BIN}:${PATH}"
+export GOPATH="${GO_PATH}"
 
 
 

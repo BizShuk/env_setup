@@ -4,22 +4,20 @@ This directory contains scripts for installing and configuring various developme
 
 ## OS Setup
 
-- **`mac_setup.sh`**: Main setup script for macOS environments.
-- **`ubuntu_setup.sh`**: Main setup script for Ubuntu Linux environments.
+- **`mac.sh`**: Main setup script for macOS environments.
+- **`ubuntu.sh`**: Main setup script for Ubuntu Linux environments.
+- **`*.mac.sh`** (`brew.mac.sh`, `basic.mac.sh`, `bash.mac.sh`, `ctags.mac.sh`, `openssl.mac.sh`, `ollama.mac.sh`): macOS-specific package installation scripts.
+- **`*.ubuntu.sh`** (`apt.ubuntu.sh`, `locale.ubuntu.sh`, `timezone.ubuntu.sh`, `user.ubuntu.sh`, `git.ubuntu.sh`, `openssl.ubuntu.sh`, `webmin.ubuntu.sh`): Ubuntu-specific package installation scripts.
 
 ## Tool-specific Setup
 
 - **`bash_env_setup.sh`**: Configures the bash environment and aliases.
-- **`go_setup.sh`**: Installs and configures the Go programming language.
-- **`vim_setup.sh`**: Configures Vim with preferred settings.
-- **`kubectl_mac_setup.sh`**: Sets up `kubectl` for Kubernetes management on macOS.
-- **`git_setup.sh`** & **`git-secret.sh`**: Configures Git and `git-secret` for sensitive data management.
-- **`ctags_setup.sh`**: Installs and configures Ctags.
-- **`astyle_setup.sh`**: Sets up Artistic Style for code formatting.
-- **`dnsmasq_setup.sh`**: Configures Dnsmasq for local DNS management.
-- **`openssl_mac_setup.sh`**: OpenSSL configuration for macOS.
-- **`pkg-config_setup.sh`**: Sets up `pkg-config`.
-- **`libgit2_setup.sh`**: Installs `libgit2`.
+- **`go.sh`**: Installs and configures the Go programming language.
+- **`nodejs.sh`** / **`nodejs_nvm.sh`** / **`pnpm.sh`**: Installs Node.js via nvm and standalone pnpm.
+- **`uv.sh`**: Installs Astral `uv` Python toolchain.
+- **`vim.sh`**: Configures Vim with preferred settings.
+- **`git-secret.sh`**: Configures `git-secret` for sensitive data management.
+- **`default_tools.sh`**: Installs default BizShuk Go CLIs.
 
 ## Other
 

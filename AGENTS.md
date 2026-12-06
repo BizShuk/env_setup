@@ -10,7 +10,6 @@
 ├── README.todo                    # 待辦 + 已完成 Archive
 ├── AGENTS.md
 ├── GEMINI.md -> CLAUDE.md
-├── setup.sh                       # 互動式初始化 wizard (personal info / bash env / tools)
 ├── run.sh                         # 唯一 symlink 入口 + IDE profile 套用
 ├── ecosystem.config.js            # pm2 cron 任務
 ├── package.json                   # 唯一任務清單 (lint / test / clean / ci)
@@ -61,20 +60,21 @@
 ├── scripts/                       # OS / tool installer 與純 Shell 領域工具
 │   ├── check_prereq.sh            # 前置條件檢查 (bash env、Node / pnpm CLI、套件庫)
 │   ├── _lib_bash_plugin.sh        # .bash_plugin idempotent 區塊替換共用函式
+│   ├── _lib_brew.sh               # macOS Homebrew PATH 載入共用函式
 │   ├── mac.sh / ubuntu.sh         # macOS / Ubuntu 全套 bootstrap 編排腳本
-│   ├── mac_basic.sh / uv.sh       # macOS 基礎工具 (curl/wget/jq) 與 Python uv
-│   ├── ubuntu_apt.sh / ubuntu_locale.sh / ubuntu_timezone.sh / ubuntu_user.sh
+│   ├── basic.mac.sh / uv.sh       # macOS 基礎工具 (curl/wget/jq) 與 Python uv
+│   ├── apt.ubuntu.sh / locale.ubuntu.sh / timezone.ubuntu.sh / user.ubuntu.sh
 │   ├── bash_env_setup.sh          # dotfile 軟連結入口
-│   ├── bash.sh / settings.sh      # scripts 內部 settings
-│   ├── brew.sh                    # Homebrew 5.0.3 安裝
+│   ├── bash.mac.sh / settings.sh  # scripts 內部 settings
+│   ├── brew.mac.sh                # Homebrew 5.0.3 安裝
 │   ├── go.sh                      # Go 1.26.11 + golangci-lint
 │   ├── nodejs.sh / nodejs_nvm.sh / pnpm.sh / nodejs.md
-│   ├── ollama.sh                  # Ollama LLM 安裝與環境變數 (5m keep-alive, 1 model)
-│   ├── openssl_setup.sh / openssl_mac_setup.sh / openssl.cnf / openssl.md
-│   ├── ctags_setup.sh
-│   ├── git-secret.sh / git.sh / git.md
+│   ├── ollama.mac.sh              # Ollama LLM 安裝與環境變數 (5m keep-alive, 1 model)
+│   ├── openssl.ubuntu.sh / openssl.mac.sh / openssl.cnf / openssl.md
+│   ├── ctags.mac.sh
+│   ├── git-secret.sh / git.ubuntu.sh / git.md
 │   ├── vim.sh / vim.md
-│   ├── webmin.sh
+│   ├── webmin.ubuntu.sh
 │   ├── test_bash_plugin.sh        # .bash_plugin 區塊替換單元測試
 │   ├── test_docker_install.sh     # Docker 容器隔離安裝與命令驗證測試
 │   ├── Brewfile
@@ -136,7 +136,7 @@
 - Task Runner: `package.json` + `pnpm` (管理 lint / test / clean / ci 與領域任務進入點)
 - Scheduler: `pm2` (`ecosystem.config.js` 集中管理定時稽核與系統探測)
 - Key dependencies:
-    - `homebrew 5.0.3` (`scripts/brew.sh`)
+    - `homebrew 5.0.3` (`scripts/brew.mac.sh`)
     - `go 1.26.11` (`scripts/go.sh`)
     - `node v24.11.1` via nvm (`scripts/nodejs_nvm.sh`) + `pnpm 12.4.1` (`scripts/pnpm.sh`)
     - `traceroute` / `nmap` (網路掃描前置)
@@ -147,7 +147,7 @@
 
 ## 關鍵決策 (Key Decisions)
 
-- **`~/.bash_plugin` 寫入全面落實 idempotent 區塊替換**：所有安裝腳本 (`brew.sh`, `go.sh`, `nodejs_nvm.sh`, `pnpm.sh`, `openssl_mac_setup.sh`, `mac.sh`, `ctags_setup.sh`, `ollama.sh`) 統一透過 `scripts/_lib_bash_plugin.sh` 的 `update_bash_plugin_block` 管理。設定以 `# >>> env_setup <component> >>>` / `# <<< env_setup <component> <<<` marker 包夾，重跑時先刪除舊區塊與歷史未標記行再以原子方式覆寫，避免重複追加造成 PATH 膨脹與版本衝突。
+- **`~/.bash_plugin` 寫入全面落實 idempotent 區塊替換**：所有安裝腳本 (`brew.mac.sh`, `go.sh`, `nodejs_nvm.sh`, `pnpm.sh`, `openssl.mac.sh`, `mac.sh`, `ctags.mac.sh`, `ollama.mac.sh`) 統一透過 `scripts/_lib_bash_plugin.sh` 的 `update_bash_plugin_block` 管理。設定以 `# >>> env_setup <component> >>>` / `# <<< env_setup <component> <<<` marker 包夾，重跑時先刪除舊區塊與歷史未標記行再以原子方式覆寫，避免重複追加造成 PATH 膨脹與版本衝突。
 - **`bin/bash/settings.sh` 為唯一環境變數入口**：所有腳本 `source settings.sh` 取得 `USER_BIN`、`REPO_DIR`、`REPO_SCRIPTS`、`OS`、`ARCH`、`KERNEL_NAME` 等；個人敏感值 (`passwd`/`email`/`token`) 改由 `~/.config/env_setup/settings.private.sh` 提供 (git-ignored)。
 - **`~/bin` symlink 到 `bin/`**：在 `settings.sh` 內 `[ ! -e "$USER_BIN" ] && ln -s "$USER_PROJECT/env_setup/bin" "$USER_BIN"`，新工具直接落入 `bin/<area>/<tool>` 即可被 `PATH` 找到。
 - **IDE profile 由 `run.sh` 依 OS 雙綁**：同時把 `bin/vscode/{settings,keybindings,snippets}` 連結到 VSCode (`Code/User`) 與 Antigravity IDE 的 `User/` 目錄。
@@ -168,18 +168,18 @@
 
 | 業務領域 (Domain)                                 | 套件/模組 (Package/Module)                                                                                                | 進入點 (Entry Point)                                                             |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 機器初始化與開發工具安裝 (Machine Bootstrap & Tooling Install) | `scripts/`, `bin/bash/settings.sh`                                                                                        | `./scripts/mac.sh`, `./scripts/ubuntu.sh`, `./scripts/go.sh`                     |
+| 機器初始化與開發工具安裝 (Machine Bootstrap & Tooling Install) | `scripts/`, `bin/bash/settings.sh`                                                                                        | `pnpm run install`, `pnpm run install:<os>`, `pnpm run install:<package>`, `./scripts/mac.sh`, `./scripts/ubuntu.sh` |
 | 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap) | `run.sh`, `bin/bash/`, `bin/vscode/`                                                                                      | `./run.sh` (含 `link_ide_config()` 函式)                                         |
 | 硬體與系統狀態偵測 (Hardware & System Probe)      | `scripts/system/`                                                                                                         | `pnpm run run:system:show`, `pnpm run run:system:<information>`, `pnpm run run:system:disk-verify`；純腳本：`scripts/system/*.sh` |
 | 開發環境清單同步 (Development Manifest Sync)      | `scripts/dump/`, `scripts/Brewfile`, `bin/vscode/*_extension_list.txt`                                                     | `pnpm run run:dump:mac`, `pnpm run run:dump:vscode`, `pnpm run run:dump:antigravity`；純腳本：`scripts/dump/*.sh` |
-| IDE 擴充套件同步 (IDE Extension Sync)             | `scripts/install/`, `bin/vscode/*_extension_list.txt`                                                                     | `pnpm run run:install:vscode`, `pnpm run run:install:antigravity`；純腳本：`scripts/install/*.sh` |
+| IDE 擴充套件同步 (IDE Extension Sync)             | `scripts/install/`, `bin/vscode/*_extension_list.txt`                                                                     | `pnpm run install:vscode`, `pnpm run install:antigravity`；純腳本：`scripts/install/*.sh` |
 | macOS 設定備份 (macOS Defaults Backup)            | `scripts/backup/`                                                                                                         | `pnpm run run:backup`, `pnpm run run:backup:list`, `pnpm run run:backup:import`, `pnpm run run:backup:init`；純腳本：`scripts/backup/*.sh` |
 | macOS Codex 移除 (macOS Codex Uninstall)          | `scripts/uninstall/`                                                                                                      | `pnpm run run:uninstall:codex`；純腳本：`scripts/uninstall/codex.sh`               |
 | macOS 系統稽核與清理 (macOS Audit & Cleanup)      | `scripts/cleanup/`, `bin/mac/*_audit-mac.sh`                                                                              | `pnpm run run:cleanup`, `pnpm run run:cleanup:<target>`；純腳本：`scripts/cleanup/*.sh` |
 | 網路拓撲與設備掃描 (Network Topology & Device Scan) | `scripts/network/`                                                                                                        | `pnpm run run:network:lanroute`, `pnpm run run:network:lanhosts`, `pnpm run run:network:hostinfo`, `pnpm run run:network:web`；純腳本：`scripts/network/*` |
 | 裝置層 I/O 探測 (Device I/O Probe)                | `scripts/io/`                                                                                                             | `pnpm run run:io:probe`, `pnpm run run:io:bench`；純腳本：`scripts/io/*.sh`         |
 | 開發者輔助工具 (Developer Helpers)                | `bin/` 根目錄 + `bin/bash/.bash_aliases`                                                                                  | 任意 `bin/<tool>` (因 `~/bin` 已 symlink)                                        |
-| 本機 LLM 安裝 (Local LLM Install)                 | `scripts/ollama.sh` (常駐 daemon 由 `~/projects/platform/inf/hosts/mac-server/ecosystem.config.js` 擁有)                  | `pnpm run run:ollama`, `pnpm run run:mac:ollama`                                 |
+| 本機 LLM 安裝 (Local LLM Install)                 | `scripts/ollama.mac.sh` (常駐 daemon 由 `~/projects/platform/inf/hosts/mac-server/ecosystem.config.js` 擁有)              | `pnpm run install:ollama`                                                        |
 | 觀測排程與稽核報告 (Observability Cron & Audit Reports) | `ecosystem.config.js` + `bin/mac/*_audit-mac.sh`                                                                          | `pm2 apply`                                                  |
 
 ## 開發指南 (Development Guide)
@@ -229,7 +229,9 @@
 
 ## 慣例 (Conventions)
 
-- Shell 腳本命名 (Naming)：
+- 腳本命名 (Naming)：
+    - OS 專屬安裝腳本統一加 `.<os>` 後綴 (於副檔名前，如 `brew.mac.sh`、`apt.ubuntu.sh`、`openssl.mac.sh`、`openssl.ubuntu.sh`)；跨平台安裝腳本維持無 OS 後綴 (`go.sh`、`nodejs.sh`、`pnpm.sh`、`uv.sh`、`vim.sh`、`git-secret.sh`)
+    - `package.json` 的 `install` 依當前 OS 執行 `install:mac` 或 `install:ubuntu`，各自依相依順序循序呼叫 `install:<package>` (如 `install:go`)
     - 系統資訊探測統一置於 `scripts/system/<information>.sh` 與 `scripts/system/show.sh`
     - 網路掃描統一置於 `scripts/network/lanroute`、`scripts/network/lanhosts` 與 `scripts/network/hostinfo`
     - macOS 腳本 `bin/mac/<mac_action>.sh` 或 `bin/mac/<mac_action>` (規劃統一加 `mac_` 前綴與 `.sh` 後綴)

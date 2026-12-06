@@ -107,7 +107,7 @@ if [ "${OS}" = "darwin" ]; then
     elif [ -x "${USER_LOCAL}/homebrew/bin/brew" ]; then
         ok "Homebrew CLI (local): ${USER_LOCAL}/homebrew/bin/brew"
     else
-        fail "Homebrew CLI not found" "Run: ./scripts/brew.sh to install Homebrew"
+        fail "Homebrew CLI not found" "Run: ./scripts/brew.mac.sh (or pnpm run install:brew) to install Homebrew"
     fi
 elif [ "${OS}" = "linux" ]; then
     if command -v apt-get >/dev/null 2>&1; then

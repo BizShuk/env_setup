@@ -2,6 +2,12 @@
 set -euo pipefail
 
 source "$(dirname "$0")/settings.sh"
+# shellcheck source=./_lib_brew.sh
+source "$(dirname "$0")/_lib_brew.sh"
+
+if [ "${OS}" = "darwin" ]; then
+    ensure_brew_in_path
+fi
 
 if command -v python3-config &>/dev/null; then
     python_config_dir=$(python3-config --configdir)
@@ -47,9 +53,13 @@ popd || exit
 rm -rf "$tmpdir"
 
 # for ctag
-. "$(dirname "$0")/ctags_setup.sh"
+if [ "${OS}" = "darwin" ]; then
+    . "$(dirname "$0")/ctags.mac.sh"
+elif ! command -v ctags >/dev/null 2>&1; then
+    sudo apt-get install -y universal-ctags || sudo apt-get install -y ctags
+fi
 
-git submodule init
-git submodule update
+git -C "${REPO_DIR}" submodule init
+git -C "${REPO_DIR}" submodule update
 
 echo "check :py3 print(\"yes\") and edit tmp.c with for snippets"

@@ -2,10 +2,15 @@
 set -euo pipefail
 
 # ============================================================================
-# ubuntu_apt.sh — Update package cache and install core Ubuntu packages
+# apt.ubuntu.sh — Update package cache and install core Ubuntu packages
 # ============================================================================
 
 source "$(dirname "$0")/settings.sh"
+
+if [ "$(uname -s)" != "Linux" ]; then
+    echo "Notice: apt.ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
+    exit 0
+fi
 
 # Update and Upgrade
 sudo apt-get update && sudo apt-get upgrade -y

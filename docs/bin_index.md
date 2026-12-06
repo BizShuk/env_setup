@@ -43,7 +43,7 @@
 | 系統狀態探測 | `scripts/system/` | `pnpm run run:system:*` | 硬體與系統狀態探測、磁碟驗證 (`disk_verify.sh`) |
 | 裝置層 I/O 探測 | `scripts/io/` | `pnpm run run:io:*` | 磁碟層規格探測 (`probe.sh`) 與基準測試 (`bench.sh`) |
 | 開發環境清單同步 | `scripts/dump/` | `pnpm run run:dump:*` | Homebrew (`mac.sh`)、VSCode 與 Antigravity 擴充清單匯出 |
-| IDE 擴充套件同步 | `scripts/install/` | `pnpm run run:install:*` | VSCode 與 Antigravity 擴充套件同步還原 |
+| IDE 擴充套件同步 | `scripts/install/` | `pnpm run install:vscode`, `pnpm run install:antigravity` | VSCode 與 Antigravity 擴充套件同步還原 |
 | macOS 設定備份 | `scripts/backup/` | `pnpm run run:backup:*` | Defaults 偏好設定備份、檢視、還原與初始化 |
 | macOS Codex 移除 | `scripts/uninstall/` | `pnpm run run:uninstall:codex` | Codex 移除 preview 與 `--apply` 確認清理 |
 | macOS 系統清理 | `scripts/cleanup/` | `pnpm run run:cleanup:*` | 系統暫存、快取、日誌與容器清理 preview 與 `--apply` 清理 |

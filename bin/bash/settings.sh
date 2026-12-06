@@ -65,7 +65,7 @@ export REPO_SCRIPTS=${REPO_DIR}/scripts
 
 
 # Guard against stale CA paths inherited from an older shell session
-# (e.g. after brew.sh migrates from ~/.local/homebrew to /opt/homebrew).
+# (e.g. after brew.mac.sh migrates from ~/.local/homebrew to /opt/homebrew).
 if [ -n "${SSL_CERT_FILE:-}" ] && [ ! -s "${SSL_CERT_FILE}" ]; then
     unset SSL_CERT_FILE
 fi

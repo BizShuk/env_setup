@@ -98,7 +98,7 @@ if [ -f "${HOME}/.bash_plugin" ]; then
 fi
 
 echo "--> Installing Git..."
-./scripts/git.sh
+./scripts/git.ubuntu.sh
 
 echo "--> Installing Vim..."
 ./scripts/vim.sh
@@ -136,8 +136,12 @@ echo "=== Phase 5: Asserting macOS tasks exit 0 on Linux ==="
 ./scripts/dump/mac.sh
 ./scripts/uninstall/codex.sh
 ./scripts/mac.sh
-./scripts/mac_basic.sh
-./scripts/openssl_mac_setup.sh
+./scripts/brew.mac.sh
+./scripts/basic.mac.sh
+./scripts/bash.mac.sh
+./scripts/ctags.mac.sh
+./scripts/openssl.mac.sh
+./scripts/ollama.mac.sh
 echo "All macOS tasks exited 0 successfully on Linux container!"
 
 echo "=== Verification completed successfully! ==="

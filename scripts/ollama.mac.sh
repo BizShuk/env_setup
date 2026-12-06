@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# ollama.sh — Install Ollama LLM toolchain and configure environment
+# ollama.mac.sh — Install Ollama LLM toolchain and configure environment
 # ============================================================================
 # Installs ollama via Homebrew on macOS, configures OLLAMA_KEEP_ALIVE=5m and
 # OLLAMA_MAX_LOADED_MODELS=1 in ~/.bash_plugin and launchctl, handles
@@ -14,13 +14,17 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/settings.sh"
 # shellcheck source=./_lib_bash_plugin.sh
 source "${SCRIPT_DIR}/_lib_bash_plugin.sh"
+# shellcheck source=./_lib_brew.sh
+source "${SCRIPT_DIR}/_lib_brew.sh"
 
 if [ "$(uname -s)" != "Darwin" ]; then
-    echo "Notice: ollama.sh is primarily optimized for macOS (current: $(uname -s))."
+    echo "Notice: ollama.mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
+    exit 0
 fi
 
+ensure_brew_in_path
 if ! command -v brew >/dev/null 2>&1; then
-    echo "ERROR: Homebrew is required to install ollama. Please run ./scripts/brew.sh first." >&2
+    echo "ERROR: Homebrew is required to install ollama. Please run ./scripts/brew.mac.sh first." >&2
     exit 1
 fi
 
