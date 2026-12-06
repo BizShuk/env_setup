@@ -114,6 +114,13 @@ module.exports = {
             name: "Disk Cleanup Preview - Weekly",
             script: "./scripts/cleanup/all.sh",
             cron: "0 5 * * 6"
+        },
+        // 區域網路拓撲與主機服務 Web 視覺化控制台 (WebGL2)，監聽 127.0.0.1:8787
+        {
+            namespace: "Local",
+            name: "Network Topology Web - Always",
+            script: "./scripts/network/web/server.mjs",
+            args: ["--port", "8787"]
         }
     ]
 };

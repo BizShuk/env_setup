@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAN Topology &amp; Hostinfo Inspector (WebGL2)</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <div id="app">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-dot"></span>
+                <div>
+                    <h1>LAN Topology</h1>
+                    <p class="subtitle" id="topo-summary">Initializing subnet discovery...</p>
+                </div>
+            </div>
+
+            <form class="controls" id="scan-form">
+                <label class="field">
+                    <span>Subnet CIDR</span>
+                    <input type="text" id="input-cidr" placeholder="auto (e.g. 192.168.1.0/24)" />
+                </label>
+                <label class="field">
+                    <span>Public Target</span>
+                    <input type="text" id="input-target" value="8.8.8.8" placeholder="8.8.8.8" />
+                </label>
+                <button type="submit" class="btn btn-primary" id="btn-refresh">Refresh</button>
+                <button type="button" class="btn" id="btn-fit">Fit View</button>
+            </form>
+        </header>
+
+        <main class="workspace">
+            <section class="stage" id="stage">
+                <canvas id="gl-canvas"></canvas>
+                <div class="hud-labels" id="hud-labels"></div>
+
+                <div class="legend">
+                    <span class="legend-item"><i class="dot dot-local"></i>Local Host</span>
+                    <span class="legend-item"><i class="dot dot-host"></i>LAN Host</span>
+                    <span class="legend-item"><i class="dot dot-gateway"></i>Gateway / Hop</span>
+                    <span class="legend-item"><i class="dot dot-public"></i>Public WAN</span>
+                    <span class="legend-gpu" id="gpu-badge">WebGL2 GPU</span>
+                </div>
+
+                <div class="status-toast hidden" id="status-toast"></div>
+            </section>
+
+            <aside class="drawer hidden" id="drawer">
+                <div class="drawer-header">
+                    <div>
+                        <span class="badge" id="drawer-role">HOST</span>
+                        <h2 id="drawer-title">Select a node</h2>
+                        <p class="drawer-sub" id="drawer-sub"></p>
+                    </div>
+                    <button type="button" class="btn-icon" id="btn-close-drawer" aria-label="Close">&times;</button>
+                </div>
+
+                <div class="drawer-toolbar">
+                    <div class="mode-group" role="group" aria-label="Scan Mode">
+                        <button type="button" class="mode-btn active" data-mode="fast">Fast (100)</button>
+                        <button type="button" class="mode-btn" data-mode="default">Standard (1000)</button>
+                        <button type="button" class="mode-btn" data-mode="all">All (65535)</button>
+                    </div>
+                    <button type="button" class="btn btn-small" id="btn-rescan">Re-scan</button>
+                </div>
+
+                <div class="drawer-body" id="drawer-body">
+                    <div class="empty-state">Click any host or hop node in the WebGL2 topology to run hostinfo.</div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>

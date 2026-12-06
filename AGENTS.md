@@ -96,6 +96,7 @@
 │   │   ├── probe.sh / bench.sh
 │   ├── network/                   # 私有路由與目標網段掃描
 │   │   ├── lanroute / lanhosts / hostinfo
+│   │   └── web/                   # WebGL2 網路拓撲與 hostinfo Web 服務
 │   ├── system/                    # 硬體與系統各項狀態探測
 │   │   ├── show.sh / disk_verify.sh
 │   │   ├── os.sh / cpu.sh / memory.sh / gpu.sh / disk.sh
@@ -175,7 +176,7 @@
 | macOS 設定備份 (macOS Defaults Backup)            | `scripts/backup/`                                                                                                         | `pnpm run run:backup`, `pnpm run run:backup:list`, `pnpm run run:backup:import`, `pnpm run run:backup:init`；純腳本：`scripts/backup/*.sh` |
 | macOS Codex 移除 (macOS Codex Uninstall)          | `scripts/uninstall/`                                                                                                      | `pnpm run run:uninstall:codex`；純腳本：`scripts/uninstall/codex.sh`               |
 | macOS 系統稽核與清理 (macOS Audit & Cleanup)      | `scripts/cleanup/`, `bin/mac/*_audit-mac.sh`                                                                              | `pnpm run run:cleanup`, `pnpm run run:cleanup:<target>`；純腳本：`scripts/cleanup/*.sh` |
-| 網路拓撲與設備掃描 (Network Topology & Device Scan) | `scripts/network/`                                                                                                        | `pnpm run run:network:lanroute`, `pnpm run run:network:lanhosts`, `pnpm run run:network:hostinfo`；純腳本：`scripts/network/*` |
+| 網路拓撲與設備掃描 (Network Topology & Device Scan) | `scripts/network/`                                                                                                        | `pnpm run run:network:lanroute`, `pnpm run run:network:lanhosts`, `pnpm run run:network:hostinfo`, `pnpm run run:network:web`；純腳本：`scripts/network/*` |
 | 裝置層 I/O 探測 (Device I/O Probe)                | `scripts/io/`                                                                                                             | `pnpm run run:io:probe`, `pnpm run run:io:bench`；純腳本：`scripts/io/*.sh`         |
 | 開發者輔助工具 (Developer Helpers)                | `bin/` 根目錄 + `bin/bash/.bash_aliases`                                                                                  | 任意 `bin/<tool>` (因 `~/bin` 已 symlink)                                        |
 | 本機 LLM 安裝 (Local LLM Install)                 | `scripts/ollama.sh` (常駐 daemon 由 `~/projects/platform/inf/hosts/mac-server/ecosystem.config.js` 擁有)                  | `pnpm run run:ollama`, `pnpm run run:mac:ollama`                                 |
