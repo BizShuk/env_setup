@@ -8,7 +8,7 @@
     "test": "bash scripts/test_bash_plugin.sh",
     "test:docker": "DOCKER_TEST_IMAGE=\"${DOCKER_TEST_IMAGE:-ubuntu:26.04}\" bash scripts/test_docker_install.sh",
     "deploy": "pm2 apply",
-    "lint": "bash -n run.sh setup.sh scripts/network/lanroute scripts/network/lanhosts && find scripts bin -type f -name \"*.sh\" -exec bash -n {} +",
+    "lint": "bash -n run.sh setup.sh scripts/network/lanroute scripts/network/lanhosts scripts/network/hostinfo && find scripts bin -type f -name \"*.sh\" -exec bash -n {} +",
     "clean": "find . -maxdepth 3 -not -path \"./tmp/*\" -not -path \"./.git/*\" -type f \\( -name \"*.log\" -o -name \".*.tmp.*\" -o -name \".*.err.*\" \\) -delete",
     "ci": "pnpm run lint && pnpm run test",
 
@@ -107,6 +107,7 @@
 
     "run:network:lanroute": "bash scripts/network/lanroute",
     "run:network:lanhosts": "bash scripts/network/lanhosts",
+    "run:network:hostinfo": "bash scripts/network/hostinfo",
 
     "run:uninstall:codex": "bash scripts/uninstall/codex.sh",
 
