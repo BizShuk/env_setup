@@ -69,7 +69,7 @@
 | 術語 | 定義 |
 | --- | --- |
 | Private Scan | `scripts/network/private.sh [target]`；沿 traceroute 收集 RFC1918/CGNAT hops，產出 topology 清單。 |
-| Target Scan | `scripts/network/target.sh [cidr]`；優先以 nmap host discovery 列出 live hosts，缺少 nmap 時只對 `/24` 或更小的 IPv4 network 使用 bounded concurrent ping fallback。 |
+| Target Scan | `scripts/network/lanhosts [cidr]`；優先以 nmap host discovery 列出 live hosts，缺少 nmap 時只對 `/24` 或更小的 IPv4 network 使用 bounded concurrent ping fallback。 |
 | Topology Layer | 一個由 private route hop 推導的 `/24` subnet，以及排除 route hops 後的 discovered hosts。 |
 
 ## 業務領域正名 (Canonical Domain Names)

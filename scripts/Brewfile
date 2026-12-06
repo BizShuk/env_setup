@@ -28,7 +28,7 @@ brew "go"
 brew "htop"
 # Open source relational database management system (client CLI)
 brew "mysql-client"
-# Port scanning utility for large networks (used by scripts/network/target.sh)
+# Port scanning utility for large networks (used by scripts/network/lanhosts)
 brew "nmap"
 # Create, run, and share large language models (LLMs)
 brew "ollama"

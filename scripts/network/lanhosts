@@ -13,7 +13,7 @@ OS="${OS:-$(uname -s | tr '[:upper:]' '[:lower:]')}"
 
 show_help() {
     cat << 'EOF'
-使用方式: target.sh [CIDR] [選項]
+使用方式: lanhosts [CIDR] [選項]
 
 探索指定 IPv4 CIDR 網段內的活躍主機 (Live Hosts)
 

@@ -136,17 +136,17 @@
 
 ### 網路拓撲與設備掃描 (Network Topology & Device Scan)
 
-`scripts/network/` 提供網路掃描任務：`private.sh` 以 `traceroute` + `nmap` 分析本機所連私有網段並產出 `network.topo`；`target.sh` 對指定 IPv4 CIDR 執行 host discovery。由 `pnpm run run:network:private` 與 `pnpm run run:network:target` 提供統一任務入口。
+`scripts/network/` 提供網路掃描任務：`private.sh` 以 `traceroute` + `nmap` 分析本機所連私有網段並產出 `network.topo`；`lanhosts` 對指定 IPv4 CIDR 執行 host discovery。由 `pnpm run run:network:private` 與 `pnpm run run:network:lanhosts` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
-1. 執行 `pnpm run run:network:private` (或 `./scripts/network/private.sh`) 先檢查 `traceroute` 與 `nmap`；`pnpm run run:network:target` (或 `./scripts/network/target.sh`) 優先使用 `nmap`，缺少時只對 `/24` 或更小的 IPv4 network 使用 bounded ping fallback。
+1. 執行 `pnpm run run:network:private` (或 `./scripts/network/private.sh`) 先檢查 `traceroute` 與 `nmap`；`pnpm run run:network:lanhosts` (或 `./scripts/network/lanhosts`) 優先使用 `nmap`，缺少時只對 `/24` 或更小的 IPv4 network 使用 bounded ping fallback。
 2. 腳本判斷每個 hop 是否位於 RFC1918 / CGNAT (`100.64/10`) 段；持續 traceroute 直到遇見公網 IP。
-3. `nmap` 對私有 subnet 進行 host / port discovery；`private` 寫入 topology file，`target` 將 live hosts 印到 stdout。
+3. `nmap` 對私有 subnet 進行 host / port discovery；`private` 寫入 topology file，`lanhosts` 將 live hosts 印到 stdout。
 
 `核心實體 (Key Entities):` `私有 IP (Private IP)`, `Hop 節點`, `通訊埠掃描結果 (Port Scan Result)`, `網路拓樸報告 (Network Topology Report)`
 
-`相關處理器 (Related Handlers):` [scripts/network/private.sh](scripts/network/private.sh), [scripts/network/target.sh](scripts/network/target.sh), `pnpm run run:network:*`
+`相關處理器 (Related Handlers):` [scripts/network/private.sh](scripts/network/private.sh), [scripts/network/lanhosts](scripts/network/lanhosts), `pnpm run run:network:*`
 
 ---
 
@@ -313,11 +313,11 @@ pnpm run run:backup:init
 ```bash
 # pnpm run (推薦)
 pnpm run run:network:private
-pnpm run run:network:target -- 192.168.1.0/24
+pnpm run run:network:lanhosts -- 192.168.1.0/24
 
 # 直接執行腳本
 ./scripts/network/private.sh                         # traceroute 至 8.8.8.8，產出 ./network.topo
-./scripts/network/target.sh 192.168.1.0/24
+./scripts/network/lanhosts 192.168.1.0/24
 ```
 
 ### 6. macOS 固定區域網路 IP

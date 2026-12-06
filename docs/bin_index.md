@@ -47,7 +47,7 @@
 | macOS 設定備份 | `scripts/backup/` | `pnpm run run:backup:*` | Defaults 偏好設定備份、檢視、還原與初始化 |
 | macOS Codex 移除 | `scripts/uninstall/` | `pnpm run run:uninstall:codex` | Codex 移除 preview 與 `--apply` 確認清理 |
 | macOS 系統清理 | `scripts/cleanup/` | `pnpm run run:cleanup:*` | 系統暫存、快取、日誌與容器清理 preview 與 `--apply` 清理 |
-| 網路拓撲掃描 | `scripts/network/` | `pnpm run run:network:*` | 私有路由拓撲 (`private.sh`) 與目標網段掃描 (`target.sh`) |
+| 網路拓撲掃描 | `scripts/network/` | `pnpm run run:network:*` | 私有路由拓撲 (`private.sh`) 與目標網段掃描 (`lanhosts`) |
 | 磁碟掛載 | `scripts/disk/` | `pnpm run run:mount-disk` | 磁碟掛載 helper (`mount_disk.sh`, `mount_disk_by_fstab.sh`) |
 | 防火牆樣板 | `pkg/sysctl/` | — | PF firewall template (`pf.conf`，非 executable) |
 
@@ -109,7 +109,7 @@
 
 ## 6. Network Scan Migration
 
-`bin/network/` 已移除。網路掃描全面由 `scripts/network/` 純 Shell 腳本 (`private.sh` / `target.sh`) 與 `pnpm run run:network:*` 擁有。
+`bin/network/` 已移除。網路掃描全面由 `scripts/network/` 純 Shell 腳本 (`private.sh` / `lanhosts`) 與 `pnpm run run:network:*` 擁有。
 
 ## 加入流程 (Add New Tool)
 
