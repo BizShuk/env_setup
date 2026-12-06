@@ -13,7 +13,7 @@ OS="${OS:-$(uname -s | tr '[:upper:]' '[:lower:]')}"
 
 show_help() {
     cat << 'EOF'
-使用方式: private.sh [target] [選項]
+使用方式: lanroute [target] [選項]
 
 追蹤路由路徑並產生私有網路跳點拓撲 (RFC 1918 / RFC 6598)
 

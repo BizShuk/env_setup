@@ -68,7 +68,7 @@ module.exports = {
         {
             namespace: "Local",
             name: "Private Route Topology - Weekly",
-            script: "./scripts/network/private.sh",
+            script: "./scripts/network/lanroute",
             cron: "0 4 * * 3"
         },
         // 網路安全稽核 (週四 04:00)：檢查 macOS 防火牆狀態、監聽通訊埠、網路共享服務並產出 markdown 報告
