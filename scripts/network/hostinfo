@@ -276,32 +276,55 @@ run_scan() {
     local http_ports_list=""
 
     if command -v nmap >/dev/null 2>&1; then
-        local nmap_args=(-Pn -sV --reason -T4)
+        local discover_args=(-Pn -T4 --max-retries 1 --min-rate 200 --open)
         case "$port_mode" in
-            custom) nmap_args+=(-p "$custom_ports") ;;
-            all)    nmap_args+=(-p-) ;;
-            fast)   nmap_args+=(-F) ;;
+            custom) discover_args+=(-p "$custom_ports") ;;
+            all)    discover_args+=(-p-) ;;
+            fast)   discover_args+=(-F) ;;
         esac
-
-        if [ "$enable_os" -eq 1 ]; then
-            if [ "$(id -u)" -eq 0 ]; then
-                nmap_args+=(-O)
-            else
-                echo "  ⚠️ --os 需要 root 權限，已略過作業系統偵測 (Skipping OS detection: requires root)"
-            fi
-        fi
 
         if [ "$enable_udp" -eq 1 ]; then
             if [ "$(id -u)" -eq 0 ]; then
-                nmap_args+=(-sU -sT --top-ports 50)
+                discover_args+=(-sU -sT --top-ports 50)
             else
                 echo "  ⚠️ --udp 需要 root 權限，已略過 UDP 掃描 (Skipping UDP scan: requires root)"
             fi
         fi
 
-        local nmap_raw
-        nmap_raw="$(nmap "${nmap_args[@]}" "$scan_target" 2>&1 || true)"
-        echo "$nmap_raw" | sed 's/^/  /'
+        local discover_raw open_tcp_ports open_udp_ports
+        discover_raw="$(nmap "${discover_args[@]}" "$scan_target" 2>&1 || true)"
+        open_tcp_ports="$(echo "$discover_raw" | awk '/^[0-9]+\/tcp[[:space:]]+open/ {sub(/\/tcp.*/, "", $1); print $1}' | paste -sd ',' - || true)"
+        open_udp_ports="$(echo "$discover_raw" | awk '/^[0-9]+\/udp[[:space:]]+open/ {sub(/\/udp.*/, "", $1); print $1}' | paste -sd ',' - || true)"
+
+        local nmap_raw=""
+        if [ -n "$open_tcp_ports" ] || [ -n "$open_udp_ports" ]; then
+            local svc_args=(-Pn -sV --version-intensity 5 --reason -T4)
+            local port_spec=""
+            if [ -n "$open_tcp_ports" ] && [ -n "$open_udp_ports" ]; then
+                svc_args+=(-sU -sT)
+                port_spec="T:${open_tcp_ports},U:${open_udp_ports}"
+            elif [ -n "$open_udp_ports" ]; then
+                svc_args+=(-sU)
+                port_spec="${open_udp_ports}"
+            else
+                port_spec="${open_tcp_ports}"
+            fi
+            svc_args+=(-p "$port_spec")
+
+            if [ "$enable_os" -eq 1 ]; then
+                if [ "$(id -u)" -eq 0 ]; then
+                    svc_args+=(-O)
+                else
+                    echo "  ⚠️ --os 需要 root 權限，已略過作業系統偵測 (Skipping OS detection: requires root)"
+                fi
+            fi
+
+            nmap_raw="$(nmap "${svc_args[@]}" "$scan_target" 2>&1 || true)"
+            echo "$nmap_raw" | sed 's/^/  /'
+        else
+            echo "$discover_raw" | sed 's/^/  /'
+            nmap_raw="$discover_raw"
+        fi
 
         while IFS= read -r line; do
             local port_proto svc
