@@ -205,8 +205,11 @@ flowchart TD
 
 ### 1. 機器初始化
 ```bash
-# 依當前 OS 自動執行 install:mac / install:ubuntu（依相依順序安裝各 package）
+# 依當前 OS 自動顯示安裝清單並確認 [Y/n] 後執行 install:mac / install:ubuntu
 pnpm run install
+
+# 自動確認不詢問
+YES=1 pnpm run install
 
 # 單獨執行特定 package
 pnpm run install:go

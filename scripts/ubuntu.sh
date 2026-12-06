@@ -21,6 +21,8 @@ if [ "$(uname -s)" != "Linux" ]; then
     exit 0
 fi
 
+"${SCRIPT_DIR}/install_agenda.sh" ubuntu-bootstrap "$@" || exit 0
+
 "${SCRIPT_DIR}/apt.ubuntu.sh"
 "${SCRIPT_DIR}/locale.ubuntu.sh"
 "${SCRIPT_DIR}/timezone.ubuntu.sh"

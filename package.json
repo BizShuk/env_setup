@@ -13,8 +13,8 @@
     "ci": "pnpm run lint && pnpm run test",
 
     "install": "case \"$(uname -s)\" in Darwin) pnpm run install:mac ;; Linux) pnpm run install:ubuntu ;; *) echo \"Unsupported OS: $(uname -s)\" >&2; exit 1 ;; esac",
-    "install:mac": "pnpm run run:bash-env && pnpm run install:brew && pnpm run install:basic && pnpm run install:bash && pnpm run install:openssl && pnpm run install:ctags && pnpm run install:go && pnpm run install:nodejs && pnpm run install:uv && pnpm run install:vim && pnpm run install:git-secret && pnpm run install:ollama",
-    "install:ubuntu": "pnpm run install:apt && pnpm run install:locale && pnpm run install:timezone && pnpm run install:user && pnpm run run:bash-env && pnpm run install:openssl && pnpm run install:git && pnpm run install:go && pnpm run install:nodejs && pnpm run install:uv && pnpm run install:vim && pnpm run install:git-secret && pnpm run install:webmin",
+    "install:mac": "if ./scripts/install_agenda.sh mac; then pnpm run run:bash-env && pnpm run install:brew && pnpm run install:basic && pnpm run install:bash && pnpm run install:openssl && pnpm run install:ctags && pnpm run install:go && pnpm run install:nodejs && pnpm run install:uv && pnpm run install:vim && pnpm run install:git-secret && pnpm run install:ollama; fi",
+    "install:ubuntu": "if ./scripts/install_agenda.sh ubuntu; then pnpm run install:apt && pnpm run install:locale && pnpm run install:timezone && pnpm run install:user && pnpm run run:bash-env && pnpm run install:openssl && pnpm run install:git && pnpm run install:go && pnpm run install:nodejs && pnpm run install:uv && pnpm run install:vim && pnpm run install:git-secret && pnpm run install:webmin; fi",
 
     "install:brew": "./scripts/brew.mac.sh",
     "install:basic": "./scripts/basic.mac.sh",

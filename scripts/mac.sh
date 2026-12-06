@@ -24,6 +24,8 @@ if [ "$(uname -s)" != "Darwin" ]; then
     exit 0
 fi
 
+"${SCRIPT_DIR}/install_agenda.sh" mac-bootstrap "$@" || exit 0
+
 # 1. Dotfiles environment
 "${SCRIPT_DIR}/bash_env_setup.sh"
 

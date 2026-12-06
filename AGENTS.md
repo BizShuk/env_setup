@@ -61,6 +61,7 @@
 │   ├── check_prereq.sh            # 前置條件檢查 (bash env、Node / pnpm CLI、套件庫)
 │   ├── _lib_bash_plugin.sh        # .bash_plugin idempotent 區塊替換共用函式
 │   ├── _lib_brew.sh               # macOS Homebrew PATH 載入共用函式
+│   ├── install_agenda.sh          # 安裝清單預覽與 [Y/n] 確認提示
 │   ├── mac.sh / ubuntu.sh         # macOS / Ubuntu 全套 bootstrap 編排腳本
 │   ├── basic.mac.sh / uv.sh       # macOS 基礎工具 (curl/wget/jq) 與 Python uv
 │   ├── apt.ubuntu.sh / locale.ubuntu.sh / timezone.ubuntu.sh / user.ubuntu.sh
