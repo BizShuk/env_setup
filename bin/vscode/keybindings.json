@@ -752,5 +752,10 @@
         "key": "cmd+r",
         "command": "-workbench.action.reloadWindow",
         "when": "isDevelopment"
+    },
+    {
+        "key": "shift+cmd+v",
+        "command": "livePreview.start.internalPreview.atFile",
+        "when": "editorLangId = 'html'"
     }
 ]
