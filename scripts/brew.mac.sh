@@ -47,14 +47,14 @@ fi
 # (~/bin, ~/.local/bin, ~/.local/go<ver>/bin, nvm, venv) always win.
 # Written explicitly: `brew shellenv` prints nothing when the inherited env
 # already has Homebrew, and its PATH line prepends.
-brew_shellenv="$(cat <<SHELLENV
+# Not "$(cat <<EOF)": bash 3.2 ends $( at the case pattern's ")".
+IFS= read -r -d '' brew_shellenv <<SHELLENV || true
 export HOMEBREW_PREFIX="${homebrew_dir}"
 export HOMEBREW_CELLAR="${homebrew_dir}/Cellar"
 export HOMEBREW_REPOSITORY="${homebrew_dir}"
 case ":\${PATH}:" in *":${homebrew_dir}/bin:"*) ;; *) export PATH="\${PATH:+\$PATH:}${homebrew_dir}/bin:${homebrew_dir}/sbin" ;; esac
 export INFOPATH="${homebrew_dir}/share/info:\${INFOPATH:-}"
 SHELLENV
-)"
 
 update_bash_plugin_block "homebrew" \
     '/^# Homebrew$/d' \
