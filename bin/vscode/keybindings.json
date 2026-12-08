@@ -756,6 +756,6 @@
     {
         "key": "shift+cmd+v",
         "command": "livePreview.start.internalPreview.atFile",
-        "when": "editorLangId = 'html'"
+        "when": "editorLangId == 'html'"
     }
 ]
