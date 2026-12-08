@@ -9,9 +9,6 @@ ROOT="${1:-$HOME/projects}"
 export GIT_TERMINAL_PROMPT=0
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"
 
-# Always colored: pm2 logs are not a TTY but are read in a terminal.
-DIM=$'\033[90m' RED=$'\033[31m' RESET=$'\033[0m'
-
 updated=0 current=0 skipped=0 failed=0
 skipped_repos="" failed_repos=""
 
@@ -29,13 +26,13 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
 
     branch=$(git -C "$dir" symbolic-ref --short -q HEAD || echo "detached")
     if [ "$branch" != "master" ]; then
-        skipped=$((skipped + 1)); skipped_repos+="${DIM}SKIP    $name${RESET}"$'\n'; continue
+        skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
     fi
     if ! git -C "$dir" rev-parse -q --verify '@{upstream}' >/dev/null; then
-        skipped=$((skipped + 1)); skipped_repos+="${DIM}SKIP    $name${RESET}"$'\n'; continue
+        skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
     fi
     if [ -n "$(git -C "$dir" status "${status_args[@]}")" ]; then
-        skipped=$((skipped + 1)); skipped_repos+="${DIM}SKIP    $name${RESET}"$'\n'; continue
+        skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
     fi
 
     # fetch + merge --ff-only @{upstream} instead of `git pull --ff-only`:
@@ -45,7 +42,7 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     # Merging the upstream ref directly does not depend on FETCH_HEAD.
     before=$(git -C "$dir" rev-parse HEAD)
     if ! out=$( { git -C "$dir" fetch --quiet && git -C "$dir" merge --ff-only --quiet '@{upstream}'; } 2>&1); then
-        failed=$((failed + 1)); failed_repos+="${RED}FAIL    $name: ${out//$'\n'/ }${RESET}"$'\n'; continue
+        failed=$((failed + 1)); failed_repos+="FAIL    $name: ${out//$'\n'/ }"$'\n'; continue
     fi
     after=$(git -C "$dir" rev-parse HEAD)
 
