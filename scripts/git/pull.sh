@@ -2,6 +2,7 @@
 # Fast-forward pull latest master for every git repo at ~/projects/* and ~/projects/*/*.
 # Skips repos that are not on master, have uncommitted tracked changes, or lack an upstream,
 # so local work is never merged, rebased, or overwritten.
+# Parent repos that only group child repos are excluded; their children are still pulled.
 set -uo pipefail
 
 ROOT="${1:-$HOME/projects}"
@@ -18,16 +19,23 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     dir="${dir%/}"
     [ -e "$dir/.git" ] || continue
     name="${dir#"$HOME"/}"
+    status_args=(--porcelain --untracked-files=no)
+    case "$name" in
+        # Submodule pointers drift here by design; only the repo's own files count as dirty.
+        projects/ai/m-agent | projects/default/pkg | projects/product/ip-incubation)
+            status_args+=(--ignore-submodules=all) ;;
+        projects/ai | projects/platform | projects/product | projects/tools) continue ;;
+    esac
 
     branch=$(git -C "$dir" symbolic-ref --short -q HEAD || echo "detached")
     if [ "$branch" != "master" ]; then
-        skipped=$((skipped + 1)); skipped_repos+=" $name"; continue
+        skipped=$((skipped + 1)); skipped_repos+="${DIM}SKIP    $name${RESET}"$'\n'; continue
     fi
     if ! git -C "$dir" rev-parse -q --verify '@{upstream}' >/dev/null; then
-        skipped=$((skipped + 1)); skipped_repos+=" $name"; continue
+        skipped=$((skipped + 1)); skipped_repos+="${DIM}SKIP    $name${RESET}"$'\n'; continue
     fi
-    if [ -n "$(git -C "$dir" status --porcelain --untracked-files=no)" ]; then
-        skipped=$((skipped + 1)); skipped_repos+=" $name"; continue
+    if [ -n "$(git -C "$dir" status "${status_args[@]}")" ]; then
+        skipped=$((skipped + 1)); skipped_repos+="${DIM}SKIP    $name${RESET}"$'\n'; continue
     fi
 
     # fetch + merge --ff-only @{upstream} instead of `git pull --ff-only`:
@@ -37,7 +45,7 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     # Merging the upstream ref directly does not depend on FETCH_HEAD.
     before=$(git -C "$dir" rev-parse HEAD)
     if ! out=$( { git -C "$dir" fetch --quiet && git -C "$dir" merge --ff-only --quiet '@{upstream}'; } 2>&1); then
-        failed=$((failed + 1)); failed_repos+=" $name (${out//$'\n'/ })"; continue
+        failed=$((failed + 1)); failed_repos+="${RED}FAIL    $name: ${out//$'\n'/ }${RESET}"$'\n'; continue
     fi
     after=$(git -C "$dir" rev-parse HEAD)
 
@@ -49,7 +57,6 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     fi
 done
 
-[ -z "$skipped_repos" ] || echo "${DIM}skipped:${skipped_repos}${RESET}"
-[ -z "$failed_repos" ] || echo "${RED}failed:${failed_repos}${RESET}"
+printf '%s' "$skipped_repos" "$failed_repos"
 echo "summary: updated=$updated up-to-date=$current skipped=$skipped failed=$failed"
 [ "$failed" -eq 0 ]
