@@ -1,7 +1,16 @@
 #!/bin/bash
 
-# claudew — llmbox profile 的 Claude CLI 入口 (使用 TIKTOK_API_KEY)
+# claudew — llmbox profile 的 Claude CLI 入口 (使用 WORK_API_KEY)
 # 第二組 token 走 claudew2 alias (見 bin/bash/.bash_aliases)
 # 其餘變體 (claudew-s / claudew-b) 維持 alias 形式 (依個人決策)
+
+if [ -f "$HOME/.config/claude/.env" ]; then
+    set -a
+    # shellcheck disable=SC1091
+    . "$HOME/.config/claude/.env"
+    set +a
+fi
+
+: "${WORK_API_KEY:?not set}"
 
 ANTHROPIC_AUTH_TOKEN=$WORK_API_KEY claude --dangerously-skip-permissions --settings ~/projects/ai/cc-plugin/plugins/default/config/settings/work.json "$@"
