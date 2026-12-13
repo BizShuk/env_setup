@@ -27,6 +27,13 @@ module.exports = {
             script: "./scripts/git/pull.sh",
             cron: "50 * * * *"
         },
+        // 專案 Git 空間回收 (週日 04:00)：對 ~/projects/* 與 ~/projects/*/* 的 git repo 與遞迴 submodules 清除 30 天前的 reflog 並執行 git gc --prune=now
+        {
+            namespace: "Local",
+            name: "Projects Git GC - Weekly",
+            script: "./scripts/git/gc.sh",
+            cron: "0 4 * * 0"
+        },
         // 預設 Go 工具每日更新 (每日 18:30)：以 go install ...@master 重裝 bin/go_default_tools.sh 清單內所有 BizShuk Go CLI
         {
             namespace: "Local",
