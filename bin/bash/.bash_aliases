@@ -138,6 +138,9 @@ get_python-config-dir () {
 ## Media ##
 alias music_play="mplayer -shuffle -- */**.mp3" # [media] Shuffle and play local MP3 files with mplayer
 
+## Database ##
+alias mysqlliva='mysql --defaults-group-suffix=liva' # [db] Connect to liva MySQL using [clientliva] in ~/.my.cnf
+
 
 # [ai] Load LLM CLI provider profile aliases (claude / codex)
 # 來源 (owner): ~/projects/ai/cc-plugin/scripts/aliases.sh
