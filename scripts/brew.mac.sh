@@ -105,6 +105,9 @@ if [ "${OS}" = "darwin" ] && [ -f "${brewfile}" ]; then
         fi
     done < <(sed -n 's/^[[:space:]]*tap[[:space:]]*"\([^"]*\)".*/\1/p' "${brewfile}")
     brew bundle --file="${brewfile}"
+    if brew list --formula mysql-client >/dev/null 2>&1; then
+        brew link --force mysql-client
+    fi
 fi
 
 case ":${PKG_CONFIG_PATH:-}:" in
