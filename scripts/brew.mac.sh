@@ -43,8 +43,10 @@ else
     curl -fL "https://github.com/Homebrew/brew/archive/refs/tags/${homebrew_ver}.tar.gz" | tar xz --strip 1 -C "${homebrew_dir}"
 fi
 
-# Homebrew bin/sbin is appended, never prepended, so custom installs under ~/
-# (~/bin, ~/.local/bin, ~/.local/go<ver>/bin, nvm, venv) always win.
+# Homebrew bin/sbin is placed right before /usr/bin (appended if absent), never
+# prepended: custom installs under ~/ (~/bin, ~/.local/bin, ~/.local/go<ver>/bin,
+# nvm, venv) still win, while brew tools (rsync 3.x, ...) beat macOS stock ones.
+# An existing entry (e.g. from path_helper, after /usr/bin) is removed first.
 # Written explicitly: `brew shellenv` prints nothing when the inherited env
 # already has Homebrew, and its PATH line prepends.
 # Not "$(cat <<EOF)": bash 3.2 ends $( at the case pattern's ")".
@@ -52,7 +54,10 @@ IFS= read -r -d '' brew_shellenv <<SHELLENV || true
 export HOMEBREW_PREFIX="${homebrew_dir}"
 export HOMEBREW_CELLAR="${homebrew_dir}/Cellar"
 export HOMEBREW_REPOSITORY="${homebrew_dir}"
-case ":\${PATH}:" in *":${homebrew_dir}/bin:"*) ;; *) export PATH="\${PATH:+\$PATH:}${homebrew_dir}/bin:${homebrew_dir}/sbin" ;; esac
+_p=":\${PATH}:"; _b="${homebrew_dir}/bin"; _s="${homebrew_dir}/sbin"
+while case "\$_p" in *":\$_b:"*|*":\$_s:"*) true ;; *) false ;; esac; do _p="\${_p//:\$_b:/:}"; _p="\${_p//:\$_s:/:}"; done
+case "\$_p" in *":/usr/bin:"*) _p="\${_p/:\/usr\/bin:/:\$_b:\$_s:/usr/bin:}" ;; *) _p="\${_p}\$_b:\$_s:" ;; esac
+_p="\${_p#:}"; export PATH="\${_p%:}"; unset _p _b _s
 export INFOPATH="${homebrew_dir}/share/info:\${INFOPATH:-}"
 SHELLENV
 
