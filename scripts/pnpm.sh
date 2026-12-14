@@ -80,6 +80,18 @@ fi
 
 ln -sf "${PNPM_HOME}/pnpm" "${USER_BIN}/pnpm"
 
+# npm / npx stay reachable as PATH entries (not aliases) so non-interactive
+# shells — scripts, pm2, ssh <host> cmd — reach pnpm too.
+mkdir -p "${USER_LOCAL_BIN}"
+ln -sfn "${PNPM_HOME}/pnpm" "${USER_LOCAL_BIN}/npm"
+rm -f "${USER_LOCAL_BIN}/npx"
+cat >"${USER_LOCAL_BIN}/npx" <<'EOF'
+#!/bin/sh
+# npx -> pnpm dlx (pnpm is the only node package manager)
+exec pnpm dlx "$@"
+EOF
+chmod +x "${USER_LOCAL_BIN}/npx"
+
 update_bash_plugin_block "pnpm" \
     '/^# \[NodeJs:npm\]$/d' \
     '/^export PATH=.*\/npm.*\/bin/d' \
@@ -88,8 +100,6 @@ update_bash_plugin_block "pnpm" \
     '/^alias npm=pnpm$/d' <<EOF
 export PNPM_HOME="${PNPM_HOME}"
 export PATH="\${PNPM_HOME}:\${PNPM_HOME}/bin:\${PATH}"
-# npm is uninstalled; redirect muscle memory instead of failing.
-alias npm=pnpm
 EOF
 
 # shellcheck source=/dev/null
