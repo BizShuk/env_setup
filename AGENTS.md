@@ -93,6 +93,8 @@
 │   │   ├── vscode.sh / antigravity.sh
 │   ├── git/                       # ~/projects 全 repo fast-forward pull master
 │   │   └── pull.sh
+│   ├── pm2/                       # ~/projects 全 ecosystem.config.js 逐一 pm2 apply
+│   │   └── apply.sh
 │   ├── io/                        # 裝置層 I/O 探測與基準評測
 │   │   ├── probe.sh / bench.sh
 │   ├── network/                   # 私有路由與目標網段掃描
@@ -137,14 +139,14 @@
 - Task Runner: `package.json` + `pnpm` (管理 lint / test / clean / ci 與領域任務進入點)
 - Scheduler: `pm2` (`ecosystem.config.js` 集中管理定時稽核與系統探測)
 - Key dependencies:
-    - `homebrew 5.0.3` (`scripts/brew.mac.sh`)
-    - `go 1.26.11` (`scripts/go.sh`)
-    - `node v24.11.1` via nvm (`scripts/nodejs_nvm.sh`) + `pnpm 12.4.1` (`scripts/pnpm.sh`)
-    - `traceroute` / `nmap` (網路掃描前置)
-    - `system_profiler` (macOS 硬體偵測)
-    - `lshw` / `lsblk` (Linux 硬體偵測)
-    - `pm2` (`go install github.com/bizshuk/pm2@master`)
-    - `cc-plugin` skills (`go install github.com/bizshuk/skills@master`)
+  - `homebrew 5.0.3` (`scripts/brew.mac.sh`)
+  - `go 1.26.11` (`scripts/go.sh`)
+  - `node v24.11.1` via nvm (`scripts/nodejs_nvm.sh`) + `pnpm 12.4.1` (`scripts/pnpm.sh`)
+  - `traceroute` / `nmap` (網路掃描前置)
+  - `system_profiler` (macOS 硬體偵測)
+  - `lshw` / `lsblk` (Linux 硬體偵測)
+  - `pm2` (`go install github.com/bizshuk/pm2@master`)
+  - `cc-plugin` skills (`go install github.com/bizshuk/skills@master`)
 
 ## 關鍵決策 (Key Decisions)
 
@@ -231,12 +233,12 @@
 ## 慣例 (Conventions)
 
 - 腳本命名 (Naming)：
-    - OS 專屬安裝腳本統一加 `.<os>` 後綴 (於副檔名前，如 `brew.mac.sh`、`apt.ubuntu.sh`、`openssl.mac.sh`、`openssl.ubuntu.sh`)；跨平台安裝腳本維持無 OS 後綴 (`go.sh`、`nodejs.sh`、`pnpm.sh`、`uv.sh`、`vim.sh`、`git-secret.sh`)
-    - `package.json` 的 `install` 依當前 OS 執行 `install:mac` 或 `install:ubuntu`，各自依相依順序循序呼叫 `install:<package>` (如 `install:go`)
-    - 系統資訊探測統一置於 `scripts/system/<information>.sh` 與 `scripts/system/show.sh`
-    - 網路掃描統一置於 `scripts/network/lanroute`、`scripts/network/lanhosts` 與 `scripts/network/hostinfo`
-    - macOS 腳本 `bin/mac/<mac_action>.sh` 或 `bin/mac/<mac_action>` (規劃統一加 `mac_` 前綴與 `.sh` 後綴)
-    - helper 腳本 `bin/<area>/_lib_<purpose>.sh` 或 `scripts/<domain>/_lib_*.sh` (底線前綴標明「非直接執行, 僅供 source」)
+  - OS 專屬安裝腳本統一加 `.<os>` 後綴 (於副檔名前，如 `brew.mac.sh`、`apt.ubuntu.sh`、`openssl.mac.sh`、`openssl.ubuntu.sh`)；跨平台安裝腳本維持無 OS 後綴 (`go.sh`、`nodejs.sh`、`pnpm.sh`、`uv.sh`、`vim.sh`、`git-secret.sh`)
+  - `package.json` 的 `install` 依當前 OS 執行 `install:mac` 或 `install:ubuntu`，各自依相依順序循序呼叫 `install:<package>` (如 `install:go`)
+  - 系統資訊探測統一置於 `scripts/system/<information>.sh` 與 `scripts/system/show.sh`
+  - 網路掃描統一置於 `scripts/network/lanroute`、`scripts/network/lanhosts` 與 `scripts/network/hostinfo`
+  - macOS 腳本 `bin/mac/<mac_action>.sh` 或 `bin/mac/<mac_action>` (規劃統一加 `mac_` 前綴與 `.sh` 後綴)
+  - helper 腳本 `bin/<area>/_lib_<purpose>.sh` 或 `scripts/<domain>/_lib_*.sh` (底線前綴標明「非直接執行, 僅供 source」)
 - 工具加入流程 (Scalability)：
     1. 決定 area: `scripts/<domain>` (領域腳本) 或 `bin/<area>/<tool>` (輔助工具)
     2. 在對應目錄撰寫腳本；需要共用 helper 時 `source _lib_*.sh`
@@ -245,22 +247,22 @@
     5. 若需排程，在 `ecosystem.config.js` 註冊全路徑：`./scripts/<domain>/<tool>.sh` 或 `./bin/<area>/<tool>`
     6. 若需 pnpm 統一入口，在 `package.json` 的 `scripts` 註冊 `run:<domain>:<action>`
 - 共用 helper 慣例 (Shared Helper):
-    - 使用方式: `source "$(dirname "$0")/_lib_<purpose>.sh"`
-    - 範例: `bin/mac/_lib_audit.sh` 提供 `term_log` / `md_log` / `log` / `header` / `audit_init` 給所有 `bin/mac/*_audit-mac.sh` 使用
+  - 使用方式: `source "$(dirname "$0")/_lib_<purpose>.sh"`
+  - 範例: `bin/mac/_lib_audit.sh` 提供 `term_log` / `md_log` / `log` / `header` / `audit_init` 給所有 `bin/mac/*_audit-mac.sh` 使用
 - 環境變數入口 (Settings):
-    - 所有腳本 `source "$(dirname "$0")/../bash/settings.sh"` 取得 `REPO_DIR`, `REPO_SCRIPTS`, `OS`, `ARCH`, `KERNEL_NAME`
-    - 不得在 `bin/bash/settings.sh` 內 commit 明文 `passwd` / `email` / `token` / API key; 私密值一律讀 `~/.config/env_setup/settings.private.sh` 或 `~/.bash_local`
+  - 所有腳本 `source "$(dirname "$0")/../bash/settings.sh"` 取得 `REPO_DIR`, `REPO_SCRIPTS`, `OS`, `ARCH`, `KERNEL_NAME`
+  - 不得在 `bin/bash/settings.sh` 內 commit 明文 `passwd` / `email` / `token` / API key; 私密值一律讀 `~/.config/env_setup/settings.private.sh` 或 `~/.bash_local`
 - 個人 alias (Personal Alias):
-    - `env_setup 自有 alias` 一律寫 `bin/bash/.bash_aliases` (git tracked)；alias 只引用變數名，不內嵌 token 值
-    - `LLM CLI alias` (`claude*` / `codex*` / `claudew-s` / `claudew-b` / `claudew2`) 由 `~/projects/ai/cc-plugin/scripts/aliases.sh` 單一擁有，`.bash_aliases` 只負責 source 它；不得在本 repo 內重複定義
-    - `~/.bash_local` (git-ignored) `只放變數`，不放 alias；由 `.bash_aliases` 於 alias 定義前 source 一次，範本見 `docs/notes/bash-local-aliases.md`
-    - 基礎 `claudew` / `claudem` 已提升為 `bin/claudew` / `bin/claudem` 實體 script file (取代 alias 以避免 alias 對 `set -e` 與 stdin 行為的限制)
+  - `env_setup 自有 alias` 一律寫 `bin/bash/.bash_aliases` (git tracked)；alias 只引用變數名，不內嵌 token 值
+  - `LLM CLI alias` (`claude*` / `codex*` / `claudew-s` / `claudew-b` / `claudew2`) 由 `~/projects/ai/cc-plugin/scripts/aliases.sh` 單一擁有，`.bash_aliases` 只負責 source 它；不得在本 repo 內重複定義
+  - `~/.bash_local` (git-ignored) `只放變數`，不放 alias；由 `.bash_aliases` 於 alias 定義前 source 一次，範本見 `docs/notes/bash-local-aliases.md`
+  - 基礎 `claudew` / `claudem` 已提升為 `bin/claudew` / `bin/claudem` 實體 script file (取代 alias 以避免 alias 對 `set -e` 與 stdin 行為的限制)
 - 錯誤處理 (Error Handling)：
-    - 關鍵腳本使用 `set -euo pipefail`
-    - 缺相依工具 (`traceroute` / `nmap`) 時直接報錯退出，避免 silently 產出空報告
+  - 關鍵腳本使用 `set -euo pipefail`
+  - 缺相依工具 (`traceroute` / `nmap`) 時直接報錯退出，避免 silently 產出空報告
 - 記錄日誌 (Logging)：
-    - pm2 任務輸出由 pm2 收集；audit 報告以 `term_log` / `md_log` 寫入 `$AUDIT_REPORT_DIR`
+  - pm2 任務輸出由 pm2 收集；audit 報告以 `term_log` / `md_log` 寫入 `$AUDIT_REPORT_DIR`
 - 設定儲存 (Configuration)：
-    - dotfiles 由 `scripts/bash_env_setup.sh` 軟連結到 `~/`
-    - 全機 `/etc/*` 設定由 `run.sh` 軟連結到 `./tmp/`
-    - 個人敏感設定一律存於 `~/.config/env_setup/settings.private.sh` (git-ignored)
+  - dotfiles 由 `scripts/bash_env_setup.sh` 軟連結到 `~/`
+  - 全機 `/etc/*` 設定由 `run.sh` 軟連結到 `./tmp/`
+  - 個人敏感設定一律存於 `~/.config/env_setup/settings.private.sh` (git-ignored)
