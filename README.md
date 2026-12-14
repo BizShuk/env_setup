@@ -168,7 +168,7 @@
 
 ### 觀測排程與稽核報告 (Observability Cron & Audit Reports)
 
-`ecosystem.config.js` 透過 pm2 註冊一組 `Local` namespace 的非安裝類檢測任務：`Disk Cleanup Preview` (`./scripts/cleanup/all.sh`)、安全稽核 (`Launch Audit` / `Login Audit` / `Network Security Audit`)、`EnvSetup Probe System Health` (`./scripts/system/show.sh`)、`EnvSetup Probe Storage Device` (`./scripts/io/probe.sh`)、`Backup Status Audit` (`./scripts/backup/list.sh`)、`EnvSetup Probe Energy Wakeup` (`./scripts/system/energy.sh`) 與 `Network Private Route Topology` (`./scripts/network/lanroute`)。
+`ecosystem.config.js` 透過 pm2 註冊一組 `Local` namespace 的非安裝類檢測任務：`Disk Cleanup Preview` (`./scripts/cleanup/all.sh`)、安全稽核 (`EnvSetup Audit Launch` / `EnvSetup Audit Login` / `EnvSetup Audit Network Security`)、`EnvSetup Probe System Health` (`./scripts/system/show.sh`)、`EnvSetup Probe Storage Device` (`./scripts/io/probe.sh`)、`EnvSetup Audit Backup Status` (`./scripts/backup/list.sh`)、`EnvSetup Probe Energy Wakeup` (`./scripts/system/energy.sh`) 與 `Network Private Route Topology` (`./scripts/network/lanroute`)。
 
 `領域流程 (Domain Flow):`
 
@@ -204,6 +204,7 @@ flowchart TD
 ## 使用方式 (Usage)
 
 ### 1. 機器初始化
+
 ```bash
 # 依當前 OS 自動顯示安裝清單並確認 [Y/n] 後執行 install:mac / install:ubuntu
 pnpm run run:install
@@ -220,6 +221,7 @@ pnpm run install:go
 ```
 
 ### 2. 軟連結與 IDE Profile
+
 ```bash
 ./run.sh
 ```
@@ -284,6 +286,7 @@ pnpm run run:io:bench -- /Volumes/backup
 ```
 
 ### 4. macOS 稽核與清理
+
 ```bash
 # pnpm run (推薦)
 pnpm run run:cleanup                                  # preview all
@@ -328,6 +331,7 @@ pnpm run run:network:lanhosts -- 192.168.1.0/24
 ```
 
 ### 6. macOS 固定區域網路 IP
+
 ```bash
 ./bin/mac/mac_static_ip.sh status
 ./bin/mac/mac_static_ip.sh set 192.168.1.100 255.255.255.0 192.168.1.1 1.1.1.1 8.8.8.8
@@ -339,12 +343,14 @@ pnpm run run:network:lanhosts -- 192.168.1.0/24
 優先在路由器設定 DHCP reservation，避免固定 IP 與 DHCP pool 內其他裝置衝突。
 
 ### 7. 開發者 helper
+
 ```bash
 ./bin/json < ./some.json
 ./bin/find_symbolic_link ~/bin
 ```
 
 ### 8. 啟動排程
+
 ```bash
 pm2 apply
 ```

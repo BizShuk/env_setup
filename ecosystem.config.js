@@ -67,7 +67,7 @@ module.exports = {
         // 備份狀態稽核 (週二 04:30)：檢查 macOS defaults 偏好設定之最新快照時間戳與備份檔案完整性
         {
             namespace: "Local",
-            name: "Backup Status Audit - Weekly",
+            name: "EnvSetup Audit Backup Status - Weekly",
             script: "./scripts/backup/list.sh",
             cron: "30 4 * * 2"
         },
@@ -81,21 +81,21 @@ module.exports = {
         // 網路安全稽核 (週四 04:00)：檢查 macOS 防火牆狀態、監聽通訊埠、網路共享服務並產出 markdown 報告
         {
             namespace: "Local",
-            name: "Network Security Audit - Weekly",
+            name: "EnvSetup Audit Network Security - Weekly",
             script: "./bin/mac/network_security_audit-mac.sh",
             cron: "0 4 * * 4"
         },
         // 系統啟動項目稽核 (週五 04:00)：檢查 macOS LaunchDaemons 與 LaunchAgents 之設定、狀態與簽名並產出報告
         {
             namespace: "Local",
-            name: "Launch Audit - Weekly",
+            name: "EnvSetup Audit Launch - Weekly",
             script: "./bin/mac/launch_audit-mac.sh",
             cron: "0 4 * * 5"
         },
         // 使用者登入項目稽核 (週五 04:30)：檢查本機使用者登入自啟項目 (Login Items) 與背景背景程式並產出報告
         {
             namespace: "Local",
-            name: "Login Audit - Weekly",
+            name: "EnvSetup Audit Login - Weekly",
             script: "./bin/mac/login_audit-mac.sh",
             cron: "30 4 * * 5"
         },
