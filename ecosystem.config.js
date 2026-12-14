@@ -128,6 +128,24 @@ module.exports = {
             name: "Network Topology Web - Always",
             script: "./scripts/network/web/server.mjs",
             args: ["--port", "8787"]
+        },
+        // Docker buildkit cache 每日 04:00 回收, 保留 5GB LRU; optional: 只在有 Docker 的機器 (liva, mac-server) resume.
+        {
+            namespace: "Local",
+            name: "Docker Build Cache Prune - Daily",
+            script: "./scripts/cleanup/docker-build-cache-prune.sh",
+            optional: true,
+            cron: "0 4 * * *",
+            max_restarts: 1
+        },
+        // Docker dangling image 每週日 03:30 回收; optional: 只在有 Docker 的機器 (liva, mac-server) resume.
+        {
+            namespace: "Local",
+            name: "Docker Image Prune - Weekly",
+            script: "./scripts/cleanup/docker-image-prune.sh",
+            optional: true,
+            cron: "30 3 * * 0",
+            max_restarts: 1
         }
     ]
 };

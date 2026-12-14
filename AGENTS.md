@@ -85,6 +85,7 @@
 │   │   ├── all.sh / _lib_cleanup.sh
 │   │   ├── system_log.sh / system_tmp.sh / cache_user.sh
 │   │   ├── docker.sh / brew.sh / node.sh / python.sh / go.sh
+│   │   ├── docker-build-cache-prune.sh / docker-image-prune.sh  # pm2 排程 (optional)
 │   │   └── ai.sh / browser.sh / app.sh
 │   ├── disk/                      # mount_disk.sh / mount_disk_by_fstab.sh
 │   ├── dump/                      # 開發環境清單匯出 (Homebrew, VS Code, Antigravity)

@@ -16,6 +16,7 @@ TOOLS=(
     bizshuk/mdserver
     bizshuk/vdl
     bizshuk/gx
+    bizshuk/yfin
 )
 
 command -v go >/dev/null || {
