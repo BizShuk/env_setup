@@ -31,7 +31,6 @@ brew "mysql-client"
 # Port scanning utility for large networks (used by scripts/network/lanhosts)
 brew "nmap"
 # Create, run, and share large language models (LLMs)
-brew "ollama"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Search tool like grep and The Silver Searcher

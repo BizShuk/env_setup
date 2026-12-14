@@ -127,13 +127,6 @@ check_step_status() {
                 echo "pending"
             fi
             ;;
-        install:ollama)
-            if command -v ollama >/dev/null 2>&1 || [ -x /opt/homebrew/bin/ollama ]; then
-                echo "installed"
-            else
-                echo "pending"
-            fi
-            ;;
         install:apt)
             dpkg -s build-essential locales curl jq >/dev/null 2>&1 && echo "installed" || echo "pending"
             ;;
@@ -179,7 +172,6 @@ case "${MODE}" in
             "install:uv|uv.sh|Astral uv Python toolchain"
             "install:vim|vim.sh|Vim 9.2 from source & plugin submodules"
             "install:git-secret|git-secret.sh|git-secret from source"
-            "install:ollama|ollama.mac.sh|Ollama LLM & launchctl environment"
         )
         ;;
     ubuntu)

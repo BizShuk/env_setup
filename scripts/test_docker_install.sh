@@ -141,7 +141,6 @@ echo "=== Phase 5: Asserting macOS tasks exit 0 on Linux ==="
 ./scripts/bash.mac.sh
 ./scripts/ctags.mac.sh
 ./scripts/openssl.mac.sh
-./scripts/ollama.mac.sh
 echo "All macOS tasks exited 0 successfully on Linux container!"
 
 echo "=== Verification completed successfully! ==="

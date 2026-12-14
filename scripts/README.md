@@ -6,7 +6,7 @@ This directory contains scripts for installing and configuring various developme
 
 - **`mac.sh`**: Main setup script for macOS environments.
 - **`ubuntu.sh`**: Main setup script for Ubuntu Linux environments.
-- **`*.mac.sh`** (`brew.mac.sh`, `basic.mac.sh`, `bash.mac.sh`, `ctags.mac.sh`, `openssl.mac.sh`, `ollama.mac.sh`): macOS-specific package installation scripts.
+- **`*.mac.sh`** (`brew.mac.sh`, `basic.mac.sh`, `bash.mac.sh`, `ctags.mac.sh`, `openssl.mac.sh`): macOS-specific package installation scripts.
 - **`*.ubuntu.sh`** (`apt.ubuntu.sh`, `locale.ubuntu.sh`, `timezone.ubuntu.sh`, `user.ubuntu.sh`, `git.ubuntu.sh`, `openssl.ubuntu.sh`, `webmin.ubuntu.sh`): Ubuntu-specific package installation scripts.
 
 ## Tool-specific Setup
