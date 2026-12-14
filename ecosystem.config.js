@@ -37,14 +37,14 @@ module.exports = {
         // 預設 Go 工具每日更新 (每日 18:30)：以 go install ...@master 重裝 bin/go_default_tools.sh 清單內所有 BizShuk Go CLI
         {
             namespace: "Local",
-            name: "Go Default Tools Update - Daily",
+            name: "Golang Default Tools Update - Daily",
             script: "./bin/go_default_tools.sh",
             cron: "30 18 * * *"
         },
         // 系統健康探測 (週一 04:00)：每週一開工前聚合探測 CPU、記憶體、作業系統、GPU、螢幕、音訊與實體介面狀態
         {
             namespace: "Local",
-            name: "System Health Probe - Weekly",
+            name: "EnvSetup Probe System Health - Weekly",
             script: "./scripts/system/show.sh",
             cron: "0 4 * * 1"
         },
@@ -52,7 +52,7 @@ module.exports = {
         // 刻意排在工作時段而非其他稽核的凌晨時段：機器在 04:00 是閒置或睡眠狀態，量到的耗電排行沒有意義
         {
             namespace: "Local",
-            name: "Energy Wakeup Probe - Daily",
+            name: "EnvSetup Probe Energy Wakeup - Daily",
             script: "./scripts/system/energy.sh",
             args: ["--interval", "10", "--top", "20"],
             cron: "0 10,14,18,22 * * *"
@@ -60,7 +60,7 @@ module.exports = {
         // 實體儲存裝置探測 (週一 05:00)：探測本機實體磁碟、NVMe/SATA/USB 傳輸介面、型號與掛載點
         {
             namespace: "Local",
-            name: "Storage Device Probe - Weekly",
+            name: "EnvSetup Probe Storage Device - Weekly",
             script: "./scripts/io/probe.sh",
             cron: "0 5 * * 1"
         },
@@ -74,7 +74,7 @@ module.exports = {
         // 私有路由拓撲掃描 (週三 04:00)：以 traceroute 探測公網第 1 跳並對沿途私有子網段執行 host discovery
         {
             namespace: "Local",
-            name: "Private Route Topology - Weekly",
+            name: "Network Private Route Topology - Weekly",
             script: "./scripts/network/lanroute",
             cron: "0 4 * * 3"
         },
