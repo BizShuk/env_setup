@@ -10,7 +10,7 @@
 
 `領域流程 (Domain Flow):`
 
-1. 使用者在新機器 clone repo 並執行 `pnpm run install`（依 OS 分派 `install:mac` / `install:ubuntu`，依序執行 `install:<package>`）或 `./scripts/mac.sh` / `./scripts/ubuntu.sh`。
+1. 使用者在新機器 clone repo 並執行 `pnpm run run:install`（依 OS 分派 `install:mac` / `install:ubuntu`，依序執行 `install:<package>`）或 `./scripts/mac.sh` / `./scripts/ubuntu.sh`。
 2. `mac.sh` 內部 `source settings.sh`，再依序呼叫 `bash_env_setup.sh`、`brew.mac.sh`、`basic.mac.sh`、`go.sh`、`uv.sh`。
 3. `brew.mac.sh` 安裝指定版本 Homebrew 並輸出 `~/.bash_plugin`；`go.sh` 下載 `go1.26.11` tarball 解到 `~/.local/`，同時把 `go` 軟連結到 `~/bin/`。
 
@@ -206,10 +206,10 @@ flowchart TD
 ### 1. 機器初始化
 ```bash
 # 依當前 OS 自動顯示安裝清單並確認 [Y/n] 後執行 install:mac / install:ubuntu
-pnpm run install
+pnpm run run:install
 
 # 自動確認不詢問
-YES=1 pnpm run install
+YES=1 pnpm run run:install
 
 # 單獨執行特定 package
 pnpm run install:go

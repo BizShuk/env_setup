@@ -16,7 +16,7 @@ fi
 sudo apt-get update && sudo apt-get upgrade -y
 
 # Dev packages
-sudo apt-get install -y build-essential update-locale locales
+sudo apt-get install -y build-essential locales
 sudo apt-get install -y autoconf make cmake
 sudo apt-get install -y python3-dev
 sudo apt-get install -y openssh-server libssl-dev
