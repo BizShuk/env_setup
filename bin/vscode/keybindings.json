@@ -676,6 +676,11 @@
         "when": "sideBarFocus && activeViewlet == 'workbench.view.scm'"
     },
     {
+        "key": "alt+cmd+c",
+        "command": "copyRelativeFilePath",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
         "key": "cmd+shift+s",
         "command": "superset.terminals.focus"
     },
@@ -754,8 +759,8 @@
         "when": "isDevelopment"
     },
     {
-        "key": "shift+cmd+v",
-        "command": "livePreview.start.internalPreview.atFile",
+        "key": "cmd+k v",
+        "command": "-html.showPreviewToSide",
         "when": "editorLangId == 'html'"
     }
 ]

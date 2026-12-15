@@ -46,7 +46,7 @@
     "workbench.editorAssociations": {
         "*.copilotmd": "vscode.markdown.preview.editor",
         // "*.md": "vscode.markdown.preview.editor",
-        // "*.html": "vscode.markdown.preview.editor",
+        "*.html": "superset.htmlPreview",
         // "*.mm.md": "markmap-vscode.markmap",
         "*.markdown": "default",
         "*.csv": "csv.editor"
