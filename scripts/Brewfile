@@ -57,6 +57,8 @@ brew "steipete/tap/camsnap"
 brew "steipete/tap/imsg"
 # Lightning-fast macOS screenshots & AI vision analysis
 brew "steipete/tap/peekaboo"
+# Apple Reminders CLI for macOS
+brew "steipete/tap/remindctl"
 # Command-line ElevenLabs TTS with mac-style flags
 brew "steipete/tap/sag"
 # Spectral visualization CLI for audio files
