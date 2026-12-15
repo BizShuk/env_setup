@@ -23,7 +23,6 @@ mikestead.dotenv
 ms-python.debugpy
 ms-python.python
 ms-python.vscode-python-envs
-ms-vscode.live-server
 naumovs.color-highlight
 nhoizey.gremlins
 peterschmalfeldt.explorer-exclude
@@ -31,7 +30,6 @@ pkief.material-icon-theme
 qwtel.sqlite-viewer
 shuk.superset
 takumii.markdowntable
-tht13.html-preview-vscode
 timonwong.shellcheck
 tomoki1207.pdf
 yahyabatulu.vscode-markdown-alert
