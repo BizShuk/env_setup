@@ -2,32 +2,25 @@
 # backup — 統一備份入口 (合併自舊 bin/backup 與 bin/backupSync)
 #
 # 常用範例 (Simple Cases):
-#   backup ~/Documents/Archive /Volumes/USB/Archive                         # 只加不減
-#   backup ~/Documents/Archive /Volumes/USB/Archive --delete-extra-target   # 鏡像: 刪除目標多出檔案
-#   backup ~/Downloads/done /Volumes/USB/done --delete-source               # 搬移: 備份後刪除來源
+#   backup ~/Documents/Archive /Volumes/USB/Archive                         # 複製 Archive 目錄到 USB 下
+#   backup ~/Documents/Archive/ /Volumes/USB/Archive                        # 複製 Archive 內容到 USB/Archive
+#   backup --delete ~/Documents/Archive/ /Volumes/USB/Archive               # 鏡像: 刪除目標多出檔案
+#   backup --remove-source-files ~/Downloads/done/ /Volumes/USB/done        # 搬移: 備份後刪除來源檔案
 #   backup . /Volumes/USB/photos                                            # 備份當前目錄
 #   backup /Volumes/action liva:/mnt/backup-sda1/action                     # 備份到遠端 (ssh)
+#   backup --exclude='*.tmp' ~/Documents/Archive/ /Volumes/USB/Archive      # 傳遞額外 rsync 選項
 #
 # 用法 (Usage):
-#   backup <source_dir> <target_dir> [--delete-extra-target] [--delete-source]
-#   注意: source 與 target 皆必須已存在; target 結尾不可有 '/'
+#   backup [rsync_opts...] <source_dir> <target_dir>
+#   注意: source 與 target 上層目錄必須已存在 (target 子目錄不存在時自動建立)
 #   遠端 (Remote): 寫成 [user@]host:/path, 透過 ssh 傳輸; source 與 target 最多一邊是遠端
+#   最後兩個參數為 source 與 target, 其餘前方參數原封不動補在預設 rsync 選項後方
 #
 # 預設行為 (Default):
-#   1. 複製 source 目錄的「內容」到 target (source 自動補尾端 '/')
+#   1. 依 rsync 原生規則處理尾端 '/' (source 不加 '/' 會複製目錄本身, 加 '/' 只複製內容)
 #   2. 排除清單 = ~/backup.ignore (不存在則自動建立空檔)
-#   3. rsync 選項 = -avL --progress --exclude-from=~/backup.ignore
+#   3. rsync 選項 = -avL8 --progress --exclude-from=~/backup.ignore
 #   4. 差異清單 = ./tmp/archive.diff (rsync dry-run, 套用同一份排除清單; 空檔 = 無差異)
-#
-# --delete-extra-target (Force Mirror):
-#   1. rsync 加 --delete, 目標端多出檔案會被刪除 (被排除的檔案保留)
-#
-# --delete-source (Move):
-#   1. rsync 加 --remove-source-files, 已成功複製到目標的來源檔案會被刪除
-#   2. 被排除清單排除的檔案保留在來源; 之後清除來源內的空目錄
-#   3. 來源已清空, 略過差異比對
-#
-# 兩個刪除選項執行前都需手動輸入 "yes" 確認
 #--help-end
 
 set -euo pipefail
@@ -48,44 +41,40 @@ dir_exists() {
     fi
 }
 
+# 確保本機或遠端目標目錄存在 (僅建立最後一層子目錄, 避免上層未掛載時誤建)
+ensure_dir() {
+    if dir_exists "$1"; then
+        return 0
+    fi
+    if is_remote "$1"; then
+        ssh "${1%%:*}" "mkdir $(printf '%q' "${1#*:}")"
+    else
+        mkdir "$1"
+    fi
+}
+
 # ---- 參數解析 (Argument Parsing) -------------------------------------------
-delete_extra_target=0
-delete_source=0
-positional=()
+if [ "$#" -eq 1 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ]; }; then
+    sed -n '2,/^#--help-end/p' "$0" | sed '$d'
+    exit 0
+fi
 
-while [ "$#" -gt 0 ]; do
-    case "$1" in
-        --delete-extra-target)
-            delete_extra_target=1
-            shift
-            ;;
-        --delete-source)
-            delete_source=1
-            shift
-            ;;
-        -h|--help)
-            sed -n '2,/^#--help-end/p' "$0" | sed '$d'
-            exit 0
-            ;;
-        -*)
-            echo "Unknown option: $1" >&2
-            exit 1
-            ;;
-        *)
-            positional+=("$1")
-            shift
-            ;;
-    esac
-done
-
-if [ "${#positional[@]}" -ne 2 ]; then
-    echo "Usage: backup <source_dir> <target_dir> [--delete-extra-target] [--delete-source]" >&2
+if [ "$#" -lt 2 ]; then
+    echo "Usage: backup [rsync_opts...] <source_dir> <target_dir>" >&2
     exit 1
 fi
-backup_source="${positional[0]}"
-backup_path="${positional[1]}"
 
-if is_remote "$backup_source" && is_remote "$backup_path"; then
+args=("$@")
+last_idx=$(( ${#args[@]} - 1 ))
+src_idx=$(( ${#args[@]} - 2 ))
+backup_source="${args[$src_idx]}"
+backup_target="${args[$last_idx]}"
+extra_rsync_opts=()
+if [ "$src_idx" -gt 0 ]; then
+    extra_rsync_opts=("${args[@]:0:$src_idx}")
+fi
+
+if is_remote "$backup_source" && is_remote "$backup_target"; then
     echo "Source and target cannot both be remote. Exiting." >&2
     exit 1
 fi
@@ -94,8 +83,6 @@ if ! dir_exists "$backup_source"; then
     echo "Source path $backup_source does not exist. Exiting." >&2
     exit 1
 fi
-# 補尾端斜線: rsync 複製目錄「內容」而非目錄本身
-backup_source="${backup_source%/}/"
 
 # ---- 排除清單 (Exclude File) -----------------------------------------------
 backup_ignore_path="${HOME}/backup.ignore"
@@ -105,59 +92,37 @@ if [ ! -f "$backup_ignore_path" ]; then
 fi
 
 # ---- 目標路徑驗證 (Target Validation) --------------------------------------
-if ! dir_exists "$backup_path"; then
-    echo "Backup path $backup_path does not exist. Exiting." >&2
+if ! ensure_dir "$backup_target"; then
+    echo "Failed to create backup path $backup_target. Exiting." >&2
     exit 1
-fi
-
-# 拒絕尾端斜線, 避免 rsync 將多餘的 "/" 視為再進一層
-if [[ "$backup_path" == */ ]]; then
-    echo "Backup path must not end with '/'. Exiting." >&2
-    exit 1
-fi
-
-# ---- 刪除確認 (Delete Confirmation) ----------------------------------------
-if [ "$delete_extra_target" -eq 1 ] || [ "$delete_source" -eq 1 ]; then
-    [ "$delete_extra_target" -eq 1 ] && echo "This will delete target files that are not in source: ${backup_path}"
-    [ "$delete_source" -eq 1 ] && echo "This will delete source files after they are copied: ${backup_source}"
-    read -r -p "Type 'yes' to continue: " force_continue
-    if [ "$force_continue" != "yes" ]; then
-        echo "Aborted."
-        exit 1
-    fi
 fi
 
 # ---- 執行 rsync (Run Rsync) ------------------------------------------------
 echo "From: ${backup_source}"
-echo "To:   ${backup_path}"
+echo "To:   ${backup_target}"
 
-rsync_opts=(-avL --progress --exclude-from="${backup_ignore_path}")
-[ "$delete_extra_target" -eq 1 ] && rsync_opts+=(--delete)
-[ "$delete_source" -eq 1 ] && rsync_opts+=(--remove-source-files)
-
-rsync "${rsync_opts[@]}" "${backup_source}" "${backup_path}"
-
-# ---- 清除來源空目錄 (Prune Source) -----------------------------------------
-if [ "$delete_source" -eq 1 ]; then
-    if is_remote "$backup_source"; then
-        ssh "${backup_source%%:*}" "find $(printf '%q' "${backup_source#*:}") -mindepth 1 -type d -empty -delete"
-    else
-        find "${backup_source}" -mindepth 1 -type d -empty -delete
-    fi
-    echo "Source files removed. Skip diffing."
-    exit 0
+rsync_opts=(-avL8 --progress --exclude-from="${backup_ignore_path}")
+diff_opts=(-rLnci8 --exclude-from="${backup_ignore_path}")
+if is_remote "$backup_source" || is_remote "$backup_target"; then
+    rsync_opts+=(-e ssh)
+    diff_opts+=(-e ssh)
 fi
+[ "${#extra_rsync_opts[@]}" -gt 0 ] && rsync_opts+=("${extra_rsync_opts[@]}")
+
+rsync "${rsync_opts[@]}" "${backup_source}" "${backup_target}"
 
 # ---- 差異比對 (Diff) -------------------------------------------------------
 # 用 rsync dry-run 比對內容 (-c checksum), 與備份共用同一份排除清單
-# 輸出格式為 rsync itemize: ">f" = 內容不同或目標缺少, "*deleting" = 目標多出
+# 輸出格式為 rsync itemize: ">f" = 內容不同或目標缺少
 echo ""
 echo "Start diffing..."
 
 # 確保 tmp/ 目錄存在
 mkdir -p tmp
 
-rsync -rLnci --delete --exclude-from="${backup_ignore_path}" \
-    "${backup_source}" "${backup_path}" > tmp/archive.diff
+[ "${#extra_rsync_opts[@]}" -gt 0 ] && diff_opts+=("${extra_rsync_opts[@]}")
+
+rsync "${diff_opts[@]}" \
+    "${backup_source}" "${backup_target}" > tmp/archive.diff
 
 echo "Finished diffing. Check tmp/archive.diff for details."

@@ -8,12 +8,13 @@
 # Temporary files and folders
 
 tmp/
-*.tmp
-*~
+_.tmp
+_~
 
 # macOS specific files
 
 .DS_Store
+._*
 
 # Node.js dependencies
 
@@ -21,8 +22,8 @@ node_modules/
 
 # Python cache
 
-__pycache__/
-*.pyc
+**pycache**/
+\*.pyc
 
 # VSCode settings
 
@@ -36,15 +37,9 @@ CapCut/JianyingPro Prerender
 CapCut/JianyingPro Presets
 CapCut/JianyingPro Materials
 CapCut/com.lemon.database
-default/Documents
-default/Downloads
-default/Desktop
-
-# Root-level folders
-
-/Documents
-/Downloads
-/Desktop
+default/tmp/Documents
+default/tmp/Downloads
+default/tmp/Desktop
 
 # homebrew
 
