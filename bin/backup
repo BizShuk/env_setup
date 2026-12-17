@@ -11,8 +11,8 @@
 #   backup --exclude='*.tmp' ~/Documents/Archive/ /Volumes/USB/Archive      # 傳遞額外 rsync 選項
 #
 # 用法 (Usage):
-#   backup [rsync_opts...] <source_dir> <target_dir>
-#   注意: source 與 target 上層目錄必須已存在 (target 子目錄不存在時自動建立)
+#   backup [rsync_opts...] <source> <target_dir>
+#   注意: source 可為檔案或目錄; source 與 target 上層目錄必須已存在 (target 子目錄不存在時自動建立)
 #   遠端 (Remote): 寫成 [user@]host:/path, 透過 ssh 傳輸; source 與 target 最多一邊是遠端
 #   最後兩個參數為 source 與 target, 其餘前方參數原封不動補在預設 rsync 選項後方
 #
@@ -30,6 +30,15 @@ set -euo pipefail
 is_remote() {
     local head="${1%%/*}"
     [[ "$head" == *:* ]]
+}
+
+# 檢查本機或遠端路徑 (檔案或目錄) 是否存在
+path_exists() {
+    if is_remote "$1"; then
+        ssh "${1%%:*}" "test -e $(printf '%q' "${1#*:}")"
+    else
+        [ -e "$1" ]
+    fi
 }
 
 # 檢查本機或遠端目錄是否存在
@@ -60,7 +69,7 @@ if [ "$#" -eq 1 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ]; }; then
 fi
 
 if [ "$#" -lt 2 ]; then
-    echo "Usage: backup [rsync_opts...] <source_dir> <target_dir>" >&2
+    echo "Usage: backup [rsync_opts...] <source> <target_dir>" >&2
     exit 1
 fi
 
@@ -79,7 +88,7 @@ if is_remote "$backup_source" && is_remote "$backup_target"; then
     exit 1
 fi
 
-if ! dir_exists "$backup_source"; then
+if ! path_exists "$backup_source"; then
     echo "Source path $backup_source does not exist. Exiting." >&2
     exit 1
 fi
