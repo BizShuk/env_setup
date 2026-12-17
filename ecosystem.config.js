@@ -146,6 +146,23 @@ module.exports = {
             optional: true,
             cron: "30 3 * * 0",
             max_restarts: 1
+        },
+        // 每日 06:00 透過 backup CLI 將 ~/Documents 備份至 liva:/mnt/backup-sda1/ (exFAT 相容 rsync 參數); optional: 僅於需要備份的主機 resume.
+        {
+            namespace: "Backup",
+            name: "Documents Backup Liva - Daily",
+            script: "backup",
+            args: [
+                "--no-perms",
+                "--no-owner",
+                "--no-group",
+                "--modify-window=2",
+                "/Users/shuk/Documents",
+                "liva:/mnt/backup-sda1/"
+            ],
+            instances: 1,
+            cron: "0 6 * * *",
+            optional: true
         }
     ]
 };
