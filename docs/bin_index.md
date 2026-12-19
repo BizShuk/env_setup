@@ -75,6 +75,7 @@
 | `file_encoding`               | 開發者 helper     | 編碼偵測                                                      |
 | `reverse_ln`                  | 開發者 helper     | 反向 symlink (來源 → 目標)                                     |
 | `generate_https_cert`         | 憑證              | 產生 self-signed HTTPS 憑證                                    |
+| `generate_password`           | 安全 / 密碼       | 互動式 wizard，透過 `openssl` 產生指定格式與長度的隨機密碼       |
 | `generator_pem.sh`            | 憑證              | 產生 PEM                                                       |
 | `backup` / `backupSync`       | 備份              | 備份單檔 / 同步備份                                              |
 | `ssoLogin.sh` / `ssoLogin_faas.sh` | 登入          | SSO / FaaS 登入                                                |
@@ -129,6 +130,7 @@
 | `bin/mac/_lib_audit.sh` | macOS 稽核腳本共用 | `term_log`, `md_log`, `log`, `header`, `status`, `audit_init` (回填 `REPORT_FILE`) |
 
 使用範例 (`bin/mac/launch_audit-mac.sh`):
+
 ```bash
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 . "$SCRIPT_DIR/_lib_audit.sh"
