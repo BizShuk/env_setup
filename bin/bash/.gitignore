@@ -107,7 +107,6 @@ npm-debug.log*
 out/
 dist/
 build/
-lib/
 *.js.map
 *.mjs.map
 *.cjs.map
