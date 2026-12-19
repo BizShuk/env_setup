@@ -103,6 +103,8 @@ alias mdtree="tree -f --charset utf8 | sed -E  -e 's:\./::g' -e 's:─ (.*)/(.*)
 alias genREADME='echo $(basename $(pwd)) >README.md; mdtree >> README.md'
 
 ## Development & Python ##
+alias n='pnpm' # [node] Shorthand for pnpm
+
 # [python] Prefer Python 3 over Python 2.7 for default python and python-config aliases
 if command -v python3 >/dev/null 2>&1; then
     alias python='python3'
