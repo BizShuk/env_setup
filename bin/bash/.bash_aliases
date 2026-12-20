@@ -143,6 +143,8 @@ alias music_play="mplayer -shuffle -- */**.mp3" # [media] Shuffle and play local
 ## Database ##
 alias mysqlliva='mysql --defaults-group-suffix=liva' # [db] Connect to liva MySQL using [clientliva] in ~/.my.cnf
 
+## Operations & Automation ##
+alias ap='ansible-playbook' # [ops] Shorthand for ansible-playbook
 
 # [ai] Load LLM CLI provider profile aliases (claude / codex)
 # 來源 (owner): ~/projects/ai/cc-plugin/scripts/aliases.sh
