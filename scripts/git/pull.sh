@@ -2,11 +2,13 @@
 # Fast-forward pull latest master for every git repo at ~/projects/* and ~/projects/*/*.
 # Skips repos that are not on master, have uncommitted tracked changes, or lack an upstream,
 # so local work is never merged, rebased, or overwritten.
-# After an update, runs `pnpm run install` if package.json and its `install` script exist.
+# After an update, runs `pnpm run install` if package.json and its `install` script exist
+# (set ENV_SETUP_GIT_PULL_NPM_INSTALL=false to skip).
 # Parent repos that only group child repos are excluded; their children are still pulled.
 set -uo pipefail
 
 ROOT="${1:-$HOME/projects}"
+ENV_SETUP_GIT_PULL_NPM_INSTALL="${ENV_SETUP_GIT_PULL_NPM_INSTALL:-true}"
 export GIT_TERMINAL_PROMPT=0
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"
 
@@ -90,8 +92,10 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     else
         echo "UPDATE  $name ($(git -C "$dir" rev-list --count "$before..$after") commits)"
         updated=$((updated + 1))
-        if ! run_post_pull_install "$dir" "$name"; then
-            failed=$((failed + 1)); failed_repos+="FAIL    $name: post-pull install failed"$'\n'
+        if [ "$ENV_SETUP_GIT_PULL_NPM_INSTALL" != "false" ]; then
+            if ! run_post_pull_install "$dir" "$name"; then
+                failed=$((failed + 1)); failed_repos+="FAIL    $name: post-pull install failed"$'\n'
+            fi
         fi
     fi
 done
