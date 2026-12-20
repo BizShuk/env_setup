@@ -57,11 +57,7 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     dir="${dir%/}"
     [ -e "$dir/.git" ] || continue
     name="${dir#"$HOME"/}"
-    status_args=(--porcelain --untracked-files=no)
     case "$name" in
-        # Submodule pointers drift here by design; only the repo's own files count as dirty.
-        projects/ai/m-agent | projects/default/pkg | projects/product/ip-incubation)
-            status_args+=(--ignore-submodules=all) ;;
         projects/ai | projects/platform | projects/product | projects/tools) continue ;;
     esac
 
@@ -72,7 +68,9 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     if ! git -C "$dir" rev-parse -q --verify '@{upstream}' >/dev/null; then
         skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
     fi
-    if [ -n "$(git -C "$dir" status "${status_args[@]}")" ]; then
+    # Ignore submodule pointer drift (e.g. new commits inside a submodule);
+    # only the repo's own tracked files count as dirty.
+    if [ -n "$(git -C "$dir" status --porcelain --untracked-files=no --ignore-submodules=all)" ]; then
         skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
     fi
 
