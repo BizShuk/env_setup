@@ -2,12 +2,51 @@
 # Fast-forward pull latest master for every git repo at ~/projects/* and ~/projects/*/*.
 # Skips repos that are not on master, have uncommitted tracked changes, or lack an upstream,
 # so local work is never merged, rebased, or overwritten.
+# After an update, runs `pnpm run install` if package.json and its `install` script exist.
 # Parent repos that only group child repos are excluded; their children are still pulled.
 set -uo pipefail
 
 ROOT="${1:-$HOME/projects}"
 export GIT_TERMINAL_PROMPT=0
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"
+
+run_post_pull_install() {
+    local dir="$1"
+    local name="$2"
+    local pkg_json="$dir/package.json"
+    local check_out install_out
+
+    if [ ! -f "$pkg_json" ]; then
+        echo "[Warning] $name: package.json not found, skipping pnpm run install"
+        return 0
+    fi
+
+    if ! check_out=$(node -e '
+        const fs = require("fs");
+        const pkg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+        if (pkg && pkg.scripts && typeof pkg.scripts.install === "string" && pkg.scripts.install.trim() !== "") {
+            console.log("ok");
+        } else {
+            console.log("missing");
+        }
+    ' "$pkg_json" 2>&1); then
+        echo "[Error] $name: failed to check package.json: ${check_out//$'\n'/ }"
+        return 1
+    fi
+
+    if [ "$check_out" != "ok" ]; then
+        echo "[Warning] $name: install script not found in package.json, skipping pnpm run install"
+        return 0
+    fi
+
+    if ! install_out=$(pnpm --dir "$dir" run install 2>&1); then
+        echo "[Error] $name: pnpm run install failed: ${install_out//$'\n'/ }"
+        return 1
+    fi
+
+    echo "INSTALL $name"
+    return 0
+}
 
 updated=0 current=0 skipped=0 failed=0
 skipped_repos="" failed_repos=""
@@ -51,6 +90,9 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     else
         echo "UPDATE  $name ($(git -C "$dir" rev-list --count "$before..$after") commits)"
         updated=$((updated + 1))
+        if ! run_post_pull_install "$dir" "$name"; then
+            failed=$((failed + 1)); failed_repos+="FAIL    $name: post-pull install failed"$'\n'
+        fi
     fi
 done
 
