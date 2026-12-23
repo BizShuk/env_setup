@@ -43,7 +43,7 @@
     "install:vscode": "bash scripts/install/vscode.sh",
     "install:antigravity": "bash scripts/install/antigravity.sh",
 
-    "run:setup": "./run.sh",
+    "run:setup": "./scripts/run.sh",
     "run:prereq": "./scripts/check_prereq.sh",
     "run:bash-env": "./scripts/bash_env_setup.sh",
     "run:settings": "./scripts/settings.sh",
