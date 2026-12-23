@@ -15,7 +15,6 @@ TOOLS=(
     bizshuk/proxy
     bizshuk/mdserver
     bizshuk/vdl
-    bizshuk/gx
     bizshuk/yfin
 )
 
