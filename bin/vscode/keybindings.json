@@ -237,10 +237,6 @@
         "command": "workbench.view.extension.github-cweijan-mysql"
     },
     {
-        "key": "ctrl+shift+t",
-        "command": "workbench.view.extension.todo"
-    },
-    {
         "key": "ctrl+shift+b",
         "command": "workbench.view.extension.univers-bits-activitybar"
     },

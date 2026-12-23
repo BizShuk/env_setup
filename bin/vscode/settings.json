@@ -46,6 +46,7 @@
     "workbench.editorAssociations": {
         "*.copilotmd": "vscode.markdown.preview.editor",
         // "*.md": "vscode.markdown.preview.editor",
+        "README.todo": "vscode.markdown.preview.editor",
         "*.html": "superset.htmlPreview",
         // "*.mm.md": "markmap-vscode.markmap",
         "*.markdown": "default",
@@ -643,6 +644,7 @@
     "prettier.tabWidth": 4,
     "prettier.htmlWhitespaceSensitivity": "ignore",
     // [python]
+    "python-envs.terminal.autoActivationType": "off",
     "python.defaultInterpreterPath": "/Users/shuk/.venv/bin/python",
     "python.terminal.activateEnvironment": true,
     "python.languageServer": "Default",
