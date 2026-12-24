@@ -729,5 +729,6 @@
     "workbench.editor.limit.value": 12,
     "workbench.editor.limit.perEditorGroup": true,
     "extensions.autoCheckUpdates": false,
-    "remote.autoForwardPortsSource": "hybrid"
+    "remote.autoForwardPortsSource": "hybrid",
+    "editor.accessibilitySupport": "off"
 }
