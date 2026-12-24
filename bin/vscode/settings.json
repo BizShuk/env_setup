@@ -235,6 +235,7 @@
     },
     "editor.fontFamily": "SF Mono",
     // [terminal]
+    "terminal.integrated.gpuAcceleration": "auto",
     "terminal.integrated.fontSize": 14,
     "terminal.integrated.fontFamily": "monospace",
     "terminal.integrated.copyOnSelection": true,
@@ -730,5 +731,7 @@
     "workbench.editor.limit.perEditorGroup": true,
     "extensions.autoCheckUpdates": false,
     "remote.autoForwardPortsSource": "hybrid",
-    "editor.accessibilitySupport": "off"
+    "editor.accessibilitySupport": "off",
+    "terminal.explorerKind": "both",
+    "terminal.external.osxExec": "Ghostty.app"
 }
