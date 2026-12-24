@@ -27,7 +27,13 @@ export LANG="en_US.UTF-8"
 ## set default env varaible ##
 export TERM="xterm-256color"
 #export CDPATH=.:$HOME:$project_dir;
-export PS1='\[$(tput bold)\]\[$(tput setaf 7)\][\[$(tput setaf 2)\]\u\[$(tput setaf 7)\]@\[$(tput setaf 6)\]\h\[$(tput setaf 7)\]]\[$(tput setaf 2)\]$PWD\[$(tput setaf 7)\]\$\[$(tput sgr0)\] '
+# Resolve colors once at startup; $(tput) inside PS1 would fork on every prompt
+ps1_white="\[$(tput bold)$(tput setaf 7)\]"
+ps1_green="\[$(tput setaf 2)\]"
+ps1_cyan="\[$(tput setaf 6)\]"
+ps1_reset="\[$(tput sgr0)\]"
+export PS1="${ps1_white}[${ps1_green}\u${ps1_white}@${ps1_cyan}\h${ps1_white}]${ps1_green}\$PWD${ps1_white}\\\$${ps1_reset} "
+unset ps1_white ps1_green ps1_cyan ps1_reset
 
 #Foreground & background colour commands
 #tput setab [1-7] # Set the background colour using ANSI escape

@@ -53,6 +53,6 @@ update_bash_plugin_block "nodejs" \
     '/^\[ -s ".*\/nvm\.sh" \] && /d' \
     '/^export PATH=.*\/versions\/node\/.*\/bin/d' <<EOF
 export NVM_DIR="${NVM_DIR}"
-[ -s "${NVM_DIR}/nvm.sh" ] && source "${NVM_DIR}/nvm.sh"
+[ -s "${NVM_DIR}/nvm.sh" ] && source "${NVM_DIR}/nvm.sh" --no-use
 export PATH="${NVM_DIR}/versions/node/${NODE_VER}/bin:\${PATH}"
-EOF
+:q
