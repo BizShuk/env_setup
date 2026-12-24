@@ -167,7 +167,7 @@ case "${MODE}" in
             "install:bash|bash.mac.sh|Homebrew Bash & login shell setup"
             "install:openssl|openssl.mac.sh|OpenSSL@3 toolchain & symlinks"
             "install:ctags|ctags.mac.sh|Universal Ctags via Homebrew"
-            "install:go|go.sh|Go 1.26.11 & golangci-lint"
+            "install:go|go.sh|Go 1.26.12 & golangci-lint"
             "install:nodejs|nodejs.sh|nvm, Node.js v24.11.1 & standalone pnpm"
             "install:uv|uv.sh|Astral uv Python toolchain"
             "install:vim|vim.sh|Vim 9.2 from source & plugin submodules"
@@ -184,7 +184,7 @@ case "${MODE}" in
             "run:bash-env|bash_env_setup.sh|Link bash & git dotfiles to HOME"
             "install:openssl|openssl.ubuntu.sh|OpenSSL 3.0.13 from source"
             "install:git|git.ubuntu.sh|Git 2.45.2 from source with docs"
-            "install:go|go.sh|Go 1.26.11 & golangci-lint"
+            "install:go|go.sh|Go 1.26.12 & golangci-lint"
             "install:nodejs|nodejs.sh|nvm, Node.js v24.11.1 & standalone pnpm"
             "install:uv|uv.sh|Astral uv Python toolchain"
             "install:vim|vim.sh|Vim 9.2 from source, ctags & plugin submodules"
@@ -198,7 +198,7 @@ case "${MODE}" in
             "run:bash-env|bash_env_setup.sh|Link bash & git dotfiles to HOME"
             "install:brew|brew.mac.sh|Homebrew 5.0.3, CA cert & Brewfile packages"
             "install:basic|basic.mac.sh|Basic CLI tools (curl, wget, jq)"
-            "install:go|go.sh|Go 1.26.11 & golangci-lint"
+            "install:go|go.sh|Go 1.26.12 & golangci-lint"
             "install:uv|uv.sh|Astral uv Python toolchain"
         )
         ;;

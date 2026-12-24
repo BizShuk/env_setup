@@ -12,7 +12,7 @@
 
 1. 使用者在新機器 clone repo 並執行 `pnpm run run:install`（依 OS 分派 `install:mac` / `install:ubuntu`，依序執行 `install:<package>`）或 `./scripts/mac.sh` / `./scripts/ubuntu.sh`。
 2. `mac.sh` 內部 `source settings.sh`，再依序呼叫 `bash_env_setup.sh`、`brew.mac.sh`、`basic.mac.sh`、`go.sh`、`uv.sh`。
-3. `brew.mac.sh` 安裝指定版本 Homebrew 並輸出 `~/.bash_plugin`；`go.sh` 下載 `go1.26.11` tarball 解到 `~/.local/`，同時把 `go` 軟連結到 `~/bin/`。
+3. `brew.mac.sh` 安裝指定版本 Homebrew 並輸出 `~/.bash_plugin`；`go.sh` 下載 `go1.26.12` tarball 解到 `~/.local/`，同時把 `go` 軟連結到 `~/bin/`。
 
 `核心實體 (Key Entities):` `安裝腳本 (Install Script)`, `Homebrew`, `Go Toolchain`, `Brewfile`
 

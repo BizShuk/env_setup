@@ -68,7 +68,7 @@
 │   ├── bash_env_setup.sh          # dotfile 軟連結入口
 │   ├── bash.mac.sh / settings.sh  # scripts 內部 settings
 │   ├── brew.mac.sh                # Homebrew 5.0.3 安裝
-│   ├── go.sh                      # Go 1.26.11 + golangci-lint
+│   ├── go.sh                      # Go 1.26.12 + golangci-lint
 │   ├── nodejs.sh / nodejs_nvm.sh / pnpm.sh / nodejs.md
 │   ├── openssl.ubuntu.sh / openssl.mac.sh / openssl.cnf / openssl.md
 │   ├── ctags.mac.sh
@@ -138,7 +138,7 @@
 - Scheduler: `pm2` (`ecosystem.config.js` 集中管理定時稽核與系統探測)
 - Key dependencies:
   - `homebrew 5.0.3` (`scripts/brew.mac.sh`)
-  - `go 1.26.11` (`scripts/go.sh`)
+  - `go 1.26.12` (`scripts/go.sh`)
   - `node v24.11.1` via nvm (`scripts/nodejs_nvm.sh`) + `pnpm 12.4.1` (`scripts/pnpm.sh`)
   - `traceroute` / `nmap` (網路掃描前置)
   - `system_profiler` (macOS 硬體偵測)
