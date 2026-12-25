@@ -1,0 +1,31 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "pnpm Install",
+            "type": "shell",
+            "command": "pnpm run install",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "pnpm Clean",
+            "type": "shell",
+            "command": "pnpm run clean"
+        },
+        {
+            "label": "pnpm Start",
+            "type": "shell",
+            "command": "pnpm run start"
+        },
+        {
+            "label": "pnpm Stop",
+            "type": "shell",
+            "command": "pnpm run stop"
+        }
+    ]
+}

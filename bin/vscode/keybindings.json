@@ -148,18 +148,14 @@
         "command": "workbench.action.togglePanel"
     },
     {
-        "key": "cmd+4",
-        "command": "workbench.action.toggleAuxiliaryBar"
-    },
-    {
         "key": "cmd+1",
         "command": "workbench.action.maximizeAuxiliaryBar",
-        "when": "auxiliaryBarVisible && !editorFocus && !panelFocus && !sideBarFocus && !auxiliaryBarMaximized"
+        "when": "auxiliaryBarVisible && !editorFocus && !panelFocus && !sideBarFocus && !terminalFocus && !editorTerminalFocus && !auxiliaryBarMaximized"
     },
     {
         "key": "cmd+1",
         "command": "workbench.action.restoreAuxiliaryBar",
-        "when": "auxiliaryBarVisible && !editorFocus && !panelFocus && !sideBarFocus && auxiliaryBarMaximized"
+        "when": "auxiliaryBarVisible && !editorFocus && !panelFocus && !sideBarFocus && !terminalFocus && !editorTerminalFocus && auxiliaryBarMaximized"
     },
     {
         "key": "shift+cmd+alt+f",
@@ -758,5 +754,17 @@
         "key": "cmd+k v",
         "command": "-html.showPreviewToSide",
         "when": "editorLangId == 'html'"
+    },
+    {
+        "key": "cmd+4",
+        "command": "antigravity.openAgent"
+    },
+    {
+        "key": "alt+cmd+b",
+        "command": "-antigravity.openAgent"
+    },
+    {
+        "key": "alt+cmd+b",
+        "command": "workbench.action.toggleAuxiliaryBar"
     }
 ]
