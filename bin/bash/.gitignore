@@ -415,4 +415,5 @@ plans/draft.md
 
 .md-tree-highlight/
 
-**/.claude/settings.local.json
+
+settings.local.json

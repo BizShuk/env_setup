@@ -73,6 +73,7 @@ EOF
 ln -sf "$GO_ROOT"/bin/go "$USER_BIN"/go
 export PATH="${GO_ROOT}/bin:${USER_BIN}:${PATH}"
 export GOPATH="${GO_PATH}"
+export GOROOT="${GO_ROOT}" # 繼承到的 GOROOT 可能指向上面剛刪掉的舊版
 
 
 
