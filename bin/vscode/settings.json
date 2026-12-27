@@ -729,5 +729,6 @@
     "terminal.explorerKind": "both",
     "terminal.external.osxExec": "Ghostty.app",
     "terminal.integrated.enableImages": true,
-    "scm.structuralDiff.enabled": true
+    "scm.structuralDiff.enabled": true,
+    "workbench.colorTheme": "Monokai Dimmed"
 }

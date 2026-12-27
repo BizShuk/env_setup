@@ -1,13 +1,22 @@
 [
+    // === Navigation & Editor Tabs ===
+    {
+        "key": "alt+left",
+        "command": "workbench.action.navigateBack",
+        "when": "(editorFocus || activeWebviewPanelId != '') && canNavigateBack"
+    },
     {
         "key": "alt+right",
         "command": "workbench.action.navigateForward",
         "when": "(editorFocus || activeWebviewPanelId != '') && canNavigateForward"
     },
     {
-        "key": "alt+left",
-        "command": "workbench.action.navigateBack",
-        "when": "(editorFocus || activeWebviewPanelId != '') && canNavigateBack"
+        "key": "alt+cmd+left",
+        "command": "-workbench.action.previousEditor"
+    },
+    {
+        "key": "shift+cmd+[",
+        "command": "-workbench.action.previousEditor"
     },
     {
         "key": "ctrl+pageup",
@@ -20,6 +29,14 @@
         "when": "editorFocus || activeWebviewPanelId != '' || terminalEditorFocus"
     },
     {
+        "key": "alt+cmd+right",
+        "command": "-workbench.action.nextEditor"
+    },
+    {
+        "key": "shift+cmd+]",
+        "command": "-workbench.action.nextEditor"
+    },
+    {
         "key": "ctrl+pagedown",
         "command": "workbench.action.nextEditor",
         "when": "editorFocus || activeWebviewPanelId != '' || terminalEditorFocus"
@@ -30,38 +47,45 @@
         "when": "editorFocus || activeWebviewPanelId != '' || terminalEditorFocus"
     },
     {
-        "key": "ctrl+shift+tab",
-        "command": "workbench.action.previousPanelView",
-        "when": "panelFocus"
+        "key": "cmd+k alt+cmd+left",
+        "command": "-workbench.action.previousEditorInGroup"
     },
     {
-        "key": "ctrl+tab",
-        "command": "workbench.action.terminal.focusNext",
-        "when": "panelFocus && terminalFocus"
+        "key": "cmd+9",
+        "command": "-workbench.action.lastEditorInGroup"
     },
     {
-        "key": "ctrl+shift+tab",
-        "command": "workbench.action.terminal.focusPrevious",
-        "when": "panelFocus && terminalFocus"
+        "key": "ctrl+1",
+        "command": "workbench.action.openEditorAtIndex1"
     },
     {
-        "key": "shift+cmd+]",
-        "command": "workbench.action.terminal.focusNextPane",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
+        "key": "ctrl+2",
+        "command": "workbench.action.openEditorAtIndex2"
     },
     {
-        "key": "shift+cmd+[",
-        "command": "workbench.action.terminal.focusPreviousPane",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
+        "key": "ctrl+3",
+        "command": "workbench.action.openEditorAtIndex3"
     },
     {
-        "key": "cmd+n",
-        "command": "workbench.action.terminal.new",
-        "when": "panelFocus && terminalFocus"
+        "key": "ctrl+4",
+        "command": "workbench.action.openEditorAtIndex4"
+    },
+    {
+        "key": "ctrl+5",
+        "command": "workbench.action.openEditorAtIndex5"
+    },
+    {
+        "key": "ctrl+6",
+        "command": "workbench.action.openEditorAtIndex6"
     },
     {
         "key": "ctrl+tab",
         "command": "-workbench.action.quickOpenNavigateNextInEditorPicker",
+        "when": "inEditorsPicker && inQuickOpen"
+    },
+    {
+        "key": "ctrl+shift+tab",
+        "command": "-workbench.action.quickOpenNavigatePreviousInEditorPicker",
         "when": "inEditorsPicker && inQuickOpen"
     },
     {
@@ -74,39 +98,58 @@
         "command": "-workbench.action.quickOpenLeastRecentlyUsedEditorInGroup",
         "when": "!activeEditorGroupEmpty"
     },
+
+    // === Editor Groups & Layout ===
     {
-        "key": "ctrl+shift+tab",
-        "command": "-workbench.action.quickOpenNavigatePreviousInEditorPicker",
-        "when": "inEditorsPicker && inQuickOpen"
+        "key": "cmd+2",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "!editorTextFocus && !editorFocus && !terminalEditorFocus"
     },
     {
-        "key": "ctrl+u",
-        "command": "editor.action.transformToTitlecase"
+        "key": "cmd+2",
+        "command": "workbench.action.focusNextGroup",
+        "when": "editorTextFocus || editorFocus || terminalEditorFocus"
     },
     {
-        "key": "alt+c",
-        "command": "-gitlens.showQuickCommitFileDetails",
-        "when": "editorTextFocus && !gitlens:disabled && config.gitlens.keymap == 'alternate'"
+        "key": "cmd+1",
+        "command": "-workbench.action.focusFirstEditorGroup"
     },
     {
-        "key": "alt+c",
-        "command": "markdown.extension.checkTaskList",
-        "when": "editorTextFocus && editorHasSelection"
+        "key": "cmd+4",
+        "command": "-workbench.action.focusFourthEditorGroup"
     },
     {
-        "key": "alt+c",
-        "command": "-markdown.extension.checkTaskList",
-        "when": "false"
+        "key": "cmd+6",
+        "command": "-workbench.action.focusSixthEditorGroup"
     },
     {
-        "key": "shift+cmd+v",
-        "command": "-frontMatter.insertSnippet",
-        "when": "editorTextFocus"
+        "key": "cmd+7",
+        "command": "-workbench.action.focusSeventhEditorGroup"
     },
     {
-        "key": "shift+cmd+v",
-        "command": "-frontMatter.insertSnippet",
-        "when": "editorTextFocus"
+        "key": "cmd+8",
+        "command": "-workbench.action.focusEighthEditorGroup"
+    },
+    {
+        "key": "cmd+k cmd+up",
+        "command": "-workbench.action.focusAboveGroup"
+    },
+    {
+        "key": "cmd+k cmd+down",
+        "command": "-workbench.action.focusBelowGroup"
+    },
+    {
+        "key": "cmd+1",
+        "command": "workbench.action.toggleEditorWidths",
+        "when": "!panelFocus && (editorFocus || terminalEditorFocus || sideBarFocus || !auxiliaryBarVisible)"
+    },
+    {
+        "key": "alt+cmd+0",
+        "command": "-workbench.action.toggleEditorGroupLayout"
+    },
+    {
+        "key": "alt+cmd+\\",
+        "command": "workbench.action.toggleEditorGroupLayout"
     },
     {
         "key": "cmd+k cmd+m",
@@ -115,28 +158,106 @@
     },
     {
         "key": "ctrl+alt+cmd+m",
-        "command": "workbench.action.toggleMaximizedAuxiliaryBar",
-        "when": "auxiliaryBarVisible"
+        "command": "workbench.action.toggleMaximizeEditorGroup",
+        "when": "editorFocus || terminalEditorFocus"
     },
+    {
+        "key": "cmd+k shift+cmd+\\",
+        "command": "-workbench.action.splitEditorInGroup",
+        "when": "activeEditorCanSplitInGroup"
+    },
+    {
+        "key": "alt+cmd+left",
+        "command": "workbench.action.moveEditorToLeftGroup"
+    },
+    {
+        "key": "alt+cmd+right",
+        "command": "workbench.action.moveEditorToRightGroup"
+    },
+    {
+        "key": "alt+cmd+up",
+        "command": "workbench.action.moveEditorToAboveGroup",
+        "when": "editorFocus || terminalEditorFocus"
+    },
+    {
+        "key": "alt+cmd+down",
+        "command": "workbench.action.moveEditorToBelowGroup",
+        "when": "editorFocus || terminalEditorFocus"
+    },
+    {
+        "key": "ctrl+cmd+1",
+        "command": "-workbench.action.moveEditorToFirstGroup"
+    },
+    {
+        "key": "ctrl+cmd+9",
+        "command": "-workbench.action.moveEditorToLastGroup"
+    },
+    {
+        "key": "ctrl+cmd+left",
+        "command": "-workbench.action.moveEditorToPreviousGroup"
+    },
+    {
+        "key": "ctrl+cmd+right",
+        "command": "-workbench.action.moveEditorToNextGroup"
+    },
+    {
+        "key": "cmd+k shift+cmd+left",
+        "command": "-workbench.action.moveEditorLeftInGroup"
+    },
+    {
+        "key": "cmd+k shift+cmd+right",
+        "command": "-workbench.action.moveEditorRightInGroup"
+    },
+    {
+        "key": "cmd+k up",
+        "command": "-workbench.action.moveActiveEditorGroupUp"
+    },
+    {
+        "key": "cmd+k down",
+        "command": "-workbench.action.moveActiveEditorGroupDown"
+    },
+    {
+        "key": "cmd+k left",
+        "command": "-workbench.action.moveActiveEditorGroupLeft"
+    },
+    {
+        "key": "cmd+k right",
+        "command": "-workbench.action.moveActiveEditorGroupRight"
+    },
+
+    // === Sidebar, Activity Bar, Panel & Auxiliary Bar ===
     {
         "key": "cmd+0",
         "command": "workbench.action.focusActivityBar",
         "when": "!sideBarFocus"
     },
     {
-        "key": "cmd+1",
-        "command": "workbench.action.toggleEditorWidths",
-        "when": "!panelFocus && (editorFocus || terminalEditorFocus || sideBarFocus || !auxiliaryBarVisible)"
+        "key": "cmd+b",
+        "command": "-workbench.action.toggleSidebarVisibility"
     },
     {
-        "key": "cmd+2",
-        "command": "workbench.action.focusNextGroup",
-        "when": "editorTextFocus || editorFocus || terminalEditorFocus"
+        "key": "cmd+b",
+        "command": "workbench.action.toggleSidebarVisibility",
+        "when": "!sideBarVisible"
     },
     {
-        "key": "cmd+2",
-        "command": "workbench.action.focusActiveEditorGroup",
-        "when": "!editorTextFocus && !editorFocus && !terminalEditorFocus"
+        "key": "cmd+b",
+        "command": "workbench.action.focusSideBar",
+        "when": "sideBarVisible && !sideBarFocus"
+    },
+    {
+        "key": "cmd+b",
+        "command": "workbench.action.toggleSidebarVisibility",
+        "when": "sideBarVisible && sideBarFocus"
+    },
+    {
+        "key": "alt+cmd+down",
+        "command": "workbench.action.nextSideBarView",
+        "when": "sideBarFocus"
+    },
+    {
+        "key": "cmd+3",
+        "command": "workbench.action.togglePanel"
     },
     {
         "key": "cmd+1",
@@ -144,8 +265,23 @@
         "when": "panelVisible && panelFocus"
     },
     {
-        "key": "cmd+3",
-        "command": "workbench.action.togglePanel"
+        "key": "alt+cmd+down",
+        "command": "workbench.action.nextPanelView",
+        "when": "panelFocus"
+    },
+    {
+        "key": "ctrl+shift+tab",
+        "command": "workbench.action.previousPanelView",
+        "when": "panelFocus"
+    },
+    {
+        "key": "alt+cmd+b",
+        "command": "workbench.action.toggleAuxiliaryBar"
+    },
+    {
+        "key": "cmd+4",
+        "command": "workbench.action.closeAuxiliaryBar",
+        "when": "auxiliaryBarVisible"
     },
     {
         "key": "cmd+1",
@@ -158,69 +294,64 @@
         "when": "auxiliaryBarVisible && !editorFocus && !panelFocus && !sideBarFocus && !terminalFocus && !editorTerminalFocus && auxiliaryBarMaximized"
     },
     {
-        "key": "shift+cmd+alt+f",
-        "command": "workbench.action.replaceInFiles"
+        "key": "ctrl+alt+cmd+m",
+        "command": "workbench.action.toggleMaximizedAuxiliaryBar",
+        "when": "auxiliaryBarVisible"
     },
     {
-        "key": "ctrl+cmd+e",
-        "command": "-office.markdown.switch",
-        "when": "editorTextFocus && editorLangId == 'markdown'"
-    },
-    {
-        "key": "shift+cmd+v",
-        "command": "-markdown-preview-enhanced.openPreview",
-        "when": "editorLangId == 'markdown'"
-    },
-    {
-        "key": "ctrl+cmd+1",
-        "command": "-workbench.action.moveEditorToFirstGroup"
-    },
-    {
-        "key": "shift+alt+cmd+right",
-        "command": "-cursorColumnSelectRight",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "shift+alt+cmd+left",
-        "command": "-cursorColumnSelectLeft",
-        "when": "textInputFocus"
+        "key": "alt+cmd+down",
+        "command": "workbench.action.nextAuxiliaryBarView",
+        "when": "auxiliaryBarFocus"
     },
     {
         "key": "ctrl+cmd+f",
         "command": "-workbench.action.toggleFullScreen",
         "when": "!isIOS"
     },
+
+    // === Terminal ===
     {
-        "key": "ctrl+cmd+right",
-        "command": "-workbench.action.moveEditorToNextGroup"
+        "key": "cmd+n",
+        "command": "workbench.action.terminal.new",
+        "when": "panelFocus && terminalFocus"
     },
     {
-        "key": "ctrl+alt+cmd+right",
-        "command": "workbench.action.terminal.resizePaneRight",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+        "key": "ctrl+cmd+n",
+        "command": "workbench.action.createTerminalEditor"
     },
     {
-        "key": "ctrl+cmd+right",
-        "command": "-workbench.action.terminal.resizePaneRight",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+        "key": "cmd+\\",
+        "command": "workbench.action.createTerminalEditorSide",
+        "when": "terminalEditorFocus"
     },
     {
-        "key": "ctrl+alt+cmd+left",
-        "command": "workbench.action.terminal.resizePaneLeft",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+        "key": "f2",
+        "command": "workbench.action.terminal.rename",
+        "when": "terminalEditorFocus || terminalFocus"
     },
     {
-        "key": "ctrl+cmd+left",
-        "command": "-workbench.action.terminal.resizePaneLeft",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+        "key": "shift+cmd+c",
+        "command": "-workbench.action.terminal.openNativeConsole",
+        "when": "!terminalFocus"
     },
     {
-        "key": "ctrl+cmd+left",
-        "command": "-workbench.action.moveEditorToPreviousGroup"
+        "key": "ctrl+tab",
+        "command": "workbench.action.terminal.focusNext",
+        "when": "panelFocus && terminalFocus"
+    },
+    {
+        "key": "ctrl+shift+tab",
+        "command": "workbench.action.terminal.focusPrevious",
+        "when": "panelFocus && terminalFocus"
     },
     {
         "key": "alt+cmd+down",
         "command": "-workbench.action.terminal.focusNextPane",
+        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
+    },
+    {
+        "key": "shift+cmd+]",
+        "command": "workbench.action.terminal.focusNextPane",
         "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
     },
     {
@@ -229,73 +360,29 @@
         "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
     },
     {
-        "key": "ctrl+shift+d",
-        "command": "workbench.view.extension.github-cweijan-mysql"
+        "key": "shift+cmd+[",
+        "command": "workbench.action.terminal.focusPreviousPane",
+        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
     },
     {
-        "key": "ctrl+shift+b",
-        "command": "workbench.view.extension.univers-bits-activitybar"
+        "key": "ctrl+cmd+left",
+        "command": "-workbench.action.terminal.resizePaneLeft",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
     },
     {
-        "key": "shift+cmd+c",
-        "command": "-workbench.action.terminal.openNativeConsole",
-        "when": "!terminalFocus"
+        "key": "ctrl+alt+cmd+left",
+        "command": "workbench.action.terminal.resizePaneLeft",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
     },
     {
-        "key": "ctrl+shift+c",
-        "command": "vscode-containers.views.containers.focus",
-        "when": "!navigableContainerFocused"
+        "key": "ctrl+cmd+right",
+        "command": "-workbench.action.terminal.resizePaneRight",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
     },
     {
-        "key": "ctrl+shift+c",
-        "command": "vscode-containers.views.containers.focus",
-        "when": "!navigableContainerFocused"
-    },
-    {
-        "key": "ctrl+shift+c",
-        "command": "superset.focusView",
-        "when": "navigableContainerFocused."
-    },
-    {
-        "key": "cmd+e cmd+e",
-        "command": "-sqltools.executeQuery",
-        "when": "editorHasSelection && editorTextFocus && !config.sqltools.disableChordKeybindings"
-    },
-    {
-        "key": "cmd+,",
-        "command": "workbench.action.openSettingsJson"
-    },
-    {
-        "key": "cmd+,",
-        "command": "-workbench.action.openSettings"
-    },
-    {
-        "key": "alt+cmd+,",
-        "command": "workbench.action.chat.openModelPicker",
-        "when": "chatIsEnabled && inChatInput"
-    },
-    {
-        "key": "alt+cmd+.",
-        "command": "-workbench.action.chat.openModelPicker",
-        "when": "chatIsEnabled && inChatInput"
-    },
-    {
-        "key": "ctrl+shift+d",
-        "command": "sqltoolsViewBookmarksExplorer.focus"
-    },
-    {
-        "key": "ctrl+shift+u",
-        "command": "workbench.view.extension.test"
-    },
-    {
-        "key": "alt+g",
-        "command": "workbench.view.extension.geminiChat",
-        "when": "viewContainer.workbench.view.extension.geminiChat.enabled && !runningOnCloudShell"
-    },
-    {
-        "key": "alt+cmd+g",
-        "command": "-workbench.view.extension.geminiChat",
-        "when": "viewContainer.workbench.view.extension.geminiChat.enabled && !runningOnCloudShell"
+        "key": "ctrl+alt+cmd+right",
+        "command": "workbench.action.terminal.resizePaneRight",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
     },
     {
         "key": "ctrl+alt+cmd+up",
@@ -306,8 +393,36 @@
         "command": "workbench.action.terminal.resizePaneDown"
     },
     {
-        "key": "cmd+4",
-        "command": "-workbench.action.focusFourthEditorGroup"
+        "key": "ctrl+shift+2",
+        "command": "-workbench.action.terminal.sendSequence",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "shift+enter",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": {
+            "text": "\u001b\r"
+        },
+        "when": "terminalFocus"
+    },
+
+    // === Workbench, Settings, Files & Tasks ===
+    {
+        "key": "cmd+,",
+        "command": "-workbench.action.openSettings"
+    },
+    {
+        "key": "cmd+,",
+        "command": "workbench.action.openSettingsJson"
+    },
+    {
+        "key": "cmd+r",
+        "command": "-workbench.action.reloadWindow",
+        "when": "isDevelopment"
+    },
+    {
+        "key": "cmd+r",
+        "command": "workbench.action.openRecent"
     },
     {
         "key": "cmd+e cmd+e",
@@ -315,23 +430,60 @@
         "when": "!config.sqltools.disableChordKeybindings && !editorHasSelection && !editorTextFocus"
     },
     {
-        "key": "cmd+e",
-        "command": "actions.findWithSelection",
-        "when": "editorTextFocus && editorHasSelection"
+        "key": "shift+cmd+alt+f",
+        "command": "workbench.action.replaceInFiles"
     },
+    {
+        "key": "cmd+shift+r",
+        "command": "workbench.action.tasks.runTask"
+    },
+    {
+        "key": "ctrl+alt+cmd+n",
+        "command": "-welcome.showNewFileEntries"
+    },
+    {
+        "key": "cmd+f",
+        "command": "list.find",
+        "when": "filesExplorerFocus"
+    },
+    {
+        "key": "cmd+f",
+        "command": "list.toggleFindMode",
+        "when": "filesExplorerFocus && listFindWidgetVisible"
+    },
+    {
+        "key": "alt+cmd+c",
+        "command": "-copyFilePath",
+        "when": "!editorFocus"
+    },
+    {
+        "key": "alt+cmd+c",
+        "command": "copyRelativeFilePath",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+
+    // === Editor Text & Cursors ===
     {
         "key": "cmd+e",
         "command": "-actions.findWithSelection"
     },
     {
-        "key": "ctrl+e",
-        "command": "-cursorLineEnd",
-        "when": "textInputFocus"
+        "key": "cmd+e",
+        "command": "actions.findWithSelection",
+        "when": "editorTextFocus && editorHasSelection"
     },
     {
-        "key": "ctrl+shift+e",
-        "command": "-cursorLineEndSelect",
-        "when": "textInputFocus"
+        "key": "ctrl+u",
+        "command": "editor.action.transformToTitlecase"
+    },
+    {
+        "key": "shift+alt+i",
+        "command": "-editor.action.insertCursorAtEndOfEachLineSelected",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "shift+cmd+i",
+        "command": "editor.action.insertCursorAtEndOfEachLineSelected"
     },
     {
         "key": "ctrl+a",
@@ -344,14 +496,36 @@
         "when": "textInputFocus"
     },
     {
-        "key": "shift+alt+i",
-        "command": "-editor.action.insertCursorAtEndOfEachLineSelected",
-        "when": "editorTextFocus"
+        "key": "ctrl+e",
+        "command": "-cursorLineEnd",
+        "when": "textInputFocus"
     },
+    {
+        "key": "ctrl+shift+e",
+        "command": "-cursorLineEndSelect",
+        "when": "textInputFocus"
+    },
+    {
+        "key": "shift+alt+cmd+left",
+        "command": "-cursorColumnSelectLeft",
+        "when": "textInputFocus"
+    },
+    {
+        "key": "shift+alt+cmd+right",
+        "command": "-cursorColumnSelectRight",
+        "when": "textInputFocus"
+    },
+
+    // === Views & Extensions (SCM, Containers, DB, Test, CLI) ===
     {
         "key": "ctrl+shift+g",
         "command": "-workbench.view.scm",
         "when": "workbench.scm.active && !gitlens:disabled && config.gitlens.keymap == 'chorded'"
+    },
+    {
+        "key": "ctrl+shift+g",
+        "command": "-workbench.view.scm",
+        "when": "workbench.scm.active"
     },
     {
         "key": "shift+cmd+g",
@@ -359,23 +533,52 @@
         "when": "workbench.scm.active"
     },
     {
-        "key": "ctrl+shift+g",
-        "command": "-workbench.view.scm",
-        "when": "workbench.scm.active"
+        "key": "alt+c",
+        "command": "-gitlens.showQuickCommitFileDetails",
+        "when": "editorTextFocus && !gitlens:disabled && config.gitlens.keymap == 'alternate'"
     },
     {
         "key": "shift+cmd+c",
         "command": "workbench.view.extension.containersView"
     },
-
     {
-        "key": "shift+cmd+i",
-        "command": "-frontMatter.insertMedia",
-        "when": "editorTextFocus"
+        "key": "ctrl+shift+c",
+        "command": "vscode-containers.views.containers.focus",
+        "when": "!navigableContainerFocused"
     },
     {
-        "key": "shift+cmd+i",
-        "command": "editor.action.insertCursorAtEndOfEachLineSelected"
+        "key": "ctrl+shift+c",
+        "command": "superset.focusView",
+        "when": "navigableContainerFocused."
+    },
+    {
+        "key": "cmd+shift+s",
+        "command": "superset.terminals.focus"
+    },
+    {
+        "key": "ctrl+shift+d",
+        "command": "workbench.view.extension.github-cweijan-mysql"
+    },
+    {
+        "key": "ctrl+shift+d",
+        "command": "sqltoolsViewBookmarksExplorer.focus"
+    },
+    {
+        "key": "cmd+e cmd+e",
+        "command": "-sqltools.executeQuery",
+        "when": "editorHasSelection && editorTextFocus && !config.sqltools.disableChordKeybindings"
+    },
+    {
+        "key": "ctrl+shift+u",
+        "command": "workbench.view.extension.test"
+    },
+    {
+        "key": "ctrl+shift+b",
+        "command": "workbench.view.extension.univers-bits-activitybar"
+    },
+    {
+        "key": "alt+shift+s",
+        "command": "workbench.view.extension.cli"
     },
     {
         "key": "cmd+l cmd+o",
@@ -387,62 +590,16 @@
         "command": "-extension.liveServer.goOffline",
         "when": "editorTextFocus"
     },
+
+    // === AI / Chat Assistants ===
     {
-        "key": "cmd+\\",
-        "command": "workbench.action.createTerminalEditorSide",
-        "when": "terminalEditorFocus"
-    },
-    {
-        "key": "cmd+1",
-        "command": "-workbench.action.focusFirstEditorGroup"
-    },
-    {
-        "key": "ctrl+alt+cmd+m",
-        "command": "workbench.action.toggleMaximizeEditorGroup",
-        "when": "editorFocus || terminalEditorFocus"
-    },
-    {
-        "key": "ctrl+cmd+n",
-        "command": "workbench.action.createTerminalEditor"
-    },
-    {
-        "key": "cmd+b",
-        "command": "markdown.extension.editing.toggleBold",
-        "when": "editorHasSelection && editorTextFocus && !editorReadonly && editorLangId =~ /^markdown$|^rmd$|^quarto$/"
-    },
-    {
-        "key": "cmd+b",
-        "command": "-markdown.extension.editing.toggleBold",
-        "when": "editorTextFocus && !editorReadonly && editorLangId =~ /^markdown$|^rmd$|^quarto$/"
-    },
-    {
-        "key": "f2",
-        "command": "workbench.action.terminal.rename",
-        "when": "terminalEditorFocus || terminalFocus"
+        "key": "cmd+4",
+        "command": "workbench.view.extension.antigravity-sidebar",
+        "when": "!auxiliaryBarVisible"
     },
     {
         "key": "alt+k",
         "command": "workbench.view.extension.claude-sidebar-secondary"
-    },
-    {
-        "key": "alt+cmd+down",
-        "command": "workbench.action.nextSideBarView",
-        "when": "sideBarFocus"
-    },
-    {
-        "key": "alt+cmd+down",
-        "command": "workbench.action.nextAuxiliaryBarView",
-        "when": "auxiliaryBarFocus"
-    },
-    {
-        "key": "alt+cmd+down",
-        "command": "workbench.action.nextPanelView",
-        "when": "panelFocus"
-    },
-    {
-        "key": "alt+k",
-        "command": "claude-vscode.insertAtMention",
-        "when": "terminalTextSelected"
     },
     {
         "key": "alt+k",
@@ -450,8 +607,8 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "alt+cmd+k",
-        "command": "claude-code.insertAtMentioned",
+        "key": "alt+k",
+        "command": "claude-vscode.insertAtMention",
         "when": "terminalTextSelected"
     },
     {
@@ -460,21 +617,101 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "shift+enter",
-        "command": "workbench.action.terminal.sendSequence",
-        "args": {
-            "text": "\u001b\r"
-        },
-        "when": "terminalFocus"
+        "key": "alt+cmd+k",
+        "command": "claude-code.insertAtMentioned",
+        "when": "terminalTextSelected"
     },
     {
-        "key": "alt+cmd+\\",
-        "command": "workbench.action.toggleEditorGroupLayout"
+        "key": "cmd+n",
+        "command": "-claude-vscode.newConversation",
+        "when": "config.claudeCode.enableNewConversationShortcut && activeWebviewPanelId == 'claudeVSCodePanel' || claude-vscode.sideBarActive && config.claudeCode.enableNewConversationShortcut && !editorFocus && !panelFocus"
     },
     {
-        "key": "alt+cmd+0",
-        "command": "-workbench.action.toggleEditorGroupLayout"
+        "key": "cmd+n",
+        "command": "claude-vscode.newConversation",
+        "when": "auxiliaryBarFocus && config.claudeCode.enableNewConversationShortcut && activeWebviewPanelId == 'claudeVSCodePanel' || claude-vscode.sideBarActive && config.claudeCode.enableNewConversationShortcut && !editorFocus && !panelFocus"
     },
+    {
+        "key": "alt+cmd+g",
+        "command": "-workbench.view.extension.geminiChat",
+        "when": "viewContainer.workbench.view.extension.geminiChat.enabled && !runningOnCloudShell"
+    },
+    {
+        "key": "alt+g",
+        "command": "workbench.view.extension.geminiChat",
+        "when": "viewContainer.workbench.view.extension.geminiChat.enabled && !runningOnCloudShell"
+    },
+    {
+        "key": "alt+cmd+.",
+        "command": "-workbench.action.chat.openModelPicker",
+        "when": "chatIsEnabled && inChatInput"
+    },
+    {
+        "key": "alt+cmd+,",
+        "command": "workbench.action.chat.openModelPicker",
+        "when": "chatIsEnabled && inChatInput"
+    },
+    {
+        "key": "alt+cmd+l",
+        "command": "chatgpt.addToThread"
+    },
+    {
+        "key": "cmd+l",
+        "command": "-continue.focusContinueInput"
+    },
+    {
+        "key": "cmd+shift+l",
+        "command": "-continue.focusContinueInputWithoutClear"
+    },
+
+    // === Markdown, HTML & Front Matter ===
+    {
+        "key": "alt+c",
+        "command": "-markdown.extension.checkTaskList",
+        "when": "false"
+    },
+    {
+        "key": "alt+c",
+        "command": "markdown.extension.checkTaskList",
+        "when": "editorTextFocus && editorHasSelection"
+    },
+    {
+        "key": "cmd+b",
+        "command": "-markdown.extension.editing.toggleBold",
+        "when": "editorTextFocus && !editorReadonly && editorLangId =~ /^markdown$|^rmd$|^quarto$/"
+    },
+    {
+        "key": "cmd+b",
+        "command": "markdown.extension.editing.toggleBold",
+        "when": "editorHasSelection && editorTextFocus && !editorReadonly && editorLangId =~ /^markdown$|^rmd$|^quarto$/"
+    },
+    {
+        "key": "shift+cmd+v",
+        "command": "-markdown-preview-enhanced.openPreview",
+        "when": "editorLangId == 'markdown'"
+    },
+    {
+        "key": "ctrl+cmd+e",
+        "command": "-office.markdown.switch",
+        "when": "editorTextFocus && editorLangId == 'markdown'"
+    },
+    {
+        "key": "cmd+k v",
+        "command": "-html.showPreviewToSide",
+        "when": "editorLangId == 'html'"
+    },
+    {
+        "key": "shift+cmd+v",
+        "command": "-frontMatter.insertSnippet",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "shift+cmd+i",
+        "command": "-frontMatter.insertMedia",
+        "when": "editorTextFocus"
+    },
+
+    // === Custom Layouts (runCommands) ===
     {
         "key": "ctrl+alt+cmd+n", // Replace with your desired keys
         "command": "runCommands",
@@ -542,229 +779,5 @@
                 }
             ]
         }
-    },
-    {
-        "key": "ctrl+alt+cmd+n",
-        "command": "-welcome.showNewFileEntries"
-    },
-    {
-        "key": "shift+cmd+]",
-        "command": "-workbench.action.nextEditor"
-    },
-    {
-        "key": "shift+cmd+[",
-        "command": "-workbench.action.previousEditor"
-    },
-    {
-        "key": "cmd+k cmd+up",
-        "command": "-workbench.action.focusAboveGroup"
-    },
-    {
-        "key": "cmd+k cmd+down",
-        "command": "-workbench.action.focusBelowGroup"
-    },
-    {
-        "key": "cmd+8",
-        "command": "-workbench.action.focusEighthEditorGroup"
-    },
-    {
-        "key": "cmd+7",
-        "command": "-workbench.action.focusSeventhEditorGroup"
-    },
-    {
-        "key": "cmd+6",
-        "command": "-workbench.action.focusSixthEditorGroup"
-    },
-    {
-        "key": "cmd+k shift+cmd+\\",
-        "command": "-workbench.action.splitEditorInGroup",
-        "when": "activeEditorCanSplitInGroup"
-    },
-    {
-        "key": "cmd+k alt+cmd+left",
-        "command": "-workbench.action.previousEditorInGroup"
-    },
-    {
-        "key": "cmd+9",
-        "command": "-workbench.action.lastEditorInGroup"
-    },
-    {
-        "key": "cmd+k up",
-        "command": "-workbench.action.moveActiveEditorGroupUp"
-    },
-    {
-        "key": "cmd+k right",
-        "command": "-workbench.action.moveActiveEditorGroupRight"
-    },
-    {
-        "key": "ctrl+cmd+9",
-        "command": "-workbench.action.moveEditorToLastGroup"
-    },
-    {
-        "key": "cmd+k down",
-        "command": "-workbench.action.moveActiveEditorGroupDown"
-    },
-    {
-        "key": "cmd+k left",
-        "command": "-workbench.action.moveActiveEditorGroupLeft"
-    },
-    {
-        "key": "cmd+k shift+cmd+left",
-        "command": "-workbench.action.moveEditorLeftInGroup"
-    },
-    {
-        "key": "cmd+k shift+cmd+right",
-        "command": "-workbench.action.moveEditorRightInGroup"
-    },
-    {
-        "key": "ctrl+shift+2",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus"
-    },
-    {
-        "key": "alt+cmd+down",
-        "command": "workbench.action.moveEditorToBelowGroup",
-        "when": "editorFocus || terminalEditorFocus"
-    },
-    {
-        "key": "alt+cmd+up",
-        "command": "workbench.action.moveEditorToAboveGroup",
-        "when": "editorFocus || terminalEditorFocus"
-    },
-    {
-        "key": "cmd+n",
-        "command": "claude-vscode.newConversation",
-        "when": "auxiliaryBarFocus && config.claudeCode.enableNewConversationShortcut && activeWebviewPanelId == 'claudeVSCodePanel' || claude-vscode.sideBarActive && config.claudeCode.enableNewConversationShortcut && !editorFocus && !panelFocus"
-    },
-    {
-        "key": "cmd+n",
-        "command": "-claude-vscode.newConversation",
-        "when": "config.claudeCode.enableNewConversationShortcut && activeWebviewPanelId == 'claudeVSCodePanel' || claude-vscode.sideBarActive && config.claudeCode.enableNewConversationShortcut && !editorFocus && !panelFocus"
-    },
-    {
-        "key": "alt+cmd+c",
-        "command": "-copyFilePath",
-        "when": "!editorFocus"
-    },
-    {
-        "key": "alt+cmd+c",
-        "command": "copyRelativeFilePath",
-        "when": "filesExplorerFocus && !inputFocus"
-    },
-    {
-        "key": "cmd+shift+s",
-        "command": "superset.terminals.focus"
-    },
-    {
-        "key": "cmd+shift+r",
-        "command": "workbench.action.tasks.runTask"
-    },
-    {
-        "key": "cmd+l",
-        "command": "-continue.focusContinueInput"
-    },
-    {
-        "key": "cmd+shift+l",
-        "command": "-continue.focusContinueInputWithoutClear"
-    },
-    {
-        "key": "alt+shift+s",
-        "command": "workbench.view.extension.cli"
-    },
-    {
-        "key": "alt+cmd+l",
-        "command": "chatgpt.addToThread"
-    },
-    {
-        "key": "cmd+b",
-        "command": "-workbench.action.toggleSidebarVisibility"
-    },
-    {
-        "key": "cmd+b",
-        "command": "workbench.action.toggleSidebarVisibility",
-        "when": "!sideBarVisible"
-    },
-    {
-        "key": "cmd+b",
-        "command": "workbench.action.focusSideBar",
-        "when": "sideBarVisible && !sideBarFocus"
-    },
-    {
-        "key": "cmd+b",
-        "command": "workbench.action.toggleSidebarVisibility",
-        "when": "sideBarVisible && sideBarFocus"
-    },
-    {
-        "key": "alt+cmd+right",
-        "command": "workbench.action.moveEditorToRightGroup"
-    },
-    {
-        "key": "alt+cmd+left",
-        "command": "workbench.action.moveEditorToLeftGroup"
-    },
-    {
-        "key": "alt+cmd+left",
-        "command": "-workbench.action.previousEditor"
-    },
-    {
-        "key": "alt+cmd+right",
-        "command": "-workbench.action.nextEditor"
-    },
-    {
-        "key": "cmd+f",
-        "command": "list.find",
-        "when": "filesExplorerFocus"
-    },
-    {
-        "key": "cmd+f",
-        "command": "list.toggleFindMode",
-        "when": "filesExplorerFocus && listFindWidgetVisible"
-    },
-    {
-        "key": "cmd+r",
-        "command": "workbench.action.openRecent"
-    },
-    {
-        "key": "cmd+r",
-        "command": "-workbench.action.reloadWindow",
-        "when": "isDevelopment"
-    },
-    {
-        "key": "cmd+k v",
-        "command": "-html.showPreviewToSide",
-        "when": "editorLangId == 'html'"
-    },
-    {
-        "key": "alt+cmd+b",
-        "command": "workbench.action.toggleAuxiliaryBar"
-    },
-    {
-        "key": "cmd+4",
-        "command": "workbench.action.closeAuxiliaryBar",
-        "when": "auxiliaryBarVisible"
-    },
-    {
-        "key": "ctrl+1",
-        "command": "workbench.action.openEditorAtIndex1"
-    },
-    {
-        "key": "ctrl+2",
-        "command": "workbench.action.openEditorAtIndex2"
-    },
-    {
-        "key": "ctrl+3",
-        "command": "workbench.action.openEditorAtIndex3"
-    },
-    {
-        "key": "ctrl+4",
-        "command": "workbench.action.openEditorAtIndex4"
-    },
-    {
-        "key": "ctrl+5",
-        "command": "workbench.action.openEditorAtIndex5"
-    },
-    {
-        "key": "ctrl+6",
-        "command": "workbench.action.openEditorAtIndex6"
     }
 ]
