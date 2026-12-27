@@ -607,7 +607,6 @@
     "chat.agentSessionsViewLocation": "view", // open in auxiliar bar
     "inlineChat.enableV2": true,
     "inlineChat.accessibleDiffView": "on",
-    "chat.disableAIFeatures": true,
     // [Claude Code]
     "claudeCode.preferredLocation": "sidebar",
     "claudeCode.selectedModel": "opus",

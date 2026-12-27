@@ -25,10 +25,8 @@ ms-python.python
 ms-python.vscode-python-envs
 naumovs.color-highlight
 nhoizey.gremlins
-peterschmalfeldt.explorer-exclude
 pkief.material-icon-theme
 qwtel.sqlite-viewer
-shuk.superset
 takumii.markdowntable
 timonwong.shellcheck
 tomoki1207.pdf
