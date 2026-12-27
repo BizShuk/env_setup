@@ -722,5 +722,6 @@
     "scm.structuralDiff.enabled": true,
     "workbench.colorTheme": "Dark Modern",
     "security.workspace.trust.enabled": false,
-    "workbench.editor.empty.hint": "hidden"
+    "workbench.editor.empty.hint": "hidden",
+    "workbench.secondarySideBar.showLabels": false
 }
