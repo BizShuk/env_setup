@@ -728,5 +728,6 @@
     "editor.accessibilitySupport": "off",
     "terminal.explorerKind": "both",
     "terminal.external.osxExec": "Ghostty.app",
-    "terminal.integrated.enableImages": true
+    "terminal.integrated.enableImages": true,
+    "scm.structuralDiff.enabled": true
 }
