@@ -4,6 +4,7 @@
 # or lack an upstream, so local work is never merged, rebased, or overwritten.
 # After an update, runs `pnpm run install` if package.json and its `install` script exist
 # (set ENV_SETUP_GIT_PULL_NPM_INSTALL=false to skip).
+# Symbolic links are ignored, both as repos and as parent folders.
 # Parent repos that only group child repos are excluded; their children are still pulled.
 set -uo pipefail
 
@@ -55,6 +56,9 @@ skipped_repos="" failed_repos=""
 
 for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
     dir="${dir%/}"
+    # Ignore symlinked repos and repos reached through a symlinked parent folder.
+    parent="${dir%/*}"
+    if [ -L "$dir" ] || { [ "$parent" != "$ROOT" ] && [ -L "$parent" ]; }; then continue; fi
     [ -e "$dir/.git" ] || continue
     name="${dir#"$HOME"/}"
     case "$name" in
