@@ -603,9 +603,6 @@
         "*cube-*": "linux"
     },
     "remote.defaultExtensionsIfInstalledLocally": [],
-    // [plugin market]
-    "antigravity.marketplaceGalleryItemURL": "https://marketplace.visualstudio.com/items",
-    "antigravity.marketplaceExtensionGalleryServiceURL": "https://marketplace.visualstudio.com/_apis/public/gallery",
     // [VSCode Copilot]
     "chat.mcp.gallery.enabled": false,
     "chat.agentSessionsViewLocation": "view", // open in auxiliar bar
@@ -686,12 +683,6 @@
     "githubIssues.ignoreMilestones": [],
     "githubPullRequests.pullBranch": "never",
     "task.allowAutomaticTasks": "on",
-
-    "yaml.schemas": {
-        "file:///Users/shuk/.antigravity-ide/extensions/continue.continue-2.1.0/config-yaml-schema.json": [
-            ".continue/**/*.yaml"
-        ]
-    },
     "window.zoomLevel": 1,
     "git.ignoreRebaseWarning": true,
     "window.density.editorTabHeight": "compact",

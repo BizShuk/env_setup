@@ -41,7 +41,7 @@
 │   ├── vscode/                    # IDE 設定 + manifests / restore
 │   │   ├── settings.json / keybindings.json
 │   │   ├── snippets/
-│   │   ├── agy-ide_extension_list.txt / vscode_extension_list.txt
+│   │   ├── vscode_extension_list.txt
 │   │   └── README.md
 │   ├── go -> ~/.local/go<version>/bin/go  # scripts/go.sh 建立的鎖版 symlink (machine-local, bin/.gitignore 排除)
 │   ├── config/ / share/           # machine-local 執行期資料 (bin/.gitignore 排除)
@@ -87,10 +87,10 @@
 │   │   ├── docker-build-cache-prune.sh / docker-image-prune.sh  # pm2 排程 (optional)
 │   │   └── ai.sh / browser.sh / app.sh
 │   ├── disk/                      # mount_disk.sh / mount_disk_by_fstab.sh
-│   ├── dump/                      # 開發環境清單匯出 (Homebrew, VS Code, Antigravity)
-│   │   ├── mac.sh / vscode.sh / antigravity.sh
+│   ├── dump/                      # 開發環境清單匯出 (Homebrew, VS Code)
+│   │   ├── mac.sh / vscode.sh
 │   ├── install/                   # IDE 擴充套件安裝與同步
-│   │   ├── vscode.sh / antigravity.sh
+│   │   ├── vscode.sh
 │   ├── git/                       # ~/projects 全 repo fast-forward pull master
 │   │   └── pull.sh
 │   ├── pm2/                       # ~/projects 全 ecosystem.config.js 逐一 pm2 apply
@@ -151,14 +151,14 @@
 - **`~/.bash_plugin` 寫入全面落實 idempotent 區塊替換**：所有安裝腳本 (`brew.mac.sh`, `go.sh`, `nodejs_nvm.sh`, `pnpm.sh`, `openssl.mac.sh`, `mac.sh`, `ctags.mac.sh`) 統一透過 `scripts/_lib_bash_plugin.sh` 的 `update_bash_plugin_block` 管理。設定以 `# >>> env_setup <component> >>>` / `# <<< env_setup <component> <<<` marker 包夾，重跑時先刪除舊區塊與歷史未標記行再以原子方式覆寫，避免重複追加造成 PATH 膨脹與版本衝突。
 - **`bin/bash/settings.sh` 為唯一環境變數入口**：所有腳本 `source settings.sh` 取得 `USER_BIN`、`REPO_DIR`、`REPO_SCRIPTS`、`OS`、`ARCH`、`KERNEL_NAME` 等；個人敏感值 (`passwd`/`email`/`token`) 改由 `~/.config/env_setup/settings.private.sh` 提供 (git-ignored)。
 - **`~/bin` symlink 到 `bin/`**：在 `settings.sh` 內 `[ ! -e "$USER_BIN" ] && ln -s "$USER_PROJECT/env_setup/bin" "$USER_BIN"`，新工具直接落入 `bin/<area>/<tool>` 即可被 `PATH` 找到。
-- **IDE profile 由 `run.sh` 依 OS 雙綁**：同時把 `bin/vscode/{settings,keybindings,snippets}` 連結到 VSCode (`Code/User`) 與 Antigravity IDE 的 `User/` 目錄。
+- **IDE profile 由 `run.sh` 依 OS 綁定**：把 `bin/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 連結到 VSCode (`Code/User`) 目錄。
 - **`package.json` 是唯一任務清單**：`pnpm run ci` = `lint` → `test`，統一透過 pnpm scripts 管理所有安裝、同步、探測與生命週期任務；`lint` 透過 `bash -n` 靜態語法檢查驗證 `scripts/` 與 `bin/` 所有腳本；`clean` 僅清除日誌與暫存廢棄檔，安全保留 `tmp/` 目錄與符號連結。
 - **pnpm 是唯一 node package manager**：`scripts/nodejs_nvm.sh` 在裝完 Node.js 後即從每個 runtime 版本移除 `npm` / `npx` / `corepack`，`scripts/pnpm.sh` 再以 standalone binary 安裝鎖版 pnpm 並在 `~/.local/bin` 放 `npm` symlink 與 `npx` (`pnpm dlx`) wrapper, 讓非互動 shell 也轉導到 pnpm；`scripts/check_prereq.sh` 會在 npm 仍留在 PATH 時提出警告，`scripts/cleanup/node.sh` 則直接刪除 `~/.npm` 殘留快取而非呼叫已不存在的 `npm cache clean`。
 - **pm2 為唯一排程器**：`ecosystem.config.js` 集中所有 cron 任務，namespace = `Local`；所有任務統一以 `./scripts/<domain>/<tool>.sh` 或 `./bin/<area>/<tool>` 全路徑註冊，包含磁碟清理 preview、Go build / module cache 清理、macOS 安全稽核、硬體與 I/O 探測、備份狀態檢測以及網路拓撲探測等全套非安裝類檢查任務；排程於離峰時段分散執行（週一至週六各時段），避免資源與網路競爭。
 - **macOS 稽核與清理分流**：`scripts/cleanup/` 擁有 cleanup catalog、preview 與逐項 confirmation；`bin/mac/*_audit-mac.sh` 保留 audit reports；跨平台硬體偵測由 `scripts/system/` 擁有。
 - **純 Shell 領域腳本架構**：廢除 Go CLI，所有領域功能（backup、cleanup、dump、install、io、network、system、uninstall）全面下沉為 `scripts/<domain>/` 下的純 Shell 獨立腳本，並透過 `package.json` 的 pnpm scripts 提供統一執行介面。
 - **backup metadata 是 snapshot time owner**：`scripts/backup/list.sh` 的 latest backup date 讀取 `backup.meta.json.timestamp`；legacy backup 缺少 metadata 時才 fallback 至最新 `.plist` modification time，沒有任何 backup 則顯示 `-`。
-- **manifest sync 是純 Shell 服務**：`scripts/dump/` (mac, vscode, antigravity) 擁有 manifest export；`scripts/install/` 以 tracked manifest 安裝 extensions，並在移除 unlisted extensions 前要求 `y/Y` confirmation。IDE dump output 在完整取得後排序、去重並以原子方式覆寫。
+- **manifest sync 是純 Shell 服務**：`scripts/dump/` (mac, vscode) 擁有 manifest export；`scripts/install/` 以 tracked manifest 安裝 extensions，並在移除 unlisted extensions 前要求 `y/Y` confirmation。IDE dump output 在完整取得後排序、去重並以原子方式覆寫。
 - **system probes 與 disk verification 是純 Shell 服務**：`scripts/system/` 依 platform 執行 native commands 並格式化輸出；`scripts/system/show.sh` 聚合全部 probes，`scripts/system/<information>.sh` 執行單一 probe；`scripts/system/disk_verify.sh` 在 macOS 以 `diskutil` + F3 驗證 removable media。
 - **I/O probe 是裝置層、跨平台的純 Shell 服務**：`scripts/io/probe.sh` 以 `lsblk -J` + sysfs（Linux）或 `diskutil info`（macOS）列出每顆實體磁碟的規格；`scripts/io/bench.sh` 進行基準測試。
 - **network scans 是純 Shell 服務**：`scripts/network/` 執行 `traceroute`、`nmap` 與 bounded ping fallback，並解析 private hops、live hosts 與 topology。
@@ -172,8 +172,8 @@
 | 機器初始化與開發工具安裝 (Machine Bootstrap & Tooling Install) | `scripts/`, `bin/bash/settings.sh`                                                                                        | `pnpm run run:install`, `pnpm run install:<os>`, `pnpm run install:<package>`, `./scripts/mac.sh`, `./scripts/ubuntu.sh` |
 | 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap) | `run.sh`, `bin/bash/`, `bin/vscode/`                                                                                      | `./run.sh` (含 `link_ide_config()` 函式)                                         |
 | 硬體與系統狀態偵測 (Hardware & System Probe)      | `scripts/system/`                                                                                                         | `pnpm run run:system:show`, `pnpm run run:system:<information>`, `pnpm run run:system:disk-verify`；純腳本：`scripts/system/*.sh` |
-| 開發環境清單同步 (Development Manifest Sync)      | `scripts/dump/`, `scripts/Brewfile`, `bin/vscode/*_extension_list.txt`                                                     | `pnpm run run:dump:mac`, `pnpm run run:dump:vscode`, `pnpm run run:dump:antigravity`；純腳本：`scripts/dump/*.sh` |
-| IDE 擴充套件同步 (IDE Extension Sync)             | `scripts/install/`, `bin/vscode/*_extension_list.txt`                                                                     | `pnpm run install:vscode`, `pnpm run install:antigravity`；純腳本：`scripts/install/*.sh` |
+| 開發環境清單同步 (Development Manifest Sync)      | `scripts/dump/`, `scripts/Brewfile`, `bin/vscode/vscode_extension_list.txt`                                               | `pnpm run run:dump:mac`, `pnpm run run:dump:vscode`；純腳本：`scripts/dump/*.sh` |
+| IDE 擴充套件同步 (IDE Extension Sync)             | `scripts/install/`, `bin/vscode/vscode_extension_list.txt`                                                                | `pnpm run install:vscode`；純腳本：`scripts/install/*.sh` |
 | macOS 設定備份 (macOS Defaults Backup)            | `scripts/backup/`                                                                                                         | `pnpm run run:backup`, `pnpm run run:backup:list`, `pnpm run run:backup:import`, `pnpm run run:backup:init`；純腳本：`scripts/backup/*.sh` |
 | macOS Codex 移除 (macOS Codex Uninstall)          | `scripts/uninstall/`                                                                                                      | `pnpm run run:uninstall:codex`；純腳本：`scripts/uninstall/codex.sh`               |
 | macOS 系統稽核與清理 (macOS Audit & Cleanup)      | `scripts/cleanup/`, `bin/mac/*_audit-mac.sh`                                                                              | `pnpm run run:cleanup`, `pnpm run run:cleanup:<target>`；純腳本：`scripts/cleanup/*.sh` |

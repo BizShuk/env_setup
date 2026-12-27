@@ -22,13 +22,13 @@
 
 ### 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap)
 
-`run.sh` 把全機設定 (`/etc/fstab`、`/etc/hosts`、`/etc/sysctl.conf`、`/var/log/auth.log`) 與使用者層級 dotfiles (`~/.config`、`~/.ssh`、`~/.vscode`、`~/.screenrc`、`~/.bash_plugin`、`~/lib`) 軟連結到 repo 內 `./tmp/`；同時依 OS (Darwin / Linux) 把 `bin/vscode/{settings,keybindings,snippets}` 套用到 VSCode 與 Antigravity IDE 的 `User/` 目錄。
+`run.sh` 把全機設定 (`/etc/fstab`、`/etc/hosts`、`/etc/sysctl.conf`、`/var/log/auth.log`) 與使用者層級 dotfiles (`~/.config`、`~/.ssh`、`~/.vscode`、`~/.screenrc`、`~/.bash_plugin`、`~/lib`) 軟連結到 repo 內 `./tmp/`；同時依 OS (Darwin / Linux) 把 `bin/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 套用到 VSCode 的 `User/` 目錄。
 
 `領域流程 (Domain Flow):`
 
 1. `run.sh` 先執行 `scripts/default_tools.sh`，確保後續腳本依賴的工具 (pm2 等) 存在。
 2. 讀取 `SYMLINKS` 陣列 (`/etc/*` + `~/.config` 等 17 條)，把已存在的普通檔案跳過、symlink 重新指向。
-3. 呼叫 `link_ide_config()`，依 `uname` 結果把 `bin/vscode/` 內容連結到 `${HOME}/Library/Application Support/Code/User` (mac) 或 `${HOME}/.config/Code/User` (linux)，對 VSCode 與 Antigravity IDE 同時生效。
+3. 呼叫 `link_ide_config()`，依 `uname` 結果把 `bin/vscode/` 內容連結到 `${HOME}/Library/Application Support/Code/User` (mac) 或 `${HOME}/.config/Code/User` (linux)。
 
 `核心實體 (Key Entities):` `系統設定檔 (System Config File)`, `使用者 dotfiles (User Dotfile)`, `IDE User 目錄 (IDE User Directory)`
 
@@ -70,18 +70,18 @@
 
 ### 開發環境清單同步 (Development Manifest Sync)
 
-`scripts/dump/` 將目前機器的 Homebrew 與 IDE extension 狀態寫回 repo 內的 canonical manifests：`mac.sh` 更新 `scripts/Brewfile`；`vscode.sh` 與 `antigravity.sh` 分別更新 `bin/vscode/*_extension_list.txt`。`scripts/install/` 則依 tracked manifest 安裝對應 IDE 的 extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` / `pnpm run install:antigravity` 提供統一任務入口。
+`scripts/dump/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`mac.sh` 更新 `scripts/Brewfile`；`vscode.sh` 更新 `bin/vscode/vscode_extension_list.txt`。`scripts/install/` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
-1. 使用者在 repo 內執行 `pnpm run run:dump:mac`、`pnpm run run:dump:vscode` 或 `pnpm run run:dump:antigravity` (或直接執行 `scripts/dump/*.sh`)。
-2. 腳本先驗證 repo root 與必要 CLI，再執行 `brew bundle dump` 或 `<ide> --list-extensions`。
+1. 使用者在 repo 內執行 `pnpm run run:dump:mac` 或 `pnpm run run:dump:vscode` (或直接執行 `scripts/dump/*.sh`)。
+2. 腳本先驗證 repo root 與必要 CLI，再執行 `brew bundle dump` 或 `code --list-extensions`。
 3. IDE manifests 會排序、去重並以原子覆寫方式寫入，external command 失敗時保留舊檔。
-4. 使用者執行 `pnpm run install:vscode` 或 `pnpm run install:antigravity` (或直接執行 `scripts/install/*.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
+4. 使用者執行 `pnpm run install:vscode` (或直接執行 `scripts/install/vscode.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
 
 `核心實體 (Key Entities):` `Mac Manifest`, `IDE Extension Manifest`, `Extension Sync`, `Repository Root`
 
-`相關處理器 (Related Handlers):` [scripts/dump/mac.sh](scripts/dump/mac.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/dump/antigravity.sh](scripts/dump/antigravity.sh), [scripts/install/vscode.sh](scripts/install/vscode.sh), [scripts/install/antigravity.sh](scripts/install/antigravity.sh), `pnpm run run:dump:*`, `pnpm run install:*`
+`相關處理器 (Related Handlers):` [scripts/dump/mac.sh](scripts/dump/mac.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/install/vscode.sh](scripts/install/vscode.sh), `pnpm run run:dump:*`, `pnpm run install:vscode`
 
 ---
 
@@ -247,16 +247,12 @@ pnpm run run:system:disk-verify -- /Volumes/backup
 # pnpm run (推薦)
 pnpm run run:dump:mac
 pnpm run run:dump:vscode
-pnpm run run:dump:antigravity
 pnpm run install:vscode
-pnpm run install:antigravity
 
 # 直接執行腳本
 ./scripts/dump/mac.sh
 ./scripts/dump/vscode.sh
-./scripts/dump/antigravity.sh
 ./scripts/install/vscode.sh
-./scripts/install/antigravity.sh
 ```
 
 ### 3.2 macOS Codex 移除

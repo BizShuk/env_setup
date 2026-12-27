@@ -7,12 +7,12 @@
 ## 常見業務操作 (Common Operations)
 
 - `在新機器一次性建立工作環境 (Bootstrap a new machine)` — 開發者 clone repo、執行 `scripts/mac.sh` 或 `scripts/ubuntu.sh`，把 Homebrew / Go / Node / openssl / ctags 與 git-secret 一次裝好。
-- `重做使用者設定與 IDE profile (Re-link user configs and IDE profile)` — 開發者執行 `run.sh`，把 `/etc/*` 與 `~/.*` 重新指向 `bin/`，並把 `bin/vscode/` 套用到 VSCode + Antigravity IDE。
+- `重做使用者設定與 IDE profile (Re-link user configs and IDE profile)` — 開發者執行 `run.sh`，把 `/etc/*` 與 `~/.*` 重新指向 `bin/`，並把 `bin/vscode/` 套用到 VSCode。
 - `查看本機硬體 (Inspect hardware)` — 開發者執行 `pnpm run run:system:show` (或 `./scripts/system/show.sh`) 一次看完 10 個 hardware/system probes，或執行 `pnpm run run:system:<information>` 查看單項。
 - `產出 macOS 安全稽核報告 (Generate macOS security audit report)` — 開發者手動跑 `bin/mac/{launch_audit,login_audit,network_security_audit}-mac.sh`，或由 pm2 離峰分散排程自動觸發，產出 markdown 報告。
 - `清理 macOS 磁碟垃圾 (Clean macOS junk)` — 開發者執行 `pnpm run run:cleanup` (或 `./scripts/cleanup/all.sh`) 檢視 `/private/var/log`、`~/Library/Caches`、`~/.Trash`、舊 Time Machine snapshots 的可回收空間，再以 `--apply` 逐項確認後刪除。
 - `掃描本機所連私有網路拓樸 (Scan private network topology)` — 開發者執行 `pnpm run run:network:lanroute` (或 `./scripts/network/lanroute`)，traceroute 走到第一個公網 hop，再依 public-to-local 順序對私有 `/24` subnets 跑 nmap。
-- `匯出 / 還原套件清單 (Dump / restore packages)` — 開發者執行 `pnpm run run:dump:<target>` (或 `./scripts/dump/<target>.sh`)，分別更新 Brewfile、VS Code extensions 與 Antigravity extensions manifests；反向以 `pnpm run install:<ide>` 從 manifest 還原 IDE extensions。
+- `匯出 / 還原套件清單 (Dump / restore packages)` — 開發者執行 `pnpm run run:dump:<target>` (或 `./scripts/dump/<target>.sh`)，分別更新 Brewfile 與 VS Code extensions manifest；反向以 `pnpm run install:vscode` 從 manifest 還原 IDE extensions。
 - `排程 (Schedule)` — pm2 讀 `ecosystem.config.js` 註冊離峰分散排程任務 (`EnvSetup Probe System Health` 週一 04:00、`EnvSetup Probe Storage Device` 週一 05:00、`EnvSetup Audit Backup Status` 週二 04:30、`Network Private Route Topology` 週三 04:00、`EnvSetup Audit Network Security` 週四 04:00、`EnvSetup Audit Launch` 週五 04:00、`EnvSetup Audit Login` 週五 04:30、`Disk Cleanup Preview` 週六 05:00)；`Port Listenor` / `File Watcher` / `Infra Compose` 目前為註解狀態，待對應工具到位才啟用。
 - `移除 macOS Codex (Uninstall Codex)` — 開發者執行 `pnpm run run:uninstall:codex` (或 `./scripts/uninstall/codex.sh`) 預覽 app、CLI、user data 與 launchd targets，再以 `--apply` 逐項確認移除。
 - `評估磁碟 I/O 體質 (Probe device I/O)` — 開發者執行 `pnpm run run:io:probe` (或 `./scripts/io/probe.sh`) 看每顆實體磁碟的 transport / driver / queue depth / write cache，必要時以 `--bench` 量循序寫入與 4 KiB 同步寫入 IOPS。
@@ -41,7 +41,7 @@ flowchart LR
     end
     subgraph downstream [下游 Downstream]
         C1[~/bin 開發者命令列]
-        C2[VSCode / Antigravity IDE]
+        C2[VSCode]
         C3[markdown 稽核報告 $AUDIT_REPORT_DIR]
         C4[pm2 log $HOME/.pm2/logs]
     end

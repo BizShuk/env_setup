@@ -41,7 +41,6 @@
     "install:git-secret": "./scripts/git-secret.sh",
     "install:default-tools": "./scripts/default_tools.sh",
     "install:vscode": "bash scripts/install/vscode.sh",
-    "install:antigravity": "bash scripts/install/antigravity.sh",
 
     "run:setup": "./scripts/run.sh",
     "run:prereq": "./scripts/check_prereq.sh",
@@ -55,7 +54,6 @@
     "run:pm2:apply": "./scripts/pm2/apply.sh",
     "run:dump:mac": "bash scripts/dump/mac.sh",
     "run:dump:vscode": "bash scripts/dump/vscode.sh",
-    "run:dump:antigravity": "bash scripts/dump/antigravity.sh",
 
     "run:backup": "bash scripts/backup/backup.sh",
     "run:backup:list": "bash scripts/backup/list.sh",

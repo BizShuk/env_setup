@@ -58,11 +58,9 @@
 | 術語 | 定義 |
 | --- | --- |
 | Mac Manifest | `scripts/dump/mac.sh` 寫入的 `scripts/Brewfile`；包含目前 Homebrew taps、formulae、casks 與可取得的 Mac App Store entries。 |
-| IDE Extension Manifest | `scripts/dump/vscode.sh` 與 `scripts/dump/antigravity.sh` 寫入的 tracked extension ID 清單；輸出固定排序、去重並以 newline 結尾。 |
+| IDE Extension Manifest | `scripts/dump/vscode.sh` 寫入的 tracked extension ID 清單；輸出固定排序、去重並以 newline 結尾。 |
 | Atomic Manifest Write | 先完整取得並正規化 extension output，再於目標目錄建立 temporary file 並 rename；外部命令失敗時不覆寫既有 manifest。 |
 | VS Code Extension Install | `scripts/install/vscode.sh`；以 `code --install-extension --force` 逐項安裝 tracked manifest entries。 |
-| Antigravity Extension Install | `scripts/install/antigravity.sh`；逐項以 `--force` 安裝 manifest entries，marketplace 沒有的 entry 只記錄不中斷。 |
-| Antigravity Extensions Directory | `agy-ide` 實際讀寫的 extensions 目錄；只跑 Remote-SSH server 的機器為 `~/.antigravity-ide-server/extensions`，desktop 機器維持 CLI 預設，`AGY_EXTENSIONS_DIR` 可覆寫。 |
 
 ## Network Scan Domain
 

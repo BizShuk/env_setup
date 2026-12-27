@@ -5,8 +5,8 @@ set -e
 # env_setup — symlink bootstrap
 # ============================================================================
 # Recreates repo-local symlinks that point at global system configs and user
-# home configs, then applies the bin/vscode/ profile to VSCode + Antigravity
-# IDE on the current OS. All symlinks land under ./tmp/ (git-ignored).
+# home configs, then applies the bin/vscode/ profile to VSCode on the current
+# OS. All symlinks land under ./tmp/ (git-ignored).
 # ============================================================================
 
 # ----------------------------------------------------------------------------
@@ -107,18 +107,16 @@ for link_pair in "${SYMLINKS[@]}"; do
 done
 
 # ----------------------------------------------------------------------------
-# Apply VSCode + Antigravity IDE profile
+# Apply VSCode profile
 # ----------------------------------------------------------------------------
 echo -e "${BLUE}Configuring IDE settings...${NC}"
 
 case "$(uname)" in
     Darwin)
         link_ide_config "${HOME}/Library/Application Support/Code/User"
-        link_ide_config "${HOME}/Library/Application Support/Antigravity IDE/User"
         ;;
     Linux)
         link_ide_config "${HOME}/.config/Code/User"
-        link_ide_config "${HOME}/.config/Antigravity IDE/User"
         ;;
 esac
 

@@ -8,7 +8,7 @@
 | ------------ | ------------------------------------------------- | -------------------------------------------------------------- |
 | `bin/bash/`  | dotfiles、`settings.sh`、vim 設定、bash alias     | `settings.sh`、`.bashrc`、`.vimrc`                             |
 | `bin/mac/`   | macOS 專屬稽核與設定工具                          | `launch_audit-mac.sh`、`mac_static_ip.sh`                      |
-| `bin/vscode/`| VSCode / Antigravity IDE 設定                     | `settings.json`、`keybindings.json`                            |
+| `bin/vscode/`| VSCode 設定                                       | `settings.json`、`keybindings.json`                            |
 | 根目錄 helper | 開發者輔助小工具 (見 `docs/bin_index.md` 完整索引) | `json`、`find_symbolic_link`                                   |
 
 ## 慣例 (Conventions)

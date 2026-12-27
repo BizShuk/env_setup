@@ -16,9 +16,7 @@
 To dump installed extensions:
 
     env_setup dump vscode-extension
-    env_setup dump antigravity-extension
 
 To install extensions from `extensions.txt`:
 
     xargs -L 1 code --install-extension < bin/vscode/vscode_extension_list.txt
-    env_setup install antigravity-extension

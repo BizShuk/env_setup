@@ -324,14 +324,6 @@
         "command": "-actions.findWithSelection"
     },
     {
-        "key": "cmd+e",
-        "command": "antigravity.switchBetweenWorkspaceAndAgent"
-    },
-    {
-        "key": "cmd+e",
-        "command": "-antigravity.switchBetweenWorkspaceAndAgent"
-    },
-    {
         "key": "ctrl+e",
         "command": "-cursorLineEnd",
         "when": "textInputFocus"
@@ -556,14 +548,6 @@
         "command": "-welcome.showNewFileEntries"
     },
     {
-        "key": "shift+cmd+,",
-        "command": "workbench.action.openAntigravitySettings"
-    },
-    {
-        "key": "cmd+,",
-        "command": "-workbench.action.openAntigravitySettings"
-    },
-    {
         "key": "shift+cmd+]",
         "command": "-workbench.action.nextEditor"
     },
@@ -664,11 +648,6 @@
     },
     {
         "key": "alt+cmd+c",
-        "command": "antigravity.generateCommitMessage",
-        "when": "sideBarFocus && activeViewlet == 'workbench.view.scm'"
-    },
-    {
-        "key": "alt+cmd+c",
         "command": "copyRelativeFilePath",
         "when": "filesExplorerFocus && !inputFocus"
     },
@@ -757,16 +736,7 @@
     },
     {
         "key": "alt+cmd+b",
-        "command": "-antigravity.openAgent"
-    },
-    {
-        "key": "alt+cmd+b",
         "command": "workbench.action.toggleAuxiliaryBar"
-    },
-    {
-        "key": "cmd+4",
-        "command": "workbench.view.extension.antigravity-sidebar",
-        "when": "!auxiliaryBarVisible"
     },
     {
         "key": "cmd+4",
