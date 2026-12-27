@@ -40,6 +40,8 @@ link_ide_config() {
            "$user_dir/settings.json"
     ln -sf "${REPO_DIR}/bin/vscode/keybindings.json" \
            "$user_dir/keybindings.json"
+    ln -sf "${REPO_DIR}/bin/vscode/tasks.json" \
+           "$user_dir/tasks.json"
     rm -rf "$user_dir/snippets"
     ln -sf "${REPO_DIR}/bin/vscode/snippets" \
            "$user_dir/snippets"
