@@ -2,6 +2,7 @@
     "window.title": "${activeEditorFull}${separator}${rootName}",
     "window.openFoldersInNewWindow": "on",
     // [workbench]
+    "window.commandCenter": false,
     "workbench.startupEditor": "none",
     "workbench.list.defaultFindMode": "filter",
     "workbench.colorCustomizations": {
@@ -669,7 +670,7 @@
         "editor.defaultFormatter": "golang.go",
         "editor.codeLens": true
     },
-    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.secondarySideBar.defaultVisibility": "visible",
     "extensions.ignoreRecommendations": true,
     "git.replaceTagsWhenPull": true,
     "git.autoRepositoryDetection": true,
