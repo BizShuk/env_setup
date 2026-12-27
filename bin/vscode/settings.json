@@ -730,5 +730,7 @@
     "terminal.external.osxExec": "Ghostty.app",
     "terminal.integrated.enableImages": true,
     "scm.structuralDiff.enabled": true,
-    "workbench.colorTheme": "Monokai Dimmed"
+    "workbench.colorTheme": "Dark Modern",
+    "security.workspace.trust.enabled": false,
+    "workbench.editor.empty.hint": "hidden"
 }
