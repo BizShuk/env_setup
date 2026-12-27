@@ -732,5 +732,6 @@
     "remote.autoForwardPortsSource": "hybrid",
     "editor.accessibilitySupport": "off",
     "terminal.explorerKind": "both",
-    "terminal.external.osxExec": "Ghostty.app"
+    "terminal.external.osxExec": "Ghostty.app",
+    "terminal.integrated.enableImages": true
 }
