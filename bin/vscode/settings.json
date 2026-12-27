@@ -723,5 +723,6 @@
     "workbench.colorTheme": "Dark Modern",
     "security.workspace.trust.enabled": false,
     "workbench.editor.empty.hint": "hidden",
-    "workbench.secondarySideBar.showLabels": false
+    "workbench.secondarySideBar.showLabels": false,
+    "workbench.activityBar.compact": true
 }

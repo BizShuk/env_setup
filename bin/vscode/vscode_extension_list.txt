@@ -12,6 +12,7 @@ fabiospampinato.vscode-highlight
 gera2ld.markmap-vscode
 github.vscode-github-actions
 golang.go
+google.google-antigravity
 grapecity.gc-excelviewer
 humao.rest-client
 ibm.output-colorizer
@@ -20,13 +21,16 @@ jebbs.markdown-extended
 kortina.vscode-markdown-notes
 mechatroner.rainbow-csv
 mikestead.dotenv
+ms-azuretools.vscode-containers
 ms-python.debugpy
 ms-python.python
+ms-python.vscode-pylance
 ms-python.vscode-python-envs
 naumovs.color-highlight
 nhoizey.gremlins
 pkief.material-icon-theme
 qwtel.sqlite-viewer
+shuk.superset
 takumii.markdowntable
 timonwong.shellcheck
 tomoki1207.pdf
