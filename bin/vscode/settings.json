@@ -252,8 +252,12 @@
         "workbench.action.nextEditor",
         "workbench.action.createTerminalEditor",
         "workbench.action.nextEditor",
+        "workbench.action.openEditorAtIndex1",
+        "workbench.action.openEditorAtIndex2",
         "workbench.action.openEditorAtIndex3",
         "workbench.action.openEditorAtIndex4",
+        "workbench.action.openEditorAtIndex5",
+        "workbench.action.openEditorAtIndex6",
         "workbench.action.terminal.rename"
     ],
     "terminal.integrated.macOptionIsMeta": true,
