@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fast-forward pull latest master for every git repo at ~/projects/* and ~/projects/*/*.
-# Skips repos that are not on master, have uncommitted tracked changes, or lack an upstream,
-# so local work is never merged, rebased, or overwritten.
+# Skips repos that are not on master, have uncommitted tracked changes, have no remote,
+# or lack an upstream, so local work is never merged, rebased, or overwritten.
 # After an update, runs `pnpm run install` if package.json and its `install` script exist
 # (set ENV_SETUP_GIT_PULL_NPM_INSTALL=false to skip).
 # Parent repos that only group child repos are excluded; their children are still pulled.
@@ -63,6 +63,9 @@ for dir in "$ROOT"/*/ "$ROOT"/*/*/; do
 
     branch=$(git -C "$dir" symbolic-ref --short -q HEAD || echo "detached")
     if [ "$branch" != "master" ]; then
+        skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
+    fi
+    if [ -z "$(git -C "$dir" remote)" ]; then
         skipped=$((skipped + 1)); skipped_repos+="SKIP    $name"$'\n'; continue
     fi
     if ! git -C "$dir" rev-parse -q --verify '@{upstream}' >/dev/null; then
