@@ -44,13 +44,12 @@
     "workbench.auxiliaryActivityBar.location": "default",
     "workbench.editor.tabActionLocation": "right",
     "workbench.editorAssociations": {
-        "*.copilotmd": "vscode.markdown.preview.editor",
-        // "*.md": "vscode.markdown.preview.editor",
-        // "README.todo": "vscode.markdown.preview.editor",
+        "*.csv": "csv.editor",
+        // Superset
         "*.html": "superset.htmlPreview",
-        // "*.mm.md": "markmap-vscode.markmap",
-        "*.markdown": "default",
-        "*.csv": "csv.editor"
+        "superset-mermaid-*.md": "superset.todoPreviewEditor",
+        "*.{todo,md,markdown}": "superset.todoPreviewEditor",
+        "*.{jpg,jpeg,png,webp,gif,heic}": "superset.imagePreview"
     },
     "workbench.tree.renderIndentGuides": "always",
     "workbench.tree.expandMode": "singleClick",
