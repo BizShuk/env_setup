@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # 定義文字顏色與樣式
 GREEN='\033[0;32m'

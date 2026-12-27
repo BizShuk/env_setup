@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Script to generate self-signed HTTPS certificates
 # Usage: generate_https_cert [options]

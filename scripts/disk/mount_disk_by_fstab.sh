@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # append to /etc/fstab
 UUID=a020e6df-98a0-4d17-bc20-d1b71f29b524 /home/shuk/projects ext4 errors=remount-ro 0 1

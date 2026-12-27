@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # python.sh: 清理 Python pip 快取、uv 快取與虛擬環境 (venv)
 set -euo pipefail
 

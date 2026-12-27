@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 sudo dmesg | grep -i mount
 # => exFAT-fs (sdc1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck

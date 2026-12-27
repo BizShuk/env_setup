@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # macOS Network Security Audit Script
 # Run: bash network_security_audit-mac.sh
 

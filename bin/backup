@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # backup — 統一備份入口 (合併自舊 bin/backup 與 bin/backupSync)
 #
 # 常用範例 (Simple Cases):

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # browser.sh: 清理瀏覽器快取與暫存 (Google Chrome, Apple Safari)
 set -euo pipefail
 

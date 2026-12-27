@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Install Superset Default Tools (mirrors platform/superset DEFAULT_TOOLS).
 # Works on macOS and Ubuntu/Debian Linux (go install is OS/arch-native).
 # Usage: ./scripts/default_tools.sh

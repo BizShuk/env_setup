@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Link the repo's AppleScript sources into ~/lib so LaunchAgents and Karabiner
 # can reference a stable path. Idempotent: safe to re-run.

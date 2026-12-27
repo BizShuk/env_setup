@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # _lib_cleanup.sh: Cleanup domain scripts shared helper library
 # Note: Non-executable helper script intended to be sourced.
 

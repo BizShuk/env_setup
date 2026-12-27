@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # go.sh: 清理 Go 建置快取與 workspace source
 set -euo pipefail
 

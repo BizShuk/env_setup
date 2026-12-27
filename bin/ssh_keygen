@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # bin/ssh_keygen — 產生預設 SSH key (id_rsa)
 #

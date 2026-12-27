@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # codex.sh: Preview or remove Codex desktop app, CLI, user data, and launchd services
 set -euo pipefail
 

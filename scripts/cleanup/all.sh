@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # all.sh: 聚合執行所有 Cleanup 子元件腳本
 set -euo pipefail
 

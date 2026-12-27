@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 sudo fsck /dev/sda1
 # fsck from util-linux 2.39.3

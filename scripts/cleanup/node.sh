@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # node.sh: 清理 pnpm store, npm 殘留快取, Bun 快取與專案 node_modules
 set -euo pipefail
 

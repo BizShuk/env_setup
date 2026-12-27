@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # app.sh: 清理常見應用程式快取與暫存 (Lark, Apple Podcasts, iOS Updates/Backups)
 set -euo pipefail
 

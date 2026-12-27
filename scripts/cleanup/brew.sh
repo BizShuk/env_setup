@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # brew.sh: 清理 Homebrew cache 與未追蹤套件
 set -euo pipefail
 

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 if [ "$(uname -s)" != "Darwin" ]; then
     echo "Notice: mac_extension_list requires macOS. Skipping."
     exit 0

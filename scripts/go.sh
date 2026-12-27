@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 source "$(dirname "$0")/settings.sh"
 set -euo pipefail
 

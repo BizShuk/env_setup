@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # cache_user.sh: 清理使用者層級快取與垃圾桶 (~/.cache, ~/Library/Caches, ~/.Trash)
 set -euo pipefail
 

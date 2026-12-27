@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # docker.sh: 清理未使用的 Docker containers, images 與 build cache
 set -euo pipefail
 

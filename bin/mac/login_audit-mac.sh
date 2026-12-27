@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Mac 登入歷史稽核腳本 (Mac Login History Audit Script)
 # 執行方式：bash mac_login_audit.sh
 

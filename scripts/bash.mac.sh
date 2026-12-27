@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Install Homebrew Bash and make it the login shell.
 # Idempotent: safe to re-run after brew.sh migrates the Homebrew prefix
 # (e.g. ~/.local/homebrew -> /opt/homebrew); stale entries are replaced.

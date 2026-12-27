@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Mac 啟動程序稽核腳本 (Launch Process Persistence Audit)
 # 檢查所有 LaunchAgents / LaunchDaemons，找出可疑的持久化後門
 # 執行方式：bash mac_launch_audit.sh

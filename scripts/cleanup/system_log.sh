@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # system_log.sh: 清理 macOS / Linux 系統日誌內容 (/private/var/log, /Library/Logs)
 set -euo pipefail
 

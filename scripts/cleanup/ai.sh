@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # ai.sh: 清理 AI 輔助工具 (Claude, Codex, Gemini) 之過期暫存與 sessions
 set -euo pipefail
 

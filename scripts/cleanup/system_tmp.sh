@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # system_tmp.sh: 清理系統暫存目錄內容 (/private/var/tmp)
 set -euo pipefail
 

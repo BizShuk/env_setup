@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # _lib_audit.sh — macOS 稽核腳本共用 helper
 #
 # 提供功能:
