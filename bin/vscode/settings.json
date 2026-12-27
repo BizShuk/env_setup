@@ -139,6 +139,7 @@
     "diffEditor.codeLens": true,
     "diffEditor.renderSideBySide": false,
     "diffEditor.useInlineViewWhenSpaceIsLimited": true,
+    "diffEditor.hideUnchangedRegions.enabled": true,
     // [files]
     "files.autoSave": "off",
     "files.eol": "\n",
@@ -724,5 +725,8 @@
     "security.workspace.trust.enabled": false,
     "workbench.editor.empty.hint": "hidden",
     "workbench.secondarySideBar.showLabels": false,
-    "workbench.activityBar.compact": true
+    "workbench.activityBar.compact": true,
+    "workbench.editor.pinnedTabSizing": "compact",
+    "window.density.layout": "compact",
+    "chat.tools.terminal.outputCompaction": true
 }
