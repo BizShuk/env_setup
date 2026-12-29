@@ -54,7 +54,7 @@
     },
     "workbench.tree.renderIndentGuides": "always",
     "workbench.tree.expandMode": "singleClick",
-    "workbench.tree.indent": 8,
+    "workbench.tree.indent": 16,
     "workbench.tree.enableStickyScroll": true,
     "workbench.tree.stickyScrollMaxItemCount": 2,
     // [security]
@@ -82,6 +82,7 @@
         "go.mod": "go.sum",
         "*.go": "${capture}_test.go,${capture}_string.go,${capture}.sql,${capture}*.jsonc,${capture}*.md,.env*,${capture}*.tmpl,${capture}.csv",
         "*.md": "${capture}*.md,${capture}.pdf",
+        "*.html": "${capture}*.md",
         "*.sh": "${capture}*.md",
         "README.md": "LICENSE,index.html,.gitignore,GEMINI.md,AGENTS.md,CLAUDE.md,.geminiignore,.gitmodules,docker-compose.yml,Dockerfile,.dockerignore,*.code-workspace,ecosystem.config.js,.markdownlint*,README.todo,ansible.cfg,playbook.yml",
         "*.sqlite": "${capture}.${extname}-*",

@@ -779,5 +779,9 @@
                 }
             ]
         }
+    },
+    {
+        "key": "cmd+5",
+        "command": "superset.todoPreviewToggle"
     }
 ]
