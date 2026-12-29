@@ -590,11 +590,13 @@
     "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
     "containers.containers.label": "ContainerName",
     "containers.containers.description": ["Image", "Ports", "Status"],
-    "containers.containers.groupBy": "Compose Project Name",
+    "containers.containers.groupBy": "Label",
+    "containers.containers.groupByLabel": "dev.shuks.group",
     "containers.images.label": "RepositoryNameShort",
     "containers.images.description": ["Size"],
     "containers.images.groupBy": "Registry",
     "containers.images.sortBy": "Label",
+
     // SQLite
     "sqltools.useNodeRuntime": false,
     "sqltools.connections": [],
