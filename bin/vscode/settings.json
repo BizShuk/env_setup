@@ -286,7 +286,7 @@
     "git.autofetchPeriod": 1800,
     "git.autoStash": true,
     "git.confirmSync": false,
-    "git.detectSubmodules": true,
+    "git.detectSubmodules": false,
     "git.detectSubmodulesLimit": 100,
     "git.enableSmartCommit": true,
     "git.fetchOnPull": true,
@@ -302,7 +302,6 @@
     // [go]
     "go.toolsManagement.autoUpdate": true,
     "go.diagnostic.vulncheck": "Off", // ???
-    "go.useLanguageServer": true,
     // ... other settings ...
     "gopls": {
         "ui.completion.usePlaceholders": true,
