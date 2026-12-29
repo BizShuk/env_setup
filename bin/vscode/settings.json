@@ -731,5 +731,8 @@
     "workbench.activityBar.compact": true,
     "workbench.editor.pinnedTabSizing": "compact",
     "window.density.layout": "compact",
-    "chat.tools.terminal.outputCompaction": true
+    "chat.tools.terminal.outputCompaction": true,
+    "remote.SSH.connectTimeout": 60,
+    "remote.SSH.enableDynamicForwarding": false,
+    "remote.SSH.enableAgentForwarding": false
 }
