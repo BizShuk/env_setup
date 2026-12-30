@@ -286,7 +286,7 @@
     "git.autofetchPeriod": 1800,
     "git.autoStash": true,
     "git.confirmSync": false,
-    "git.detectSubmodules": false,
+    "git.detectSubmodules": true,
     "git.detectSubmodulesLimit": 100,
     "git.enableSmartCommit": true,
     "git.fetchOnPull": true,
