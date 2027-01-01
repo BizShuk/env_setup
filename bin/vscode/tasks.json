@@ -26,6 +26,11 @@
             "label": "pnpm Stop",
             "type": "shell",
             "command": "pnpm run stop"
+        },
+        {
+            "label": "pnpm Deploy",
+            "type": "shell",
+            "command": "pnpm run deploy"
         }
     ]
 }
