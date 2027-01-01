@@ -81,7 +81,7 @@
         "main.go": "go.mod,handler.go",
         "go.mod": "go.sum",
         "*.go": "${capture}_test.go,${capture}_string.go,${capture}.sql,${capture}*.jsonc,${capture}*.md,.env*,${capture}*.tmpl,${capture}.csv",
-        "*.md": "${capture}*.md,${capture}.pdf",
+        "*.md": "${capture}*.md,${capture}.pdf,${capture}.json",
         "*.html": "${capture}*.md",
         "*.sh": "${capture}*.md",
         "README.md": "LICENSE,index.html,.gitignore,GEMINI.md,AGENTS.md,CLAUDE.md,.geminiignore,.gitmodules,docker-compose.yml,Dockerfile,.dockerignore,*.code-workspace,ecosystem.config.js,.markdownlint*,README.todo,ansible.cfg,playbook.yml",
