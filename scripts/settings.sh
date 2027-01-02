@@ -1,1 +1,1 @@
-../bin/settings.sh
+../config/bash/settings.sh

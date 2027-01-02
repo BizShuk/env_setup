@@ -31,7 +31,7 @@ else
     echo "ctags already installed: $(command -v ctags)"
 fi
 
-# 清理舊版 ctags_setup.sh 重複寫入之 $USER_LIB/bin 路徑 (bin/bash/.bashrc 已全域設定 ~/.local/bin)
+# 清理舊版 ctags_setup.sh 重複寫入之 $USER_LIB/bin 路徑 (config/bash/.bashrc 已全域設定 ~/.local/bin)
 update_bash_plugin_block "ctags" \
     '/^export PATH=\$PATH:.*\.local\/bin$/d' \
     '/^export PATH=\$PATH:\$USER_LIB\/bin$/d' <<EOF

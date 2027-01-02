@@ -91,4 +91,4 @@ rm -f "${GOPATH_BIN}/golangci-lint-v2"
 
 GOLANGCI_LINT_VER=${GOLANGCI_LINT_VER:-v2.13.2}
 curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b "${GOPATH_BIN}" "${GOLANGCI_LINT_VER}"
-ln -sf "${HOME}/bin/.golangci.yml" ~/
+ln -sf "${REPO_DIR}/config/bash/.golangci.yml" ~/

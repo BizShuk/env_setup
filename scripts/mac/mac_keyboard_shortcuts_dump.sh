@@ -7,7 +7,7 @@
 #   2. Symbolic Hotkeys -> com.apple.symbolichotkeys (system-level:
 #      Spotlight, screenshots, Mission Control, etc.)
 #
-# Restore the exported files with: bin/mac/mac_keyboard_shortcuts_restore.sh
+# Restore the exported files with: scripts/mac/mac_keyboard_shortcuts_restore.sh
 
 set -euo pipefail
 
@@ -16,15 +16,15 @@ _self="${BASH_SOURCE[0]}"
 while [ -L "${_self}" ]; do
     _self="$(cd "$(dirname "${_self}")" && pwd)/$(readlink "${_self}")"
 done
-# shellcheck source=../bash/settings.sh
-source "$(cd "$(dirname "${_self}")" && pwd)/../bash/settings.sh"
+# shellcheck source=../../config/bash/settings.sh
+source "$(cd "$(dirname "${_self}")" && pwd)/../../config/bash/settings.sh"
 
 if [ "${OS:-$(uname -s | tr '[:upper:]' '[:lower:]')}" != "darwin" ]; then
     echo "Notice: mac_keyboard_shortcuts_dump requires macOS. Skipping."
     exit 0
 fi
 
-EXPORT_DIR="${REPO_DIR}/bin/mac/keyboard_shortcuts"
+EXPORT_DIR="${REPO_DIR}/scripts/mac/keyboard_shortcuts"
 APP_DIR="${EXPORT_DIR}/app"
 MANIFEST="${EXPORT_DIR}/manifest.txt"
 
@@ -85,4 +85,4 @@ echo ""
 echo "✅ Done. Captured ${app_count} per-app shortcut set(s)."
 echo ""
 echo "To restore on another machine (or after a reset), run:"
-echo "  bin/mac/mac_keyboard_shortcuts_restore.sh"
+echo "  scripts/mac/mac_keyboard_shortcuts_restore.sh"

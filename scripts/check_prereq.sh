@@ -43,11 +43,11 @@ fi
 
 # 2. Bash Env Setup
 BASHRC_DEST="${INSTALL_DIR}/.bashrc"
-BASHRC_SRC="${REPO_DIR}/bin/bash/.bashrc"
+BASHRC_SRC="${REPO_DIR}/config/bash/.bashrc"
 
 if [ -L "${BASHRC_DEST}" ]; then
     TARGET="$(readlink "${BASHRC_DEST}" || true)"
-    if [[ "${TARGET}" == *"env_setup/bin/bash/.bashrc"* ]] || [ "${TARGET}" = "${BASHRC_SRC}" ]; then
+    if [[ "${TARGET}" == *"env_setup/config/bash/.bashrc"* ]] || [ "${TARGET}" = "${BASHRC_SRC}" ]; then
         ok "Bash environment: ${BASHRC_DEST} -> ${TARGET}"
     else
         fail "Bash environment: ${BASHRC_DEST} points to ${TARGET} (expected ${BASHRC_SRC})" \

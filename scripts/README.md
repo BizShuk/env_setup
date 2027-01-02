@@ -11,7 +11,7 @@ All setup, bootstrap, install, and uninstall scripts live under `scripts/setup/`
 - **`bootstrap.ubuntu.sh`**: Main bootstrap script for Ubuntu Linux environments.
 - **`*.mac.sh`** (`brew.mac.sh`, `bash.mac.sh`, `ctags.mac.sh`, `openssl.mac.sh`): macOS-specific package installation scripts.
 - **`*.ubuntu.sh`** (`apt.ubuntu.sh`, `locale.ubuntu.sh`, `timezone.ubuntu.sh`, `user.ubuntu.sh`, `git.ubuntu.sh`, `openssl.ubuntu.sh`, `webmin.ubuntu.sh`): Ubuntu-specific package installation scripts.
-- **`codex.uninstall.sh`** / **`codex.mac.uninstall.sh`**: Uninstall scripts using `<script>.<os>.uninstall.sh`.
+- **`uninstall/`** (`wizard.sh`, `codex.uninstall.sh`, `codex.mac.uninstall.sh`): Interactive uninstall wizard and per-tool uninstall scripts using `<script>.<os>.uninstall.sh`.
 
 ## Tool-specific Setup (`scripts/setup/`)
 
@@ -20,7 +20,7 @@ All setup, bootstrap, install, and uninstall scripts live under `scripts/setup/`
 - **`nodejs.sh`** / **`node_nvm.sh`** / **`pnpm.sh`**: Installs Node.js via nvm and standalone pnpm.
 - **`uv.sh`**: Installs Astral `uv` Python toolchain.
 - **`vim.sh`**: Configures Vim with preferred settings.
-- **`vscode.sh`**: Installs VS Code extensions from `bin/vscode/vscode_extension_list.txt`.
+- **`vscode.sh`**: Installs VS Code extensions from `config/vscode/vscode_extension_list.txt`.
 - **`git_secret.sh`**: Configures `git-secret` for sensitive data management.
 - **`go_tools.sh`**: Installs default BizShuk Go CLIs.
 - **`_agenda.sh`**: Displays installation agenda and prompts `[Y/n]`.

@@ -5,15 +5,15 @@ set -e
 # env_setup — symlink bootstrap
 # ============================================================================
 # Recreates repo-local symlinks that point at global system configs and user
-# home configs, then applies the bin/vscode/ profile to VSCode on the current
+# home configs, then applies the config/vscode/ profile to VSCode on the current
 # OS. All symlinks land under ./tmp/ (git-ignored).
 # ============================================================================
 
 # ----------------------------------------------------------------------------
-# Environment: bin/bash/settings.sh is the single source of REPO_DIR
+# Environment: config/bash/settings.sh is the single source of REPO_DIR
 # ----------------------------------------------------------------------------
-# shellcheck source=bin/bash/settings.sh
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/bin/bash/settings.sh"
+# shellcheck source=config/bash/settings.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/config/bash/settings.sh"
 
 # ----------------------------------------------------------------------------
 # Pre-flight: install Superset default tools (pm2, skills, dux, ...)
@@ -29,21 +29,21 @@ BLUE='\033[0;34m'
 NC='\033[0m'
 
 # ----------------------------------------------------------------------------
-# Helper: link bin/vscode/ profile into a target IDE User directory
+# Helper: link config/vscode/ profile into a target IDE User directory
 # ----------------------------------------------------------------------------
 # Args:
 #   $1 - path to the IDE's User directory
 link_ide_config() {
     local user_dir="$1"
     mkdir -p "$user_dir"
-    ln -sf "${REPO_DIR}/bin/vscode/settings.json" \
+    ln -sf "${REPO_DIR}/config/vscode/settings.json" \
            "$user_dir/settings.json"
-    ln -sf "${REPO_DIR}/bin/vscode/keybindings.json" \
+    ln -sf "${REPO_DIR}/config/vscode/keybindings.json" \
            "$user_dir/keybindings.json"
-    ln -sf "${REPO_DIR}/bin/vscode/tasks.json" \
+    ln -sf "${REPO_DIR}/config/vscode/tasks.json" \
            "$user_dir/tasks.json"
     rm -rf "$user_dir/snippets"
-    ln -sf "${REPO_DIR}/bin/vscode/snippets" \
+    ln -sf "${REPO_DIR}/config/vscode/snippets" \
            "$user_dir/snippets"
 }
 

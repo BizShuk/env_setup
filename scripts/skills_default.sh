@@ -15,7 +15,7 @@ SOURCES=(
 )
 
 command -v skills >/dev/null || {
-    printf 'skills CLI is required (run go_default_tools.sh first)\n' >&2
+    printf 'skills CLI is required (run scripts/setup/go_tools.sh first)\n' >&2
     exit 1
 }
 

@@ -8,9 +8,9 @@ set -euo pipefail
 LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${LIB_DIR}/../.." && pwd)"
 
-if [ -f "${REPO_DIR}/bin/bash/settings.sh" ]; then
+if [ -f "${REPO_DIR}/config/bash/settings.sh" ]; then
     # shellcheck source=/dev/null
-    source "${REPO_DIR}/bin/bash/settings.sh"
+    source "${REPO_DIR}/config/bash/settings.sh"
 fi
 REPO_DIR="$(cd "${LIB_DIR}/../.." && pwd)"
 

@@ -4,9 +4,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
-if [ -f "${REPO_DIR}/bin/bash/settings.sh" ]; then
+if [ -f "${REPO_DIR}/config/bash/settings.sh" ]; then
     # shellcheck source=/dev/null
-    source "${REPO_DIR}/bin/bash/settings.sh"
+    source "${REPO_DIR}/config/bash/settings.sh"
 fi
 REPO_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
@@ -21,7 +21,7 @@ for arg in "$@"; do
             ;;
         --help|-h)
             echo "Usage: $(basename "$0") [--dry-run|-n]"
-            echo "Install VS Code extensions from bin/vscode/vscode_extension_list.txt"
+            echo "Install VS Code extensions from config/vscode/vscode_extension_list.txt"
             exit 0
             ;;
         *)
@@ -38,7 +38,7 @@ if ! command -v code >/dev/null 2>&1; then
     exit 1
 fi
 
-MANIFEST_FILE="${REPO_DIR}/bin/vscode/vscode_extension_list.txt"
+MANIFEST_FILE="${REPO_DIR}/config/vscode/vscode_extension_list.txt"
 if [ ! -f "${MANIFEST_FILE}" ]; then
     echo "Error: manifest file not found: ${MANIFEST_FILE}" >&2
     exit 1

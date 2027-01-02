@@ -1,14 +1,14 @@
 # `bin/` — 可執行入口索引 (Entry Point Index)
 
-`bin/` 內 scripts 已透過 `bin/bash/settings.sh` 軟連結到 `~/bin`，可直接以 bare name 呼叫。Manifest sync、Codex uninstall、macOS cleanup、system information 與 network scan 分別使用 Go-native `env_setup install` / `env_setup dump`、`env_setup uninstall`、`env_setup cleanup`、`env_setup system` 與 `env_setup network`。
+`bin/` 內 scripts 已透過 `config/bash/settings.sh` 軟連結到 `~/bin`，可直接以 bare name 呼叫。Manifest sync、Codex uninstall、macOS cleanup、system information 與 network scan 分別使用 Go-native `env_setup install` / `env_setup dump`、`env_setup uninstall`、`env_setup cleanup`、`env_setup system` 與 `env_setup network`。
 
 ## 目錄分區 (Areas)
 
 | Area         | 用途                                              | 範例入口                                                       |
 | ------------ | ------------------------------------------------- | -------------------------------------------------------------- |
-| `bin/bash/`  | dotfiles、`settings.sh`、vim 設定、bash alias     | `settings.sh`、`.bashrc`、`.vimrc`                             |
-| `bin/mac/`   | macOS 專屬稽核與設定工具                          | `launch_audit-mac.sh`、`mac_static_ip.sh`                      |
-| `bin/vscode/`| VSCode 設定                                       | `settings.json`、`keybindings.json`                            |
+| `config/bash/`  | dotfiles、`settings.sh`、vim 設定、bash alias     | `settings.sh`、`.bashrc`、`.vimrc`                             |
+| `scripts/mac/`   | macOS 專屬稽核與設定工具                          | `launch_audit-mac.sh`、`mac_static_ip.sh`                      |
+| `config/vscode/` | VSCode 設定                                   | `settings.json`、`keybindings.json`                            |
 | 根目錄 helper | 開發者輔助小工具 (見 `docs/bin_index.md` 完整索引) | `json`、`find_symbolic_link`                                   |
 
 ## 慣例 (Conventions)
@@ -22,7 +22,7 @@
 
 - 跨腳本共用函式 / 樣板 / 常數, 放至 `bin/<area>/_lib_<purpose>.sh`
 - 使用方式: `source "$(dirname "$0")/_lib_<purpose>.sh"`
-- 範例: `bin/mac/_lib_audit.sh` 提供 macOS 稽核腳本共用的 `term_log` / `md_log` / `log` / `header` / `audit_init`
+- 範例: `scripts/mac/_lib_audit.sh` 提供 macOS 稽核腳本共用的 `term_log` / `md_log` / `log` / `header` / `audit_init`
 
 ### 環境變數入口 (Settings)
 
@@ -33,4 +33,4 @@
 
 - pm2 任務以 `./bin/<area>/<tool>` 全路徑註冊於 `ecosystem.config.js`
 
-完整索引與描述見 [docs/bin_index.md](../docs/bin_index.md)
+完整索引與描述見 [docs/bin_index.md](bin_index.md)

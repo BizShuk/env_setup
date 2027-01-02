@@ -19,4 +19,4 @@ To dump installed extensions:
 
 To install extensions from `extensions.txt`:
 
-    xargs -L 1 code --install-extension < bin/vscode/vscode_extension_list.txt
+    xargs -L 1 code --install-extension < config/vscode/vscode_extension_list.txt

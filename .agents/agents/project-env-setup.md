@@ -29,7 +29,7 @@ skills: [agent-spec]
 
 - `scripts/<domain>/` 安裝腳本
 - `run.sh` 的 dotfiles 軟連結
-- `bin/bash/settings.sh` 共用變數 (`USER_BIN`, `REPO_SCRIPTS`, `ARCH`)
+- `config/bash/settings.sh` 共用變數 (`USER_BIN`, `REPO_SCRIPTS`, `ARCH`)
 
 不負責:
 
@@ -75,7 +75,7 @@ Function agents:
 
 ## 品味 (Taste)
 
-- 安裝腳本用純 Shell, 共用變數只從 `bin/bash/settings.sh` 取 (依據: README.md)
+- 安裝腳本用純 Shell, 共用變數只從 `config/bash/settings.sh` 取 (依據: README.md)
 - `$VAR` 後不可直接接全形字元 (依據: memory bash-var-before-fullwidth-char)
 - `package.json` scripts 是 task runner 契約, 新任務加成 script 而非散落指令 (依據: inf-spec skill)
 - 最簡實作, 不留 backward compatibility 與暫時補丁 (依據: global rule)

@@ -22,7 +22,7 @@
 | 術語 | 定義 |
 | --- | --- |
 | Codex Uninstall Plan | `env_setup uninstall codex` 在 preview 時建立的 immutable item snapshot；包含 exact filesystem paths 與 matching user launchd labels，預設不修改 machine state。 |
-| Codex Uninstall Apply | `scripts/setup/codex.uninstall.sh --apply`；逐一詢問 available targets，只有回答 `y` 或 `yes` 的 item 才會執行，且 apply 不重新展開 glob。 |
+| Codex Uninstall Apply | `scripts/setup/uninstall/codex.uninstall.sh --apply`；逐一詢問 available targets，只有回答 `y` 或 `yes` 的 item 才會執行，且 apply 不重新展開 glob。 |
 | Optional Uninstall Scope | `--with-codexbar` 將 CodexBar app 納入 plan；`--purge-system` 將 matching `/Library` launchd files 與 `/etc/codex` 納入需要 `sudo` 的 plan。兩者都不會隱含啟用 apply。 |
 
 ## Backup Domain
@@ -57,8 +57,8 @@
 
 | 術語 | 定義 |
 | --- | --- |
-| Mac Manifest | `scripts/dump/brew.sh` 寫入的 `scripts/Brewfile`；包含目前 Homebrew taps、formulae、casks 與可取得的 Mac App Store entries。 |
-| IDE Extension Manifest | `scripts/dump/vscode.sh` 寫入的 tracked extension ID 清單；輸出固定排序、去重並以 newline 結尾。 |
+| Mac Manifest | `scripts/backup/brew.sh` 寫入的 `scripts/Brewfile`；包含目前 Homebrew taps、formulae、casks 與可取得的 Mac App Store entries。 |
+| IDE Extension Manifest | `scripts/backup/vscode.sh` 寫入的 tracked extension ID 清單；輸出固定排序、去重並以 newline 結尾。 |
 | Atomic Manifest Write | 先完整取得並正規化 extension output，再於目標目錄建立 temporary file 並 rename；外部命令失敗時不覆寫既有 manifest。 |
 | VS Code Extension Install | `scripts/setup/vscode.sh`；以 `code --install-extension --force` 逐項安裝 tracked manifest entries。 |
 

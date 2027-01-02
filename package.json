@@ -8,11 +8,11 @@
     "test": "bash scripts/test_bash_plugin.sh",
     "test:docker": "DOCKER_TEST_IMAGE=\"${DOCKER_TEST_IMAGE:-ubuntu:26.04}\" bash scripts/test_docker_install.sh",
     "deploy": "pm2 apply",
-    "lint": "bash -n run.sh && find scripts bin -type f -name \"*.sh\" -exec bash -n {} + && node --check scripts/network/web/server.mjs && node --check scripts/network/web/public/webgl.js && node --check scripts/network/web/public/app.js",
+    "lint": "bash -n run.sh && find scripts bin config -type f -name \"*.sh\" -exec bash -n {} + && node --check scripts/network/web/server.mjs && node --check scripts/network/web/public/webgl.js && node --check scripts/network/web/public/app.js",
     "clean": "find . -maxdepth 3 -not -path \"./tmp/*\" -not -path \"./.git/*\" -type f \\( -name \"*.log\" -o -name \".*.tmp.*\" -o -name \".*.err.*\" \\) -delete",
     "ci": "pnpm run lint && pnpm run test",
 
-    "run:install": "bash -c 'source ./bin/bash/settings.sh && case \"${OS_NAME}\" in mac|ubuntu) pnpm run \"install:${OS_NAME}\" ;; *) echo \"Unsupported OS: ${OS_NAME}\" >&2; exit 1 ;; esac'",
+    "run:install": "bash -c 'source ./config/bash/settings.sh && case \"${OS_NAME}\" in mac|ubuntu) pnpm run \"install:${OS_NAME}\" ;; *) echo \"Unsupported OS: ${OS_NAME}\" >&2; exit 1 ;; esac'",
     "install:mac": "if ./scripts/setup/_agenda.sh mac; then pnpm run run:dotfiles && pnpm run install:brew && pnpm run install:bash && pnpm run install:openssl && pnpm run install:ctags && pnpm run install:go && pnpm run install:nodejs && pnpm run install:uv && pnpm run install:vim && pnpm run install:git-secret; fi",
     "install:ubuntu": "if ./scripts/setup/_agenda.sh ubuntu; then pnpm run install:apt && pnpm run install:locale && pnpm run install:timezone && pnpm run install:user && pnpm run run:dotfiles && pnpm run install:openssl && pnpm run install:git && pnpm run install:go && pnpm run install:nodejs && pnpm run install:uv && pnpm run install:vim && pnpm run install:git-secret && pnpm run install:webmin; fi",
 
@@ -47,8 +47,8 @@
     "run:git:pull": "./scripts/git/pull.sh",
     "run:git:gc": "./scripts/git/gc.sh",
     "run:pm2:apply": "./scripts/pm2/apply.sh",
-    "run:dump:brew": "bash scripts/dump/brew.sh",
-    "run:dump:vscode": "bash scripts/dump/vscode.sh",
+    "run:dump:brew": "bash scripts/backup/brew.sh",
+    "run:dump:vscode": "bash scripts/backup/vscode.sh",
 
     "run:backup:export": "bash scripts/backup/export.sh",
     "run:backup:list": "bash scripts/backup/list.sh",
@@ -87,7 +87,8 @@
     "run:network:hostinfo": "bash scripts/network/hostinfo.sh",
     "run:network:web": "node scripts/network/web/server.mjs",
 
-    "run:uninstall:codex": "bash scripts/setup/codex.uninstall.sh",
+    "run:uninstall": "bash scripts/setup/uninstall/wizard.sh",
+    "run:uninstall:codex": "bash scripts/setup/uninstall/codex.uninstall.sh",
 
     "run:io:probe": "bash scripts/io/probe.sh",
     "run:io:bench": "bash scripts/io/bench.sh"

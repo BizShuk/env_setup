@@ -4,9 +4,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
-if [ -f "${REPO_DIR}/bin/bash/settings.sh" ]; then
+if [ -f "${REPO_DIR}/config/bash/settings.sh" ]; then
     # shellcheck source=/dev/null
-    source "${REPO_DIR}/bin/bash/settings.sh"
+    source "${REPO_DIR}/config/bash/settings.sh"
 fi
 REPO_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
@@ -19,7 +19,7 @@ if ! command -v code >/dev/null 2>&1; then
     exit 1
 fi
 
-TARGET_FILE="${REPO_DIR}/bin/vscode/vscode_extension_list.txt"
+TARGET_FILE="${REPO_DIR}/config/vscode/vscode_extension_list.txt"
 mkdir -p "$(dirname "${TARGET_FILE}")"
 
 TEMP_FILE="$(mktemp "${TARGET_FILE}.tmp.XXXXXX")"

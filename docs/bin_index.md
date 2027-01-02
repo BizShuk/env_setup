@@ -2,7 +2,7 @@
 
 > `bin/` 內的 scripts 經 `~/bin` symlink 後可直接以 bare name 呼叫；領域專屬任務（manifest sync、Codex uninstall、macOS cleanup、system information、network scan 與 backup）已整合至 `scripts/<domain>/` 純 Shell 腳本並由 `package.json` 的 `pnpm run run:<domain>:*` 提供統一任務入口。
 
-## 1. `bin/bash/` — dotfiles 與設定
+## 1. `config/bash/` — dotfiles 與設定
 
 | 項目                          | 類型        | 說明                                                                  |
 | ----------------------------- | ----------- | --------------------------------------------------------------------- |
@@ -19,7 +19,7 @@
 | `cmd_usage.md`                | 文件        | 個人 cheat notes                                                      |
 | `shell_script_sample.sh`      | 樣板        | shell 腳本範本                                                        |
 
-## 2. `bin/mac/` — macOS 專屬
+## 2. `scripts/mac/` — macOS 專屬
 
 | 項目                              | 說明                                                  |
 | --------------------------------- | ----------------------------------------------------- |
@@ -42,7 +42,7 @@
 | --- | --- | --- | --- |
 | 系統狀態探測 | `scripts/system/` | `pnpm run run:system:*` | 硬體與系統狀態探測、磁碟驗證 (`disk_verify.sh`) |
 | 裝置層 I/O 探測 | `scripts/io/` | `pnpm run run:io:*` | 磁碟層規格探測 (`probe.sh`) 與基準測試 (`bench.sh`) |
-| 開發環境清單同步 | `scripts/dump/` | `pnpm run run:dump:*` | Homebrew (`mac.sh`) 與 VSCode 擴充清單匯出 |
+| 開發環境清單同步 | `scripts/backup/` | `pnpm run run:dump:*` | Homebrew (`brew.sh`) 與 VSCode 擴充清單匯出 (`vscode.sh`) |
 | IDE 擴充套件同步 | `scripts/install/` | `pnpm run install:vscode` | VSCode 擴充套件同步還原 |
 | macOS 設定備份 | `scripts/backup/` | `pnpm run run:backup:*` | Defaults 偏好設定備份、檢視、還原與初始化 |
 | macOS Codex 移除 | `scripts/uninstall/` | `pnpm run run:uninstall:codex` | Codex 移除 preview 與 `--apply` 確認清理 |
@@ -51,7 +51,7 @@
 | 磁碟掛載範例 | `docs/notes/` | — | 磁碟掛載參考片段 (`mount_sample.sh`, `fstab_sample`) |
 | 防火牆樣板 | `pkg/sysctl/` | — | PF firewall template (`pf.conf`，非 executable) |
 
-## 4. `bin/vscode/` — IDE Profile
+## 4. `config/vscode/` — IDE Profile
 
 | 項目                                | 說明                                                |
 | ----------------------------------- | --------------------------------------------------- |
@@ -68,8 +68,8 @@
 | `json`                        | 開發者 helper     | JSON pretty-print                                              |
 | `git_signing`                 | 開發者 helper     | GPG 簽章指引                                                  |
 | `git_submodule_master`        | Git helper        | 掃描 `~/projects/*/*` Git repos，fetch 後切換或建立追蹤 `origin/master` 的 local `master` |
-| `go_default_tools.sh`         | 安裝 helper       | 以 `go install ...@master` 安裝 12 個預設 BizShuk Go CLI，失敗者列出並以非零結束 |
-| `skills_default.sh`           | 安裝 helper       | 對 6 個預設 skill source 執行 `skills add`，額外參數 (如 `--yes`) 原樣轉傳 |
+| `go_default_tools.sh`         | (已併入 `scripts/setup/go_tools.sh`) | 以 `go install ...@master` 安裝 13 個預設 BizShuk Go CLI，失敗者列出並以非零結束 |
+| `skills_default.sh`           | (已移至 `scripts/`) | 對 6 個預設 skill source 執行 `skills add`，額外參數 (如 `--yes`) 原樣轉傳 |
 | `find_symbolic_link`          | 開發者 helper     | 找出目錄下所有 symlink                                          |
 | `iconv_big5_utf8`             | 開發者 helper     | Big5 ↔ UTF-8 編碼轉換                                          |
 | `file_encoding`               | 開發者 helper     | 編碼偵測                                                      |
@@ -80,17 +80,17 @@
 | `backup` / `backupSync`       | 備份              | 備份單檔 / 同步備份                                              |
 | `ssoLogin.sh` / `ssoLogin_faas.sh` | 登入          | SSO / FaaS 登入                                                |
 | `claudew` / `claudem`         | Claude CLI 包裝 | 已由 alias 升格為實體腳本（commit `38e3556`），引用 `~/.bash_local` 之 token env var；為這兩個指令的唯一入口 |
-| `ssh_config` / `sshd_config`  | SSH               | ssh client / server 設定                                        |
+| `sshd_config`                 | (已移至 `config/`) | ssh server 強化設定                                             |
 | `ssh_keygen` / `ssh_key_compare` | SSH            | 產生 / 比對 ssh key（Phase 7.2 `ssh_keygen` 改用 `git config --global user.email` + fallback `noreply@local`） |
-| `ssh.md`                      | 文件             | 個人 notes                                                      |
-| `strip-docker-image-README.md` | 文件             | docker image README 模板                                        |
+| `ssh.md`                      | (已移至 `docs/`)   | 個人 notes                                                      |
+| `strip-docker-image-README.md` | (已移至 `docs/`)  | docker image README 模板                                        |
 | `devcontainer`                | devcontainer      | → 外部 `~/Library/Application Support/Code/User/...` (外部路徑) |
 | `mac` / `vscode` / `bash` / `bin` / `utils` | 目錄 | 對應 domain 子目錄（見 §1–§4 + §5.1 Go wrapper） |
-| `mac_extension_list.sh` / `mac_keyboard_shortcuts_dump.sh` / `mac_keyboard_shortcuts_restore.sh` | symlink | → `bin/mac/<tool>` 根層便捷入口 |
-| `launch_audit-mac.sh` / `login_audit-mac.sh` / `network_security_audit-mac.sh` | symlink | → `bin/mac/<tool>` 根層便捷入口 |
+| `mac_extension_list.sh` / `mac_keyboard_shortcuts_dump.sh` / `mac_keyboard_shortcuts_restore.sh` | scripts | → `scripts/mac/<tool>` |
+| `launch_audit-mac.sh` / `login_audit-mac.sh` / `network_security_audit-mac.sh` | scripts | → `scripts/mac/<tool>` |
 | `backupSync`                  | symlink 相容        | → `bin/backup` 舊名相容, 規劃 git rm                              |
-| `_lib_audit.sh`               | symlink             | → `bin/mac/_lib_audit.sh` (Phase 4.2 helper, 3 個 audit script source) |
-| `settings.sh`                 | symlink             | → `bin/bash/settings.sh`                                          |
+| `_lib_audit.sh`               | helper              | → `scripts/mac/_lib_audit.sh` (Phase 4.2 helper, 3 個 audit script source) |
+| `settings.sh`                 | symlink             | → `config/bash/settings.sh`                                          |
 | `file_encoding.sample.csv`    | 樣本                | 編碼偵測範例                                                      |
 
 ### 5.1 Go toolchain 鎖版 (Phase 7.7)
@@ -127,9 +127,9 @@
 
 | Helper 檔案 | 用途 | 提供函式 / 常數 |
 |---|---|---|
-| `bin/mac/_lib_audit.sh` | macOS 稽核腳本共用 | `term_log`, `md_log`, `log`, `header`, `status`, `audit_init` (回填 `REPORT_FILE`) |
+| `scripts/mac/_lib_audit.sh` | macOS 稽核腳本共用 | `term_log`, `md_log`, `log`, `header`, `status`, `audit_init` (回填 `REPORT_FILE`) |
 
-使用範例 (`bin/mac/launch_audit-mac.sh`):
+使用範例 (`scripts/mac/launch_audit-mac.sh`):
 
 ```bash
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

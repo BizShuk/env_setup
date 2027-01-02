@@ -1,1 +1,0 @@
-mac/network_security_audit-mac.sh

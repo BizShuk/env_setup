@@ -4,9 +4,8 @@ if [ "$(uname -s)" != "Darwin" ]; then
     exit 0
 fi
 
-# SCRIPT_DIR="$(cd "$(dirname "$0")" >/dev/null 2>&1 && pwd)"
-SCRIPT_DIR=$(dirname "$0")
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-pushd "$SCRIPT_DIR/mac" || exit
+pushd "$SCRIPT_DIR" >/dev/null || exit
 
 ./ls_sys_path.py <sys_path

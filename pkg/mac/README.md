@@ -1,6 +1,6 @@
 # pkg/mac — macOS 樣板與設定樣本
 
-`pkg/mac/` 裝載 macOS 專用樣板資源, 給 `bin/mac/` 內工具 (cleanup / audit / keyboard shortcuts / launch 稽核) 使用。
+`pkg/mac/` 裝載 macOS 專用樣板資源, 給 `scripts/mac/` 內工具 (cleanup / audit / keyboard shortcuts / launch 稽核) 使用。
 
 ## 內容
 
@@ -24,6 +24,6 @@
 ## 加入流程 (Add New Template)
 
 1. macOS 相關樣板放於本目錄
-2. 腳本或工具入口放於 `bin/mac/<tool>.sh`
+2. 腳本或工具入口放於 `scripts/mac/<tool>.sh`
 3. 大型靜態文件 (例如備份清單) 改放到 `specs/YYYY-MM-DD-<topic>.md`, 本 README 用相對路徑 reference
-4. 若需排程, 在 `ecosystem.config.js` 用 `./bin/mac/<tool>` 全路徑註冊
+4. 若需排程, 在 `ecosystem.config.js` 用 `./scripts/mac/<tool>` 全路徑註冊

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Script to restore macOS custom keyboard shortcuts exported by
-# bin/mac/mac_keyboard_shortcuts_dump.sh.
+# scripts/mac/mac_keyboard_shortcuts_dump.sh.
 #
 #   1. Symbolic Hotkeys -> defaults import com.apple.symbolichotkeys
 #   2. App Shortcuts    -> NSUserKeyEquivalents rebuilt key-by-key
@@ -14,20 +14,20 @@ _self="${BASH_SOURCE[0]}"
 while [ -L "${_self}" ]; do
     _self="$(cd "$(dirname "${_self}")" && pwd)/$(readlink "${_self}")"
 done
-source "$(cd "$(dirname "${_self}")" && pwd)/../bash/settings.sh"
+source "$(cd "$(dirname "${_self}")" && pwd)/../../config/bash/settings.sh"
  
 if [ "${OS:-$(uname -s | tr '[:upper:]' '[:lower:]')}" != "darwin" ]; then
     echo "Notice: mac_keyboard_shortcuts_restore requires macOS. Skipping."
     exit 0
 fi
 
-EXPORT_DIR="${REPO_DIR}/bin/mac/keyboard_shortcuts"
+EXPORT_DIR="${REPO_DIR}/scripts/mac/keyboard_shortcuts"
 APP_DIR="${EXPORT_DIR}/app"
 MANIFEST="${EXPORT_DIR}/manifest.txt"
 
 if [ ! -d "${EXPORT_DIR}" ]; then
     echo "❌ Export directory not found: ${EXPORT_DIR}"
-    echo "   Run bin/mac/mac_keyboard_shortcuts_dump.sh first."
+    echo "   Run scripts/mac/mac_keyboard_shortcuts_dump.sh first."
     exit 1
 fi
 

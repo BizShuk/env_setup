@@ -34,11 +34,11 @@ module.exports = {
             script: "./scripts/git/gc.sh",
             cron: "0 4 * * 0"
         },
-        // 預設 Go 工具每日更新 (每日 18:30)：以 go install ...@master 重裝 bin/go_default_tools.sh 清單內所有 BizShuk Go CLI
+        // 預設 Go 工具每日更新 (每日 18:30)：以 go install ...@master 重裝 scripts/setup/go_tools.sh 清單內所有 BizShuk Go CLI
         {
             namespace: "Local",
             name: "Golang Default Tools Update - Daily",
-            script: "./bin/go_default_tools.sh",
+            script: "./scripts/setup/go_tools.sh",
             cron: "30 18 * * *"
         },
         // 系統健康探測 (週一 04:00)：每週一開工前聚合探測 CPU、記憶體、作業系統、GPU、螢幕、音訊與實體介面狀態
@@ -82,21 +82,21 @@ module.exports = {
         {
             namespace: "Local",
             name: "EnvSetup Audit Network Security - Weekly",
-            script: "./bin/mac/network_security_audit-mac.sh",
+            script: "./scripts/mac/network_security_audit-mac.sh",
             cron: "0 4 * * 4"
         },
         // 系統啟動項目稽核 (週五 04:00)：檢查 macOS LaunchDaemons 與 LaunchAgents 之設定、狀態與簽名並產出報告
         {
             namespace: "Local",
             name: "EnvSetup Audit Launch - Weekly",
-            script: "./bin/mac/launch_audit-mac.sh",
+            script: "./scripts/mac/launch_audit-mac.sh",
             cron: "0 4 * * 5"
         },
         // 使用者登入項目稽核 (週五 04:30)：檢查本機使用者登入自啟項目 (Login Items) 與背景背景程式並產出報告
         {
             namespace: "Local",
             name: "EnvSetup Audit Login - Weekly",
-            script: "./bin/mac/login_audit-mac.sh",
+            script: "./scripts/mac/login_audit-mac.sh",
             cron: "30 4 * * 5"
         },
         // Go 建置快取清理 (週五 10:00)：清除 go build cache，回收編譯產物佔用的磁碟空間

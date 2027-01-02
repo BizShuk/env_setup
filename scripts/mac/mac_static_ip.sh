@@ -5,8 +5,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=../bash/settings.sh
-source "${SCRIPT_DIR}/../bash/settings.sh"
+# shellcheck source=../../config/bash/settings.sh
+source "${SCRIPT_DIR}/../../config/bash/settings.sh"
 
 DEFAULT_SERVICE="Wi-Fi"
 

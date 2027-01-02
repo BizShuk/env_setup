@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Install Superset Default Tools (mirrors platform/superset DEFAULT_TOOLS).
+# Install the default BizShuk Go CLIs at master.
 # Works on macOS and Ubuntu/Debian Linux (go install is OS/arch-native).
-# Usage: ./scripts/default_tools.sh
+# Re-runnable: each run reinstalls the latest master; a failed tool is reported
+# and skipped so the remaining tools still install.
+# Usage: ./scripts/setup/go_tools.sh
 set -euo pipefail
 
 source "$(dirname "$0")/../settings.sh"
@@ -21,12 +23,49 @@ if ! command -v git >/dev/null 2>&1; then
     fi
 fi
 
-go install github.com/bizshuk/pm2@master
-go install github.com/bizshuk/skills@master
-go install github.com/bizshuk/dux@master
-go install github.com/bizshuk/port@master
-go install github.com/bizshuk/sessiond@master
-go install github.com/bizshuk/autop@master
-go install github.com/bizshuk/auth@master
-go install github.com/bizshuk/proxy@master
-go install github.com/bizshuk/mdserver@master
+command -v go >/dev/null 2>&1 || {
+    printf 'go is required (run pnpm run install:go / scripts/setup/go.sh first)\n' >&2
+    exit 1
+}
+
+TOOLS=(
+    bizshuk/pm2
+    bizshuk/skills
+    bizshuk/dux
+    bizshuk/port
+    bizshuk/sessiond
+    bizshuk/autop
+    bizshuk/auth
+    bizshuk/proxy
+    bizshuk/mdserver
+    bizshuk/vdl
+    bizshuk/yfin
+)
+
+failed=()
+for tool in "${TOOLS[@]}"; do
+    printf '==> go install github.com/%s@master\n' "$tool"
+    if ! go install "github.com/${tool}@master"; then
+        failed+=("$tool")
+    fi
+done
+
+printf '==> CGO_ENABLED=1 go install github.com/bizshuk/img@master\n'
+if ! CGO_ENABLED=1 go install "github.com/bizshuk/img@master"; then
+    failed+=("bizshuk/img")
+fi
+
+inf_dir="${USER_PROJECT}/platform/inf"
+printf '==> %s: git pull && go install .\n' "$inf_dir"
+if ! (cd "$inf_dir" && git pull && go install .); then
+    failed+=("bizshuk/inf")
+fi
+
+total=$(( ${#TOOLS[@]} + 2 ))
+printf '\ninstalled %d/%d tools into %s\n' \
+    "$(( total - ${#failed[@]} ))" "$total" \
+    "$(go env GOBIN | grep . || printf '%s/bin' "$(go env GOPATH)")"
+if (( ${#failed[@]} > 0 )); then
+    printf 'failed: %s\n' "${failed[*]}" >&2
+    exit 1
+fi

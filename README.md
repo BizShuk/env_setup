@@ -6,7 +6,7 @@
 
 ### 機器初始化與開發工具安裝 (Machine Bootstrap & Tooling Install)
 
-`scripts/` 下的作業系統級安裝腳本，在新機上一次性建立工具鏈 (Homebrew、Go、Node、ctags、openssl、git-secret)，並由 `bin/bash/settings.sh` 提供 `USER_BIN` / `REPO_SCRIPTS` / `ARCH` 等共用變數。
+`scripts/` 下的作業系統級安裝腳本，在新機上一次性建立工具鏈 (Homebrew、Go、Node、ctags、openssl、git-secret)，並由 `config/bash/settings.sh` 提供 `USER_BIN` / `REPO_SCRIPTS` / `ARCH` 等共用變數。
 
 `領域流程 (Domain Flow):`
 
@@ -22,17 +22,17 @@
 
 ### 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap)
 
-`run.sh` 把全機設定 (`/etc/fstab`、`/etc/hosts`、`/etc/sysctl.conf`、`/var/log/auth.log`) 與使用者層級 dotfiles (`~/.config`、`~/.ssh`、`~/.vscode`、`~/.screenrc`、`~/.bash_plugin`、`~/lib`) 軟連結到 repo 內 `./tmp/`；同時依 OS (Darwin / Linux) 把 `bin/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 套用到 VSCode 的 `User/` 目錄。
+`run.sh` 把全機設定 (`/etc/fstab`、`/etc/hosts`、`/etc/sysctl.conf`、`/var/log/auth.log`) 與使用者層級 dotfiles (`~/.config`、`~/.ssh`、`~/.vscode`、`~/.screenrc`、`~/.bash_plugin`、`~/lib`) 軟連結到 repo 內 `./tmp/`；同時依 OS (Darwin / Linux) 把 `config/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 套用到 VSCode 的 `User/` 目錄。
 
 `領域流程 (Domain Flow):`
 
 1. `run.sh` 先執行 `scripts/setup/go_tools.sh`，確保後續腳本依賴的工具 (pm2 等) 存在。
 2. 讀取 `SYMLINKS` 陣列 (`/etc/*` + `~/.config` 等 17 條)，把已存在的普通檔案跳過、symlink 重新指向。
-3. 呼叫 `link_ide_config()`，依 `uname` 結果把 `bin/vscode/` 內容連結到 `${HOME}/Library/Application Support/Code/User` (mac) 或 `${HOME}/.config/Code/User` (linux)。
+3. 呼叫 `link_ide_config()`，依 `uname` 結果把 `config/vscode/` 內容連結到 `${HOME}/Library/Application Support/Code/User` (mac) 或 `${HOME}/.config/Code/User` (linux)。
 
 `核心實體 (Key Entities):` `系統設定檔 (System Config File)`, `使用者 dotfiles (User Dotfile)`, `IDE User 目錄 (IDE User Directory)`
 
-`相關處理器 (Related Handlers):` [run.sh](run.sh), [bin/vscode/settings.json](bin/vscode/settings.json), [bin/vscode/keybindings.json](bin/vscode/keybindings.json)
+`相關處理器 (Related Handlers):` [run.sh](run.sh), [config/vscode/settings.json](config/vscode/settings.json), [config/vscode/keybindings.json](config/vscode/keybindings.json)
 
 ---
 
@@ -70,18 +70,18 @@
 
 ### 開發環境清單同步 (Development Manifest Sync)
 
-`scripts/dump/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`brew.sh` 更新 `scripts/Brewfile`；`vscode.sh` 更新 `bin/vscode/vscode_extension_list.txt`。`scripts/setup/vscode.sh` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
+`scripts/backup/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`brew.sh` 更新 `scripts/Brewfile`；`vscode.sh` 更新 `config/vscode/vscode_extension_list.txt`。`scripts/setup/vscode.sh` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
-1. 使用者在 repo 內執行 `pnpm run run:dump:brew` 或 `pnpm run run:dump:vscode` (或直接執行 `scripts/dump/*.sh`)。
+1. 使用者在 repo 內執行 `pnpm run run:dump:brew` 或 `pnpm run run:dump:vscode` (或直接執行 `scripts/backup/{brew,vscode}.sh`)。
 2. 腳本先驗證 repo root 與必要 CLI，再執行 `brew bundle dump` 或 `code --list-extensions`。
 3. IDE manifests 會排序、去重並以原子覆寫方式寫入，external command 失敗時保留舊檔。
 4. 使用者執行 `pnpm run install:vscode` (或直接執行 `scripts/setup/vscode.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
 
 `核心實體 (Key Entities):` `Mac Manifest`, `IDE Extension Manifest`, `Extension Sync`, `Repository Root`
 
-`相關處理器 (Related Handlers):` [scripts/dump/brew.sh](scripts/dump/brew.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/setup/vscode.sh](scripts/setup/vscode.sh), `pnpm run run:dump:*`, `pnpm run install:vscode`
+`相關處理器 (Related Handlers):` [scripts/backup/brew.sh](scripts/backup/brew.sh), [scripts/backup/vscode.sh](scripts/backup/vscode.sh), [scripts/setup/vscode.sh](scripts/setup/vscode.sh), `pnpm run run:dump:*`, `pnpm run install:vscode`
 
 ---
 
@@ -104,23 +104,23 @@
 
 ### macOS Codex 移除 (macOS Codex Uninstall)
 
-`scripts/setup/codex.uninstall.sh` 以 preview-first workflow 管理 Codex desktop app、per-user CLI、`~/.codex`、Library data 與 matching user launchd services。預設只列出 targets；只有加上 `--apply` 才逐項詢問 `[y/N]` 並移除明確同意的 target。由 `pnpm run run:uninstall:codex` 提供統一任務入口。
+`scripts/setup/uninstall/codex.uninstall.sh` 以 preview-first workflow 管理 Codex desktop app、per-user CLI、`~/.codex`、Library data 與 matching user launchd services。預設只列出 targets；只有加上 `--apply` 才逐項詢問 `[y/N]` 並移除明確同意的 target。由 `pnpm run run:uninstall:codex` 提供統一任務入口；`pnpm run run:uninstall` 則提供互動式 uninstall wizard 掃描可移除項目並逐項詢問 `[y/N]`。
 
 `領域流程 (Domain Flow):`
 
-1. 使用者先執行 `pnpm run run:uninstall:codex` (或 `./scripts/setup/codex.uninstall.sh`)，查看 app、CLI、configuration、cache、preferences、containers 與 launchd targets；此時不會 quit app 或修改檔案。
+1. 使用者先執行 `pnpm run run:uninstall:codex` (或 `./scripts/setup/uninstall/codex.uninstall.sh`)，查看 app、CLI、configuration、cache、preferences、containers 與 launchd targets；此時不會 quit app 或修改檔案。
 2. `--with-codexbar` 將 `/Applications/CodexBar.app` 納入 scope；`--purge-system` 將 matching `/Library` launchd files 與 `/etc/codex` 納入需要 `sudo` 的 scope。
 3. 使用者加上 `--apply` 後，每個 available target 都必須個別確認後始執行移除。
 
 `核心實體 (Key Entities):` `Codex Uninstall Plan`, `Exact Target`, `Optional Uninstall Scope`, `launchd Label`
 
-`相關處理器 (Related Handlers):` [scripts/setup/codex.uninstall.sh](scripts/setup/codex.uninstall.sh), `pnpm run run:uninstall:codex`
+`相關處理器 (Related Handlers):` [scripts/setup/uninstall/wizard.sh](scripts/setup/uninstall/wizard.sh), [scripts/setup/uninstall/codex.uninstall.sh](scripts/setup/uninstall/codex.uninstall.sh), `pnpm run run:uninstall`, `pnpm run run:uninstall:codex`
 
 ---
 
 ### macOS 系統稽核與清理 (macOS Audit & Cleanup)
 
-`scripts/cleanup/` 提供系統與快取清理；預設為 safe-by-default preview，加上 `--apply` 才進行確認清理。`bin/mac/` 保留三個安全稽核腳本 (`launch_audit-mac.sh`、`login_audit-mac.sh`、`network_security_audit-mac.sh`)，產出 markdown 報告寫入 `$HOME/.config/env_setup/data/audit/` (可由 `AUDIT_REPORT_DIR` 覆寫)。由 `pnpm run run:cleanup` 與 `pnpm run run:cleanup:<target>` 提供統一任務入口。
+`scripts/cleanup/` 提供系統與快取清理；預設為 safe-by-default preview，加上 `--apply` 才進行確認清理。`scripts/mac/` 保留三個安全稽核腳本 (`launch_audit-mac.sh`、`login_audit-mac.sh`、`network_security_audit-mac.sh`)，產出 markdown 報告寫入 `$HOME/.config/env_setup/data/audit/` (可由 `AUDIT_REPORT_DIR` 覆寫)。由 `pnpm run run:cleanup` 與 `pnpm run run:cleanup:<target>` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
@@ -130,7 +130,7 @@
 
 `核心實體 (Key Entities):` `稽核報告 (Audit Report)`, `磁碟垃圾 (Disk Junk)`, `LaunchAgent`, `開啟通訊埠 (Open Port)`
 
-`相關處理器 (Related Handlers):` [scripts/cleanup/all.sh](scripts/cleanup/all.sh), [bin/mac/launch_audit-mac.sh](bin/mac/launch_audit-mac.sh), [bin/mac/login_audit-mac.sh](bin/mac/login_audit-mac.sh), [bin/mac/network_security_audit-mac.sh](bin/mac/network_security_audit-mac.sh), [scripts/cleanup/](scripts/cleanup/), `pnpm run run:cleanup:*`
+`相關處理器 (Related Handlers):` [scripts/cleanup/all.sh](scripts/cleanup/all.sh), [scripts/mac/launch_audit-mac.sh](scripts/mac/launch_audit-mac.sh), [scripts/mac/login_audit-mac.sh](scripts/mac/login_audit-mac.sh), [scripts/mac/network_security_audit-mac.sh](scripts/mac/network_security_audit-mac.sh), [scripts/cleanup/](scripts/cleanup/), `pnpm run run:cleanup:*`
 
 ---
 
@@ -152,17 +152,17 @@
 
 ### 開發者輔助工具 (Developer Helpers)
 
-`bin/` 根目錄與各子目錄的零碎小工具：`json` (pretty-print)、`git_signing` (GPG 簽章指引)、`find_symbolic_link` (找 symlink)、`iconv_big5_utf8` (編碼轉換)、`file_encoding` (編碼偵測)、`generate_https_cert` / `generator_pem.sh` (憑證)、`backup` / `backupSync` (備份)、`reverse_ln` (反向 symlink)、`ssoLogin.sh` / `ssoLogin_faas.sh` (SSO 登入)、`claudew` / `claudem` (Claude CLI 包裝, 帶 token 與 profile)、`mac_keyboard_shortcuts_dump.sh` / `mac_keyboard_shortcuts_restore.sh`、`mac_extension_list.sh`、`ssh_keygen` / `ssh_key_compare` / `ssh_config` / `sshd_config`。
+`bin/` 根目錄與各子目錄的零碎小工具：`json` (pretty-print)、`git_signing` (GPG 簽章指引)、`find_symbolic_link` (找 symlink)、`iconv_big5_utf8` (編碼轉換)、`file_encoding` (編碼偵測)、`generate_https_cert` / `generator_pem.sh` (憑證)、`backup` / `backupSync` (備份)、`reverse_ln` (反向 symlink)、`ssoLogin.sh` / `ssoLogin_faas.sh` (SSO 登入)、`claudew` / `claudem` (Claude CLI 包裝, 帶 token 與 profile)、`ssh_keygen` / `ssh_key_compare`。
 
 `領域流程 (Domain Flow):`
 
 1. 使用者在 `${HOME}/bin` (symlink 指向 `bin/`) 內直接呼叫 `json < file` 或 `find_symbolic_link ~/bin`。
 2. 各工具多為薄殼腳本：呼叫系統 CLI (`nmap` / `traceroute` / `openssl` / `git`) 並加入預設參數。
-3. 與 LLM CLI alias (`claude*` / `codex*`) 連動：這組 alias 的唯一擁有者是 `~/projects/ai/cc-plugin/scripts/aliases.sh`，`bin/bash/.bash_aliases` 只負責 source 它；基礎 `claudew` / `claudem` 為 `bin/claudew` / `bin/claudem` 實體 script file；alias 引用的 token 變數由 git-ignored 的 `~/.bash_local` 提供。
+3. 與 LLM CLI alias (`claude*` / `codex*`) 連動：這組 alias 的唯一擁有者是 `~/projects/ai/cc-plugin/scripts/aliases.sh`，`config/bash/.bash_aliases` 只負責 source 它；基礎 `claudew` / `claudem` 為 `bin/claudew` / `bin/claudem` 實體 script file；alias 引用的 token 變數由 git-ignored 的 `~/.bash_local` 提供。
 
 `核心實體 (Key Entities):` `Helper Script`, `Symlink 目標`, `Bash Alias`
 
-`相關處理器 (Related Handlers):` [bin/json](bin/json), [bin/git_signing](bin/git_signing), [bin/find_symbolic_link](bin/find_symbolic_link), [bin/mac/mac_keyboard_shortcuts_dump.sh](bin/mac/mac_keyboard_shortcuts_dump.sh), [bin/bash/.bash_aliases](bin/bash/.bash_aliases)
+`相關處理器 (Related Handlers):` [bin/json](bin/json), [bin/git_signing](bin/git_signing), [bin/find_symbolic_link](bin/find_symbolic_link), [scripts/mac/mac_keyboard_shortcuts_dump.sh](scripts/mac/mac_keyboard_shortcuts_dump.sh), [config/bash/.bash_aliases](config/bash/.bash_aliases)
 
 ---
 
@@ -173,12 +173,12 @@
 `領域流程 (Domain Flow):`
 
 1. pm2 啟動時讀取 `ecosystem.config.js` 註冊任務；cron 任務依分散離峰時間 (週一至週六各時段) 由 pm2 內部排程週期性觸發，避免並行衝突。
-2. 稽核類任務以 `./bin/mac/<audit>-mac.sh` 全路徑執行，輸出 markdown 報告至 `$HOME/.config/env_setup/data/audit/<prefix>/`，並由 `run.sh` 軟連結至 `~/projects/default/tmp/reports/<script>`。
+2. 稽核類任務以 `./scripts/mac/<audit>-mac.sh` 全路徑執行，輸出 markdown 報告至 `$HOME/.config/env_setup/data/audit/<prefix>/`，並由 `run.sh` 軟連結至 `~/projects/default/tmp/reports/<script>`。
 3. 檢測類任務以 `./scripts/<domain>/<tool>.sh` 全路徑執行，記錄健康狀態、儲存裝置規格與備份清單。
 
 `核心實體 (Key Entities):` `pm2 App`, `Cron 排程`, `稽核報告 (Audit Report)`, `Cleanup Preview`
 
-`相關處理器 (Related Handlers):` [ecosystem.config.js](ecosystem.config.js), [bin/mac/launch_audit-mac.sh](bin/mac/launch_audit-mac.sh), [scripts/cleanup/all.sh](scripts/cleanup/all.sh)
+`相關處理器 (Related Handlers):` [ecosystem.config.js](ecosystem.config.js), [scripts/mac/launch_audit-mac.sh](scripts/mac/launch_audit-mac.sh), [scripts/cleanup/all.sh](scripts/cleanup/all.sh)
 
 ---
 
@@ -188,11 +188,11 @@
 flowchart TD
     Bootstrap["機器初始化<br/>scripts/setup/bootstrap.sh"] -->|"export settings.sh"| Symlink["軟連結建立<br/>run.sh"]
     Bootstrap -->|"安裝開發環境"| Helpers["開發者輔助工具<br/>bin/<tool>"]
-    Symlink -->|"~/.vscode -> bin/vscode/"| IDE["IDE Profile"]
+    Symlink -->|"~/.vscode -> config/vscode/"| IDE["IDE Profile"]
     Helpers -->|"audit script"| Cron["pm2 cron<br/>ecosystem.config.js"]
     Cron -->|"產出 markdown / 探測狀態"| Reports["稽核與狀態報告<br/>$AUDIT_REPORT_DIR"]
     Hardware["硬體與 I/O 探測<br/>scripts/system/ & scripts/io/"] --> Support["支援與自我診斷"]
-    Uninstall["Codex 移除<br/>scripts/setup/codex.uninstall.sh"] --> Support
+    Uninstall["Codex 移除<br/>scripts/setup/uninstall/"] --> Support
     Network["網路掃描<br/>scripts/network/"] --> Reports
 ```
 
@@ -251,8 +251,8 @@ pnpm run run:dump:vscode
 pnpm run install:vscode
 
 # 直接執行腳本
-./scripts/dump/brew.sh
-./scripts/dump/vscode.sh
+./scripts/backup/brew.sh
+./scripts/backup/vscode.sh
 ./scripts/setup/vscode.sh
 ```
 
@@ -264,10 +264,11 @@ pnpm run run:uninstall:codex                          # preview only
 pnpm run run:uninstall:codex -- --apply               # 逐項確認
 
 # 直接執行腳本
-./scripts/setup/codex.uninstall.sh                         # preview only
-./scripts/setup/codex.uninstall.sh --apply                 # 逐項確認
-./scripts/setup/codex.uninstall.sh --with-codexbar         # preview CodexBar scope
-./scripts/setup/codex.uninstall.sh --purge-system          # preview sudo scope
+./scripts/setup/uninstall/wizard.sh                        # 互動式 uninstall wizard
+./scripts/setup/uninstall/codex.uninstall.sh               # preview only
+./scripts/setup/uninstall/codex.uninstall.sh --apply       # 逐項確認
+./scripts/setup/uninstall/codex.uninstall.sh --with-codexbar # preview CodexBar scope
+./scripts/setup/uninstall/codex.uninstall.sh --purge-system  # preview sudo scope
 ```
 
 ### 3.3 裝置層 I/O 探測
@@ -295,8 +296,8 @@ pnpm run run:cleanup:docker
 ./scripts/cleanup/all.sh --apply                     # 逐項確認清理
 ./scripts/cleanup/docker.sh
 
-./bin/mac/launch_audit-mac.sh
-./bin/mac/login_audit-mac.sh
+./scripts/mac/launch_audit-mac.sh
+./scripts/mac/login_audit-mac.sh
 ```
 
 ### 4.1 macOS 設定備份
@@ -330,9 +331,9 @@ pnpm run run:network:lanhosts -- 192.168.1.0/24
 ### 6. macOS 固定區域網路 IP
 
 ```bash
-./bin/mac/mac_static_ip.sh status
-./bin/mac/mac_static_ip.sh set 192.168.1.100 255.255.255.0 192.168.1.1 1.1.1.1 8.8.8.8
-./bin/mac/mac_static_ip.sh dhcp Wi-Fi
+./scripts/mac/mac_static_ip.sh status
+./scripts/mac/mac_static_ip.sh set 192.168.1.100 255.255.255.0 192.168.1.1 1.1.1.1 8.8.8.8
+./scripts/mac/mac_static_ip.sh dhcp Wi-Fi
 ```
 
 `status` 會依目前子網路 (subnet) 顯示 `25%-50%` 與 `75%-100%` 的建議 IP 範圍，隨機選出一個可複製的 `mac_static_ip.sh set ...` 指令，並在下一行顯示 `mac_static_ip.sh dhcp <service>` 還原指令；設定指令不含 `--yes`，套用前仍會要求確認。
@@ -360,7 +361,7 @@ pm2 apply
 - [x] **移除 network shell adapter layer 並整合成純 Shell 領域腳本**：網路拓撲與目標網段掃描全面由 `scripts/network/*.sh` 提供，並以 `pnpm run run:network:*` 作為統一入口。
 - [x] **合併舊 system link 邏輯**：`run.sh` 是唯一 symlink setup 入口，目標統一為 `./tmp/`。
 - [x] **移除 vendored 與 dead code**：`git-secret` 改用 package manager，舊 Raspberry Pi / service one-liners 與其他 dead scripts 已移除。
-- [x] **安全化 `bin/bash/settings.sh`**：明文 `passwd` / `email` 已移除，改由 git-ignored `~/.config/env_setup/settings.private.sh` 提供；`.gitignore` 已含 `settings.private.sh`, `.bash_local`, `log/`, `tmp/`。
+- [x] **安全化 `config/bash/settings.sh`**：明文 `passwd` / `email` 已移除，改由 git-ignored `~/.config/env_setup/settings.private.sh` 提供；`.gitignore` 已含 `settings.private.sh`, `.bash_local`, `log/`, `tmp/`。
 - [x] **補 `bin/README.md` 與 `docs/bin_index.md` 索引**：兩份索引皆已建立，`bin/<area>/_lib_*.sh` 共用 helper 慣例已寫入 `CLAUDE.md` 與 `bin/README.md`。
 
 ## 已淘汰功能 (Deprecated Features)

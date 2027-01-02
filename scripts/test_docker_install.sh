@@ -126,15 +126,15 @@ echo "Checking scripts/system/cpu.sh:"
 ./scripts/system/cpu.sh
 
 echo "=== Phase 5: Asserting macOS tasks exit 0 on Linux ==="
-./bin/mac/launch_audit-mac.sh
-./bin/mac/login_audit-mac.sh
-./bin/mac/network_security_audit-mac.sh
+./scripts/mac/launch_audit-mac.sh
+./scripts/mac/login_audit-mac.sh
+./scripts/mac/network_security_audit-mac.sh
 ./scripts/backup/list.sh
 ./scripts/backup/export.sh
 ./scripts/backup/init.sh
 ./scripts/backup/import.sh
-./scripts/dump/brew.sh
-./scripts/setup/codex.uninstall.sh
+./scripts/backup/brew.sh
+./scripts/setup/uninstall/codex.uninstall.sh
 ./scripts/setup/bootstrap.mac.sh
 ./scripts/setup/brew.mac.sh
 ./scripts/setup/bash.mac.sh

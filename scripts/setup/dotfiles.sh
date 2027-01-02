@@ -9,37 +9,37 @@ safe_link() {
         echo "Backing up existing non-symlink file: $dest to $dest.bak"
         mv "$dest" "$dest.bak"
     fi
-    ln -sf "$src" "$dest"
+    ln -sfn "$src" "$dest"
 }
 
 ### [bash config alias] ###
-safe_link "${REPO_DIR}/bin/bash/settings.sh" "${INSTALL_DIR}/settings.sh"
-safe_link "${REPO_DIR}/bin/bash/.bashrc" "${INSTALL_DIR}/.bashrc"
-safe_link "${REPO_DIR}/bin/bash/.bash_aliases" "${INSTALL_DIR}/.bash_aliases"
-safe_link "${REPO_DIR}/bin/bash/.bash_function" "${INSTALL_DIR}/.bash_function"
-safe_link "${REPO_DIR}/bin/bash/.bash_logout" "${INSTALL_DIR}/.bash_logout"
-safe_link "${REPO_DIR}/bin/bash/backup.ignore" "${INSTALL_DIR}/backup.ignore"
+safe_link "${REPO_DIR}/config/bash/settings.sh" "${INSTALL_DIR}/settings.sh"
+safe_link "${REPO_DIR}/config/bash/.bashrc" "${INSTALL_DIR}/.bashrc"
+safe_link "${REPO_DIR}/config/bash/.bash_aliases" "${INSTALL_DIR}/.bash_aliases"
+safe_link "${REPO_DIR}/config/bash/.bash_function" "${INSTALL_DIR}/.bash_function"
+safe_link "${REPO_DIR}/config/bash/.bash_logout" "${INSTALL_DIR}/.bash_logout"
+safe_link "${REPO_DIR}/config/bash/backup.ignore" "${INSTALL_DIR}/backup.ignore"
 
 ### [git] ###
-safe_link "${REPO_DIR}/bin/bash/.gitignore" "${INSTALL_DIR}/.gitignore"
-safe_link "${REPO_DIR}/bin/bash/.gitconfig" "${INSTALL_DIR}/.gitconfig"
-safe_link "${REPO_DIR}/bin/bash/.gitmessage" "${INSTALL_DIR}/.gitmessage"
+safe_link "${REPO_DIR}/config/bash/.gitignore" "${INSTALL_DIR}/.gitignore"
+safe_link "${REPO_DIR}/config/bash/.gitconfig" "${INSTALL_DIR}/.gitconfig"
+safe_link "${REPO_DIR}/config/bash/.gitmessage" "${INSTALL_DIR}/.gitmessage"
 
 ### [markdownlint] ###
-safe_link "${REPO_DIR}/bin/bash/.markdownlint.jsonc" "${INSTALL_DIR}/.markdownlint.jsonc"
+safe_link "${REPO_DIR}/config/bash/.markdownlint.jsonc" "${INSTALL_DIR}/.markdownlint.jsonc"
 
 ### [screen] ###
-safe_link "${REPO_DIR}/bin/bash/.screenrc" "${INSTALL_DIR}/.screenrc"
+safe_link "${REPO_DIR}/config/bash/.screenrc" "${INSTALL_DIR}/.screenrc"
 # Keep the non-hidden convenience path in sync with the canonical screen config.
-safe_link "${REPO_DIR}/bin/bash/.screenrc" "${INSTALL_DIR}/screenrc"
+safe_link "${REPO_DIR}/config/bash/.screenrc" "${INSTALL_DIR}/screenrc"
 
 
 ### [vim] ###
-safe_link "${REPO_DIR}/bin/bash/.vimrc" "${INSTALL_DIR}/.vimrc"
-safe_link "${REPO_DIR}/bin/bash/.vim" "${INSTALL_DIR}/.vim"
+safe_link "${REPO_DIR}/config/bash/.vimrc" "${INSTALL_DIR}/.vimrc"
+safe_link "${REPO_DIR}/config/bash/.vim" "${INSTALL_DIR}/.vim"
 
 ### [top] ###
-safe_link "${REPO_DIR}/bin/bash/.toprc" "${INSTALL_DIR}/.toprc"
+safe_link "${REPO_DIR}/config/bash/.toprc" "${INSTALL_DIR}/.toprc"
 
 ### [ssh] ###
 mkdir -p "${INSTALL_DIR}/.ssh"
