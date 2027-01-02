@@ -17,7 +17,7 @@
 - Static build: `CGO_ENABLED=0`
 - Server: listen `:8080`; `GET /` hello; `GET /healthz` → `ok`
 - No CA certs, non-root, CI, or multi-arch in v1
-- Spec: `docs/superpowers/specs/2026-07-21-golang-scratch-template-design.md`
+- Spec: `docs/specs/2026-07-21-golang-scratch-template-design.md`
 
 ---
 
@@ -41,11 +41,13 @@
 ### Task 1: Module + version package
 
 **Files:**
+
 - Create: `docker/golang-scratch/go.mod`
 - Create: `docker/golang-scratch/internal/version/version.go`
 - Create: `docker/golang-scratch/internal/version/version_test.go`
 
 **Interfaces:**
+
 - Consumes: nothing
 - Produces: `package version` with `const Version = "0.1.0"` and `func String() string` returning `"golang-scratch " + Version`
 
@@ -75,20 +77,20 @@ Create `docker/golang-scratch/internal/version/version_test.go`:
 package version_test
 
 import (
-	"strings"
-	"testing"
+ "strings"
+ "testing"
 
-	"golang-scratch/internal/version"
+ "golang-scratch/internal/version"
 )
 
 func TestStringContainsVersion(t *testing.T) {
-	got := version.String()
-	if !strings.Contains(got, version.Version) {
-		t.Fatalf("String() = %q, want substring %q", got, version.Version)
-	}
-	if !strings.HasPrefix(got, "golang-scratch ") {
-		t.Fatalf("String() = %q, want prefix %q", got, "golang-scratch ")
-	}
+ got := version.String()
+ if !strings.Contains(got, version.Version) {
+  t.Fatalf("String() = %q, want substring %q", got, version.Version)
+ }
+ if !strings.HasPrefix(got, "golang-scratch ") {
+  t.Fatalf("String() = %q, want prefix %q", got, "golang-scratch ")
+ }
 }
 ```
 
@@ -111,7 +113,7 @@ package version
 const Version = "0.1.0"
 
 func String() string {
-	return "golang-scratch " + Version
+ return "golang-scratch " + Version
 }
 ```
 
@@ -142,10 +144,12 @@ EOF
 ### Task 2: HTTP handlers
 
 **Files:**
+
 - Create: `docker/golang-scratch/internal/server/handlers.go`
 - Create: `docker/golang-scratch/internal/server/handlers_test.go`
 
 **Interfaces:**
+
 - Consumes: `version.String()` from Task 1
 - Produces: `package server` with:
   - `func NewMux() *http.ServeMux` — registers `GET /` and `GET /healthz`
@@ -164,43 +168,43 @@ Create `docker/golang-scratch/internal/server/handlers_test.go`:
 package server_test
 
 import (
-	"io"
-	"net/http"
-	"net/http/httptest"
-	"strings"
-	"testing"
+ "io"
+ "net/http"
+ "net/http/httptest"
+ "strings"
+ "testing"
 
-	"golang-scratch/internal/server"
-	"golang-scratch/internal/version"
+ "golang-scratch/internal/server"
+ "golang-scratch/internal/version"
 )
 
 func TestHealthz(t *testing.T) {
-	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
-	rr := httptest.NewRecorder()
-	server.NewMux().ServeHTTP(rr, req)
+ req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+ rr := httptest.NewRecorder()
+ server.NewMux().ServeHTTP(rr, req)
 
-	if rr.Code != http.StatusOK {
-		t.Fatalf("status = %d, want %d", rr.Code, http.StatusOK)
-	}
-	body, _ := io.ReadAll(rr.Body)
-	if strings.TrimSpace(string(body)) != "ok" {
-		t.Fatalf("body = %q, want %q", body, "ok")
-	}
+ if rr.Code != http.StatusOK {
+  t.Fatalf("status = %d, want %d", rr.Code, http.StatusOK)
+ }
+ body, _ := io.ReadAll(rr.Body)
+ if strings.TrimSpace(string(body)) != "ok" {
+  t.Fatalf("body = %q, want %q", body, "ok")
+ }
 }
 
 func TestHello(t *testing.T) {
-	req := httptest.NewRequest(http.MethodGet, "/", nil)
-	rr := httptest.NewRecorder()
-	server.NewMux().ServeHTTP(rr, req)
+ req := httptest.NewRequest(http.MethodGet, "/", nil)
+ rr := httptest.NewRecorder()
+ server.NewMux().ServeHTTP(rr, req)
 
-	if rr.Code != http.StatusOK {
-		t.Fatalf("status = %d, want %d", rr.Code, http.StatusOK)
-	}
-	body, _ := io.ReadAll(rr.Body)
-	got := strings.TrimSpace(string(body))
-	if got != version.String() {
-		t.Fatalf("body = %q, want %q", got, version.String())
-	}
+ if rr.Code != http.StatusOK {
+  t.Fatalf("status = %d, want %d", rr.Code, http.StatusOK)
+ }
+ body, _ := io.ReadAll(rr.Body)
+ got := strings.TrimSpace(string(body))
+ if got != version.String() {
+  t.Fatalf("body = %q, want %q", got, version.String())
+ }
 }
 ```
 
@@ -221,24 +225,24 @@ Create `docker/golang-scratch/internal/server/handlers.go`:
 package server
 
 import (
-	"net/http"
+ "net/http"
 
-	"golang-scratch/internal/version"
+ "golang-scratch/internal/version"
 )
 
 func NewMux() *http.ServeMux {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /", Hello)
-	mux.HandleFunc("GET /healthz", Healthz)
-	return mux
+ mux := http.NewServeMux()
+ mux.HandleFunc("GET /", Hello)
+ mux.HandleFunc("GET /healthz", Healthz)
+ return mux
 }
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-	_, _ = w.Write([]byte(version.String() + "\n"))
+ _, _ = w.Write([]byte(version.String() + "\n"))
 }
 
 func Healthz(w http.ResponseWriter, r *http.Request) {
-	_, _ = w.Write([]byte("ok\n"))
+ _, _ = w.Write([]byte("ok\n"))
 }
 ```
 
@@ -267,10 +271,12 @@ EOF
 ### Task 3: CLI and server entrypoints
 
 **Files:**
+
 - Create: `docker/golang-scratch/cmd/cli/main.go`
 - Create: `docker/golang-scratch/cmd/server/main.go`
 
 **Interfaces:**
+
 - Consumes: `version.String()`, `server.NewMux()`
 - Produces: two `main` packages:
   - `cmd/cli` — prints `version.String()` to stdout, exits 0
@@ -288,13 +294,13 @@ Create `docker/golang-scratch/cmd/cli/main.go`:
 package main
 
 import (
-	"fmt"
+ "fmt"
 
-	"golang-scratch/internal/version"
+ "golang-scratch/internal/version"
 )
 
 func main() {
-	fmt.Println(version.String())
+ fmt.Println(version.String())
 }
 ```
 
@@ -306,20 +312,20 @@ Create `docker/golang-scratch/cmd/server/main.go`:
 package main
 
 import (
-	"fmt"
-	"net/http"
-	"os"
+ "fmt"
+ "net/http"
+ "os"
 
-	"golang-scratch/internal/server"
+ "golang-scratch/internal/server"
 )
 
 func main() {
-	addr := ":8080"
-	fmt.Fprintf(os.Stderr, "listening on %s\n", addr)
-	if err := http.ListenAndServe(addr, server.NewMux()); err != nil {
-		fmt.Fprintf(os.Stderr, "listen: %v\n", err)
-		os.Exit(1)
-	}
+ addr := ":8080"
+ fmt.Fprintf(os.Stderr, "listening on %s\n", addr)
+ if err := http.ListenAndServe(addr, server.NewMux()); err != nil {
+  fmt.Fprintf(os.Stderr, "listen: %v\n", err)
+  os.Exit(1)
+ }
 }
 ```
 
@@ -371,11 +377,13 @@ EOF
 ### Task 4: Dockerfile, compose, README
 
 **Files:**
+
 - Create: `docker/golang-scratch/Dockerfile`
 - Create: `docker/golang-scratch/compose.yaml`
 - Create: `docker/golang-scratch/README.md`
 
 **Interfaces:**
+
 - Consumes: `cmd/server`, `cmd/cli` from Task 3
 - Produces: scratch image with `ENTRYPOINT ["/app"]`; compose service `app` on host port `8080`
 
@@ -458,6 +466,7 @@ go run ./cmd/cli
 ## Optional hardening (not in this image)
 
 `scratch` has no CA certs, timezone data, or shell. For HTTPS clients or non-root, copy certs from an alpine stage and set `USER` — add those only when a real service needs them.
+
 ```
 
 - [ ] **Step 4: Build and run server via compose**

@@ -75,7 +75,7 @@
 │   ├── settings.sh -> ../bin/settings.sh  # 共用設定與 OS 分派函式
 │   ├── test_bash_plugin.sh        # .bash_plugin 區塊替換單元測試
 │   ├── test_docker_install.sh     # Docker 容器隔離安裝與命令驗證測試
-│   ├── openssl.cnf / openssl.md / git.md / nodejs.md / ubuntu.md / vim.md
+│   ├── openssl.cnf
 │   ├── Brewfile
 │   ├── backup/                    # defaults 偏好設定備份、還原與檢視
 │   │   ├── backup.sh / list.sh / import.sh / init.sh
@@ -119,9 +119,8 @@
 │   ├── terminology.md             # 術語表
 │   ├── memory/                    # 歷史操作與決策 retrospective
 │   ├── specs/                     # 既有設計與規格 (YYYY-MM-DD-<topic>.md)
-│   ├── notes/                     # 個人學習筆記 (ubuntu / shell / bash-local)
-│   ├── templates/sysctl/          # sysctl.conf / security / pam.d 樣板
-│   └── superpowers/               # skill 產出之 plans / specs
+│   ├── notes/                     # 個人學習筆記 (ubuntu / shell / bash-local / git / nodejs / openssl / vim)
+│   └── templates/sysctl/          # sysctl.conf / security / pam.d 樣板
 ├── troubleshooting/               # 故障排除腳本
 │   ├── exfat.sh / Transcend.sh
 │   ├── usb_disk.md / ubuntu_build_error.md
