@@ -11,7 +11,7 @@ print_help() {
     echo "依序執行所有清理子元件腳本："
     echo "  1. system_log.sh  - 系統日誌 (/private/var/log, /Library/Logs)"
     echo "  2. system_tmp.sh  - 系統暫存 (/private/var/tmp)"
-    echo "  3. cache_user.sh  - 使用者快取 (~/.cache, ~/Library/Caches, ~/.Trash)"
+    echo "  3. user_cache.sh  - 使用者快取 (~/.cache, ~/Library/Caches, ~/.Trash)"
     echo "  4. docker.sh      - Docker 容器、映像與建置快取 prune"
     echo "  5. brew.sh        - Homebrew 快取清理與 bundle 整理"
     echo "  6. node.sh        - pnpm store, npm 殘留與 bun 快取, 專案 node_modules"
@@ -19,7 +19,7 @@ print_help() {
     echo "  8. go.sh          - Go 建置快取與 workspace source"
     echo "  9. ai.sh          - Claude/Codex/Gemini 過期 sessions 與暫存"
     echo " 10. browser.sh     - Chrome 與 Safari 快取與暫存"
-    echo " 11. app.sh         - Lark、Podcasts 與 iOS 備份/更新"
+    echo " 11. app_cache.sh   - Lark、Podcasts 與 iOS 備份/更新"
     echo ""
     echo "Options:"
     echo "  --apply        執行實際清理 (預設為預覽模式 Preview Mode)"
@@ -41,7 +41,7 @@ done
 SUB_SCRIPTS=(
     "system_log.sh"
     "system_tmp.sh"
-    "cache_user.sh"
+    "user_cache.sh"
     "docker.sh"
     "brew.sh"
     "node.sh"
@@ -49,7 +49,7 @@ SUB_SCRIPTS=(
     "go.sh"
     "ai.sh"
     "browser.sh"
-    "app.sh"
+    "app_cache.sh"
 )
 
 mode="Preview Mode (Dry-run)"

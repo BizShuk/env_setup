@@ -10,6 +10,8 @@ brew "asciidoc"
 brew "autoconf"
 # Color-highlighted diff(1) output
 brew "colordiff"
+# Get a file from an HTTP, HTTPS or FTP server
+brew "curl"
 # Pack, ship and run any application as a lightweight container
 brew "docker"
 # Isolated development environments using Docker
@@ -26,9 +28,11 @@ brew "gh"
 brew "go"
 # Improved top (interactive process viewer)
 brew "htop"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
 # Open source relational database management system (client CLI)
 brew "mysql-client"
-# Port scanning utility for large networks (used by scripts/network/lanhosts)
+# Port scanning utility for large networks (used by scripts/network/lanhosts.sh)
 brew "nmap"
 # Create, run, and share large language models (LLMs)
 # Package compiler and linker metadata toolkit

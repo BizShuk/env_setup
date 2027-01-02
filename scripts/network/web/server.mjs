@@ -13,9 +13,9 @@ const __dirname = path.dirname(__filename);
 
 const NETWORK_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const LANROUTE_BIN = path.join(NETWORK_DIR, 'lanroute');
-const LANHOSTS_BIN = path.join(NETWORK_DIR, 'lanhosts');
-const HOSTINFO_BIN = path.join(NETWORK_DIR, 'hostinfo');
+const LANROUTE_BIN = path.join(NETWORK_DIR, 'lanroute.sh');
+const LANHOSTS_BIN = path.join(NETWORK_DIR, 'lanhosts.sh');
+const HOSTINFO_BIN = path.join(NETWORK_DIR, 'hostinfo.sh');
 
 const TOPOLOGY_TTL_MS = 5 * 60 * 1000;
 const HOSTINFO_TTL_MS = 10 * 60 * 1000;

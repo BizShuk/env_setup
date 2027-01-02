@@ -19,7 +19,7 @@ print_help() {
 
 parse_cleanup_args "$@"
 
-# npm is uninstalled by scripts/nodejs_nvm.sh, so ~/.npm is pure leftover:
+# npm is uninstalled by scripts/setup/node_nvm.sh, so ~/.npm is pure leftover:
 # remove the directory directly instead of shelling out to `npm cache clean`.
 NPX_DIR="${HOME}/.npm/_npx"
 NPM_CACHE_DIR="${HOME}/.npm/_cacache"

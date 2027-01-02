@@ -78,8 +78,15 @@ run_os_script() {
             ;;
     esac
 
-    local os_script="${dir_prefix}${base}.${OS_NAME}.sh"
-    local general_script="${dir_prefix}${base}.sh"
+    local os_script general_script
+    if [[ "${base}" == *.uninstall ]]; then
+        local stem="${base%.uninstall}"
+        os_script="${dir_prefix}${stem}.${OS_NAME}.uninstall.sh"
+        general_script="${dir_prefix}${stem}.uninstall.sh"
+    else
+        os_script="${dir_prefix}${base}.${OS_NAME}.sh"
+        general_script="${dir_prefix}${base}.sh"
+    fi
 
     if [ -f "${os_script}" ]; then
         if [ -x "${os_script}" ]; then

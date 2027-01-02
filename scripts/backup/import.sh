@@ -90,7 +90,7 @@ if [ -z "${BACKUP_DIR:-}" ]; then
 fi
 
 if [ ! -d "${BACKUP_DIR}" ]; then
-    echo "Error: backup 目錄不存在，請先執行 scripts/backup/backup.sh: ${BACKUP_DIR}" >&2
+    echo "Error: backup 目錄不存在，請先執行 scripts/backup/export.sh: ${BACKUP_DIR}" >&2
     exit 1
 fi
 

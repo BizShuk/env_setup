@@ -51,14 +51,14 @@ if [ -L "${BASHRC_DEST}" ]; then
         ok "Bash environment: ${BASHRC_DEST} -> ${TARGET}"
     else
         fail "Bash environment: ${BASHRC_DEST} points to ${TARGET} (expected ${BASHRC_SRC})" \
-             "Run: ./scripts/bash_env_setup.sh (or pnpm run run:bash-env) to relink dotfiles"
+             "Run: ./scripts/setup/dotfiles.sh (or pnpm run run:dotfiles) to relink dotfiles"
     fi
 elif [ -f "${BASHRC_DEST}" ]; then
     fail "Bash environment: ${BASHRC_DEST} exists but is not a symlink to repo" \
-         "Run: ./scripts/bash_env_setup.sh (or pnpm run run:bash-env) to backup and link dotfiles"
+         "Run: ./scripts/setup/dotfiles.sh (or pnpm run run:dotfiles) to backup and link dotfiles"
 else
     fail "Bash environment: ${BASHRC_DEST} not found" \
-         "Run: ./scripts/bash_env_setup.sh (or pnpm run run:bash-env) to setup dotfiles"
+         "Run: ./scripts/setup/dotfiles.sh (or pnpm run run:dotfiles) to setup dotfiles"
 fi
 
 # Check .bash_plugin existence
@@ -66,7 +66,7 @@ if [ -f "${BASH_PLUGIN:-${HOME}/.bash_plugin}" ]; then
     ok "Bash plugin file: ${BASH_PLUGIN:-${HOME}/.bash_plugin}"
 else
     fail "Bash plugin file not found (${BASH_PLUGIN:-${HOME}/.bash_plugin})" \
-         "Touch or run ./scripts/bash_env_setup.sh"
+         "Touch or run ./scripts/setup/dotfiles.sh"
 fi
 
 # 3. Node.js runtime & pnpm CLI
@@ -76,10 +76,10 @@ else
     NVM_DIR="${USER_LIB}/nvm"
     if [ -s "${NVM_DIR}/nvm.sh" ]; then
         fail "Node.js not in current PATH (NVM found at ${NVM_DIR})" \
-             "Run: source ~/.bash_plugin or run: ./scripts/nodejs_nvm.sh to reconfigure"
+             "Run: source ~/.bash_plugin or run: ./scripts/setup/node_nvm.sh to reconfigure"
     else
         fail "Node.js runtime not found" \
-             "Run: ./scripts/nodejs.sh (or ./scripts/nodejs_nvm.sh) to install Node.js via NVM"
+             "Run: ./scripts/setup/nodejs.sh (or ./scripts/setup/node_nvm.sh) to install Node.js via NVM"
     fi
 fi
 
@@ -87,13 +87,13 @@ if command -v pnpm >/dev/null 2>&1; then
     ok "pnpm CLI: $(pnpm --version) ($(command -v pnpm))"
 else
     fail "pnpm CLI not found" \
-         "Run: ./scripts/pnpm.sh to install pnpm"
+         "Run: ./scripts/setup/pnpm.sh to install pnpm"
 fi
 
 # pnpm is the only package manager: npm / npx / corepack are stripped from the
-# Node.js runtime by scripts/nodejs_nvm.sh, so anything still on PATH is foreign.
+# Node.js runtime by scripts/setup/node_nvm.sh, so anything still on PATH is foreign.
 if NPM_PATH="$(command -v npm 2>/dev/null)"; then
-    warn "npm still on PATH (${NPM_PATH}) - reinstall Node.js with ./scripts/nodejs_nvm.sh or remove it manually"
+    warn "npm still on PATH (${NPM_PATH}) - reinstall Node.js with ./scripts/setup/node_nvm.sh or remove it manually"
 else
     ok "npm not on PATH (pnpm is the only package manager)"
 fi
@@ -107,7 +107,7 @@ if [ "${OS}" = "darwin" ]; then
     elif [ -x "${USER_LOCAL}/homebrew/bin/brew" ]; then
         ok "Homebrew CLI (local): ${USER_LOCAL}/homebrew/bin/brew"
     else
-        fail "Homebrew CLI not found" "Run: ./scripts/brew.mac.sh (or pnpm run install:brew) to install Homebrew"
+        fail "Homebrew CLI not found" "Run: ./scripts/setup/brew.sh (or pnpm run install:brew) to install Homebrew"
     fi
 elif [ "${OS}" = "linux" ]; then
     if command -v apt-get >/dev/null 2>&1; then

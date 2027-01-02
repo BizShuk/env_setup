@@ -10,13 +10,13 @@
 
 `領域流程 (Domain Flow):`
 
-1. 使用者在新機器 clone repo 並執行 `pnpm run run:install`（依 OS 分派 `install:mac` / `install:ubuntu`，依序執行 `install:<package>`）或 `./scripts/mac.sh` / `./scripts/ubuntu.sh`。
-2. `mac.sh` 內部 `source settings.sh`，再依序呼叫 `bash_env_setup.sh`、`brew.mac.sh`、`basic.mac.sh`、`go.sh`、`uv.sh`。
+1. 使用者在新機器 clone repo 並執行 `pnpm run run:install`（依 OS 分派 `install:mac` / `install:ubuntu`，依序執行 `install:<package>`）或 `./scripts/setup/bootstrap.sh`（依 OS 分派 `bootstrap.mac.sh` / `bootstrap.ubuntu.sh`）。
+2. `bootstrap.mac.sh` 內部 `source ../settings.sh`，再依序呼叫 `dotfiles.sh`、`brew.sh`（含 `curl`, `wget`, `jq`）、`go.sh`、`uv.sh`。
 3. `brew.mac.sh` 安裝指定版本 Homebrew 並輸出 `~/.bash_plugin`；`go.sh` 下載 `go1.26.12` tarball 解到 `~/.local/`，同時把 `go` 軟連結到 `~/bin/`。
 
 `核心實體 (Key Entities):` `安裝腳本 (Install Script)`, `Homebrew`, `Go Toolchain`, `Brewfile`
 
-`相關處理器 (Related Handlers):` [scripts/mac.sh](scripts/mac.sh), [scripts/ubuntu.sh](scripts/ubuntu.sh), [scripts/brew.mac.sh](scripts/brew.mac.sh), [scripts/go.sh](scripts/go.sh), [scripts/bash_env_setup.sh](scripts/bash_env_setup.sh)
+`相關處理器 (Related Handlers):` [scripts/setup/bootstrap.sh](scripts/setup/bootstrap.sh), [scripts/setup/bootstrap.mac.sh](scripts/setup/bootstrap.mac.sh), [scripts/setup/bootstrap.ubuntu.sh](scripts/setup/bootstrap.ubuntu.sh), [scripts/setup/brew.sh](scripts/setup/brew.sh), [scripts/setup/go.sh](scripts/setup/go.sh), [scripts/setup/dotfiles.sh](scripts/setup/dotfiles.sh)
 
 ---
 
@@ -26,7 +26,7 @@
 
 `領域流程 (Domain Flow):`
 
-1. `run.sh` 先執行 `scripts/default_tools.sh`，確保後續腳本依賴的工具 (pm2 等) 存在。
+1. `run.sh` 先執行 `scripts/setup/go_tools.sh`，確保後續腳本依賴的工具 (pm2 等) 存在。
 2. 讀取 `SYMLINKS` 陣列 (`/etc/*` + `~/.config` 等 17 條)，把已存在的普通檔案跳過、symlink 重新指向。
 3. 呼叫 `link_ide_config()`，依 `uname` 結果把 `bin/vscode/` 內容連結到 `${HOME}/Library/Application Support/Code/User` (mac) 或 `${HOME}/.config/Code/User` (linux)。
 
@@ -70,18 +70,18 @@
 
 ### 開發環境清單同步 (Development Manifest Sync)
 
-`scripts/dump/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`mac.sh` 更新 `scripts/Brewfile`；`vscode.sh` 更新 `bin/vscode/vscode_extension_list.txt`。`scripts/install/` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
+`scripts/dump/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`brew.sh` 更新 `scripts/Brewfile`；`vscode.sh` 更新 `bin/vscode/vscode_extension_list.txt`。`scripts/setup/vscode.sh` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
-1. 使用者在 repo 內執行 `pnpm run run:dump:mac` 或 `pnpm run run:dump:vscode` (或直接執行 `scripts/dump/*.sh`)。
+1. 使用者在 repo 內執行 `pnpm run run:dump:brew` 或 `pnpm run run:dump:vscode` (或直接執行 `scripts/dump/*.sh`)。
 2. 腳本先驗證 repo root 與必要 CLI，再執行 `brew bundle dump` 或 `code --list-extensions`。
 3. IDE manifests 會排序、去重並以原子覆寫方式寫入，external command 失敗時保留舊檔。
-4. 使用者執行 `pnpm run install:vscode` (或直接執行 `scripts/install/vscode.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
+4. 使用者執行 `pnpm run install:vscode` (或直接執行 `scripts/setup/vscode.sh`) 時，逐項安裝 manifest entries；未列管的 extensions 只有在回答 `y` 確認後才會被移除。
 
 `核心實體 (Key Entities):` `Mac Manifest`, `IDE Extension Manifest`, `Extension Sync`, `Repository Root`
 
-`相關處理器 (Related Handlers):` [scripts/dump/mac.sh](scripts/dump/mac.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/install/vscode.sh](scripts/install/vscode.sh), `pnpm run run:dump:*`, `pnpm run install:vscode`
+`相關處理器 (Related Handlers):` [scripts/dump/brew.sh](scripts/dump/brew.sh), [scripts/dump/vscode.sh](scripts/dump/vscode.sh), [scripts/setup/vscode.sh](scripts/setup/vscode.sh), `pnpm run run:dump:*`, `pnpm run install:vscode`
 
 ---
 
@@ -92,29 +92,29 @@
 `領域流程 (Domain Flow):`
 
 1. 使用者執行 `pnpm run run:backup:init` (或 `./scripts/backup/init.sh`) 建立預設的 domain manifest `~/.config/env_setup/mac_backup_domains.json`。
-2. 使用者執行 `pnpm run run:backup` (或 `./scripts/backup/backup.sh`) 匯出 tracked domains；每個 domain 寫成一份 `.plist`，並更新 metadata 的 snapshot timestamp。
+2. 使用者執行 `pnpm run run:backup:export` (或 `./scripts/backup/export.sh`) 匯出 tracked domains；每個 domain 寫成一份 `.plist`，並更新 metadata 的 snapshot timestamp。
 3. 使用者執行 `pnpm run run:backup:list` (或 `./scripts/backup/list.sh`) 檢視 latest backup date 與 domain status；缺少 metadata 的 legacy backup 才 fallback 到最新 `.plist` 的 modification time，完全沒有 backup 時顯示 `-`。
 4. 使用者在新機執行 `pnpm run run:backup:import` (或 `./scripts/backup/import.sh`) 把 snapshot 寫回 macOS defaults；預設先顯示 diff 再逐一確認，`--yes` 全部同意、`--no-diff` 不顯示 diff。
 
 `核心實體 (Key Entities):` `Backup Domain`, `Backup Manifest`, `Backup Snapshot`
 
-`相關處理器 (Related Handlers):` [scripts/backup/backup.sh](scripts/backup/backup.sh), [scripts/backup/list.sh](scripts/backup/list.sh), [scripts/backup/import.sh](scripts/backup/import.sh), [scripts/backup/init.sh](scripts/backup/init.sh), `pnpm run run:backup:*`
+`相關處理器 (Related Handlers):` [scripts/backup/export.sh](scripts/backup/export.sh), [scripts/backup/list.sh](scripts/backup/list.sh), [scripts/backup/import.sh](scripts/backup/import.sh), [scripts/backup/init.sh](scripts/backup/init.sh), `pnpm run run:backup:*`
 
 ---
 
 ### macOS Codex 移除 (macOS Codex Uninstall)
 
-`scripts/uninstall/codex.sh` 以 preview-first workflow 管理 Codex desktop app、per-user CLI、`~/.codex`、Library data 與 matching user launchd services。預設只列出 targets；只有加上 `--apply` 才逐項詢問 `[y/N]` 並移除明確同意的 target。由 `pnpm run run:uninstall:codex` 提供統一任務入口。
+`scripts/setup/codex.uninstall.sh` 以 preview-first workflow 管理 Codex desktop app、per-user CLI、`~/.codex`、Library data 與 matching user launchd services。預設只列出 targets；只有加上 `--apply` 才逐項詢問 `[y/N]` 並移除明確同意的 target。由 `pnpm run run:uninstall:codex` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 
-1. 使用者先執行 `pnpm run run:uninstall:codex` (或 `./scripts/uninstall/codex.sh`)，查看 app、CLI、configuration、cache、preferences、containers 與 launchd targets；此時不會 quit app 或修改檔案。
+1. 使用者先執行 `pnpm run run:uninstall:codex` (或 `./scripts/setup/codex.uninstall.sh`)，查看 app、CLI、configuration、cache、preferences、containers 與 launchd targets；此時不會 quit app 或修改檔案。
 2. `--with-codexbar` 將 `/Applications/CodexBar.app` 納入 scope；`--purge-system` 將 matching `/Library` launchd files 與 `/etc/codex` 納入需要 `sudo` 的 scope。
 3. 使用者加上 `--apply` 後，每個 available target 都必須個別確認後始執行移除。
 
 `核心實體 (Key Entities):` `Codex Uninstall Plan`, `Exact Target`, `Optional Uninstall Scope`, `launchd Label`
 
-`相關處理器 (Related Handlers):` [scripts/uninstall/codex.sh](scripts/uninstall/codex.sh), `pnpm run run:uninstall:codex`
+`相關處理器 (Related Handlers):` [scripts/setup/codex.uninstall.sh](scripts/setup/codex.uninstall.sh), `pnpm run run:uninstall:codex`
 
 ---
 
@@ -140,13 +140,13 @@
 
 `領域流程 (Domain Flow):`
 
-1. 執行 `pnpm run run:network:lanroute` (或 `./scripts/network/lanroute`) 先檢查 `traceroute` 與 `nmap`；`pnpm run run:network:lanhosts` (或 `./scripts/network/lanhosts`) 優先使用 `nmap`，缺少時只對 `/24` 或更小的 IPv4 network 使用 bounded ping fallback。
+1. 執行 `pnpm run run:network:lanroute` (或 `./scripts/network/lanroute.sh`) 先檢查 `traceroute` 與 `nmap`；`pnpm run run:network:lanhosts` (或 `./scripts/network/lanhosts.sh`) 優先使用 `nmap`，缺少時只對 `/24` 或更小的 IPv4 network 使用 bounded ping fallback。
 2. 腳本判斷每個 hop 是否位於 RFC1918 / CGNAT (`100.64/10`) 段；持續 traceroute 直到遇見公網 IP。
 3. `nmap` 對私有 subnet 進行 host / port discovery；`lanroute` 寫入 topology file，`lanhosts` 將 live hosts 印到 stdout。
 
 `核心實體 (Key Entities):` `私有 IP (Private IP)`, `Hop 節點`, `通訊埠掃描結果 (Port Scan Result)`, `網路拓樸報告 (Network Topology Report)`
 
-`相關處理器 (Related Handlers):` [scripts/network/lanroute](scripts/network/lanroute), [scripts/network/lanhosts](scripts/network/lanhosts), `pnpm run run:network:*`
+`相關處理器 (Related Handlers):` [scripts/network/lanroute.sh](scripts/network/lanroute.sh), [scripts/network/lanhosts.sh](scripts/network/lanhosts.sh), `pnpm run run:network:*`
 
 ---
 
@@ -168,7 +168,7 @@
 
 ### 觀測排程與稽核報告 (Observability Cron & Audit Reports)
 
-`ecosystem.config.js` 透過 pm2 註冊一組 `Local` namespace 的非安裝類檢測任務：`Disk Cleanup Preview` (`./scripts/cleanup/all.sh`)、安全稽核 (`EnvSetup Audit Launch` / `EnvSetup Audit Login` / `EnvSetup Audit Network Security`)、`EnvSetup Probe System Health` (`./scripts/system/show.sh`)、`EnvSetup Probe Storage Device` (`./scripts/io/probe.sh`)、`EnvSetup Audit Backup Status` (`./scripts/backup/list.sh`)、`EnvSetup Probe Energy Wakeup` (`./scripts/system/energy.sh`) 與 `Network Private Route Topology` (`./scripts/network/lanroute`)。
+`ecosystem.config.js` 透過 pm2 註冊一組 `Local` namespace 的非安裝類檢測任務：`Disk Cleanup Preview` (`./scripts/cleanup/all.sh`)、安全稽核 (`EnvSetup Audit Launch` / `EnvSetup Audit Login` / `EnvSetup Audit Network Security`)、`EnvSetup Probe System Health` (`./scripts/system/show.sh`)、`EnvSetup Probe Storage Device` (`./scripts/io/probe.sh`)、`EnvSetup Audit Backup Status` (`./scripts/backup/list.sh`)、`EnvSetup Probe Energy Wakeup` (`./scripts/system/energy.sh`) 與 `Network Private Route Topology` (`./scripts/network/lanroute.sh`)。
 
 `領域流程 (Domain Flow):`
 
@@ -186,13 +186,13 @@
 
 ```mermaid
 flowchart TD
-    Bootstrap["機器初始化<br/>scripts/mac.sh / ubuntu.sh"] -->|"export settings.sh"| Symlink["軟連結建立<br/>run.sh"]
+    Bootstrap["機器初始化<br/>scripts/setup/bootstrap.sh"] -->|"export settings.sh"| Symlink["軟連結建立<br/>run.sh"]
     Bootstrap -->|"安裝開發環境"| Helpers["開發者輔助工具<br/>bin/<tool>"]
     Symlink -->|"~/.vscode -> bin/vscode/"| IDE["IDE Profile"]
     Helpers -->|"audit script"| Cron["pm2 cron<br/>ecosystem.config.js"]
     Cron -->|"產出 markdown / 探測狀態"| Reports["稽核與狀態報告<br/>$AUDIT_REPORT_DIR"]
     Hardware["硬體與 I/O 探測<br/>scripts/system/ & scripts/io/"] --> Support["支援與自我診斷"]
-    Uninstall["Codex 移除<br/>scripts/uninstall/codex.sh"] --> Support
+    Uninstall["Codex 移除<br/>scripts/setup/codex.uninstall.sh"] --> Support
     Network["網路掃描<br/>scripts/network/"] --> Reports
 ```
 
@@ -215,9 +215,10 @@ YES=1 pnpm run run:install
 # 單獨執行特定 package
 pnpm run install:go
 
-# 或直接執行 bootstrap 腳本（macOS / Ubuntu）
-./scripts/mac.sh
-./scripts/ubuntu.sh
+# 或直接執行 bootstrap 腳本（自動分派 macOS / Ubuntu）
+./scripts/setup/bootstrap.sh
+./scripts/setup/bootstrap.mac.sh
+./scripts/setup/bootstrap.ubuntu.sh
 ```
 
 ### 2. 軟連結與 IDE Profile
@@ -245,14 +246,14 @@ pnpm run run:system:disk-verify -- /Volumes/backup
 
 ```bash
 # pnpm run (推薦)
-pnpm run run:dump:mac
+pnpm run run:dump:brew
 pnpm run run:dump:vscode
 pnpm run install:vscode
 
 # 直接執行腳本
-./scripts/dump/mac.sh
+./scripts/dump/brew.sh
 ./scripts/dump/vscode.sh
-./scripts/install/vscode.sh
+./scripts/setup/vscode.sh
 ```
 
 ### 3.2 macOS Codex 移除
@@ -263,10 +264,10 @@ pnpm run run:uninstall:codex                          # preview only
 pnpm run run:uninstall:codex -- --apply               # 逐項確認
 
 # 直接執行腳本
-./scripts/uninstall/codex.sh                         # preview only
-./scripts/uninstall/codex.sh --apply                 # 逐項確認
-./scripts/uninstall/codex.sh --with-codexbar         # preview CodexBar scope
-./scripts/uninstall/codex.sh --purge-system          # preview sudo scope
+./scripts/setup/codex.uninstall.sh                         # preview only
+./scripts/setup/codex.uninstall.sh --apply                 # 逐項確認
+./scripts/setup/codex.uninstall.sh --with-codexbar         # preview CodexBar scope
+./scripts/setup/codex.uninstall.sh --purge-system          # preview sudo scope
 ```
 
 ### 3.3 裝置層 I/O 探測
@@ -302,13 +303,13 @@ pnpm run run:cleanup:docker
 
 ```bash
 # pnpm run (推薦)
-pnpm run run:backup
+pnpm run run:backup:export
 pnpm run run:backup:list                              # 顯示 latest backup date 與 domain status
 pnpm run run:backup:import
 pnpm run run:backup:init
 
 # 直接執行腳本
-./scripts/backup/backup.sh
+./scripts/backup/export.sh
 ./scripts/backup/list.sh
 ./scripts/backup/import.sh
 ./scripts/backup/init.sh
@@ -322,8 +323,8 @@ pnpm run run:network:lanroute
 pnpm run run:network:lanhosts -- 192.168.1.0/24
 
 # 直接執行腳本
-./scripts/network/lanroute                           # traceroute 至 8.8.8.8，產出 ./network.topo
-./scripts/network/lanhosts 192.168.1.0/24
+./scripts/network/lanroute.sh                        # traceroute 至 8.8.8.8，產出 ./network.topo
+./scripts/network/lanhosts.sh 192.168.1.0/24
 ```
 
 ### 6. macOS 固定區域網路 IP

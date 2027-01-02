@@ -18,8 +18,8 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/bin/bash/settings.sh"
 # ----------------------------------------------------------------------------
 # Pre-flight: install Superset default tools (pm2, skills, dux, ...)
 # ----------------------------------------------------------------------------
-# shellcheck source=scripts/default_tools.sh
-"${REPO_DIR}/scripts/default_tools.sh"
+# shellcheck source=scripts/setup/go_tools.sh
+"${REPO_DIR}/scripts/setup/go_tools.sh"
 
 # ----------------------------------------------------------------------------
 # Color output

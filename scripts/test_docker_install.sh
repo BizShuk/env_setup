@@ -81,7 +81,7 @@ export PATH="${HOME}/bin:${HOME}/.local/bin:${PATH}"
 
 echo "=== Phase 2: Running toolchain installation scripts ==="
 echo "--> Installing Go..."
-./scripts/go.sh
+./scripts/setup/go.sh
 
 if [ -f "${HOME}/.bash_plugin" ]; then
     # shellcheck disable=SC1090
@@ -90,7 +90,7 @@ fi
 export PATH="${HOME}/bin:${HOME}/.local/bin:${PATH}"
 
 echo "--> Installing Node.js & pnpm..."
-./scripts/nodejs.sh
+./scripts/setup/nodejs.sh
 
 if [ -f "${HOME}/.bash_plugin" ]; then
     # shellcheck disable=SC1090
@@ -98,10 +98,10 @@ if [ -f "${HOME}/.bash_plugin" ]; then
 fi
 
 echo "--> Installing Git..."
-./scripts/git.ubuntu.sh
+./scripts/setup/git.ubuntu.sh
 
 echo "--> Installing Vim..."
-./scripts/vim.sh
+./scripts/setup/vim.sh
 
 if [ -f "${HOME}/.bash_plugin" ]; then
     # shellcheck disable=SC1090
@@ -130,17 +130,16 @@ echo "=== Phase 5: Asserting macOS tasks exit 0 on Linux ==="
 ./bin/mac/login_audit-mac.sh
 ./bin/mac/network_security_audit-mac.sh
 ./scripts/backup/list.sh
-./scripts/backup/backup.sh
+./scripts/backup/export.sh
 ./scripts/backup/init.sh
 ./scripts/backup/import.sh
-./scripts/dump/mac.sh
-./scripts/uninstall/codex.sh
-./scripts/setup.mac.sh
-./scripts/brew.mac.sh
-./scripts/basic.mac.sh
-./scripts/bash.mac.sh
-./scripts/ctags.mac.sh
-./scripts/openssl.mac.sh
+./scripts/dump/brew.sh
+./scripts/setup/codex.uninstall.sh
+./scripts/setup/bootstrap.mac.sh
+./scripts/setup/brew.mac.sh
+./scripts/setup/bash.mac.sh
+./scripts/setup/ctags.mac.sh
+./scripts/setup/openssl.mac.sh
 echo "All macOS tasks exited 0 successfully on Linux container!"
 
 echo "=== Verification completed successfully! ==="

@@ -75,7 +75,7 @@ module.exports = {
         {
             namespace: "Local",
             name: "Network Private Route Topology - Weekly",
-            script: "./scripts/network/lanroute",
+            script: "./scripts/network/lanroute.sh",
             cron: "0 4 * * 3"
         },
         // 網路安全稽核 (週四 04:00)：檢查 macOS 防火牆狀態、監聽通訊埠、網路共享服務並產出 markdown 報告
@@ -133,7 +133,7 @@ module.exports = {
         {
             namespace: "Local",
             name: "Docker Build Cache Prune - Daily",
-            script: "./scripts/cleanup/docker-build-cache-prune.sh",
+            script: "./scripts/cleanup/docker_build_cache.sh",
             optional: true,
             cron: "0 4 * * *",
             max_restarts: 1
@@ -142,7 +142,7 @@ module.exports = {
         {
             namespace: "Local",
             name: "Docker Image Prune - Weekly",
-            script: "./scripts/cleanup/docker-image-prune.sh",
+            script: "./scripts/cleanup/docker_images.sh",
             optional: true,
             cron: "30 3 * * 0",
             max_restarts: 1
