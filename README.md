@@ -354,7 +354,7 @@ pm2 apply
 
 ## 改善建議 (Improvement Suggestions)
 
-依實際檔案系統分析（參照 `docs/specs/2026-07-08-env-setup-structural-cleanup.md` 的體檢結果）：
+依實際檔案系統分析（參照 `docs/specs/2027-01-02-Summary.md` 的整併結果）：
 
 - [x] **移除 system shell adapter layer 並整合成純 Shell 領域腳本**：硬體與系統探測全面由 `scripts/system/*.sh` 提供，並以 `pnpm run run:system:*` 作為統一入口。
 - [x] **移除 network shell adapter layer 並整合成純 Shell 領域腳本**：網路拓撲與目標網段掃描全面由 `scripts/network/*.sh` 提供，並以 `pnpm run run:network:*` 作為統一入口。
@@ -362,3 +362,11 @@ pm2 apply
 - [x] **移除 vendored 與 dead code**：`git-secret` 改用 package manager，舊 Raspberry Pi / service one-liners 與其他 dead scripts 已移除。
 - [x] **安全化 `bin/bash/settings.sh`**：明文 `passwd` / `email` 已移除，改由 git-ignored `~/.config/env_setup/settings.private.sh` 提供；`.gitignore` 已含 `settings.private.sh`, `.bash_local`, `log/`, `tmp/`。
 - [x] **補 `bin/README.md` 與 `docs/bin_index.md` 索引**：兩份索引皆已建立，`bin/<area>/_lib_*.sh` 共用 helper 慣例已寫入 `CLAUDE.md` 與 `bin/README.md`。
+
+## 已淘汰功能 (Deprecated Features)
+
+| 淘汰日期 | 功能 | 原始文件 | 說明 |
+| -------- | ---- | -------- | ---- |
+| 2027-01-02 | `bin/project_setup` `.agent` 目錄重命名 | `2026-02-17-agent-dir-rename.md` | 舊入口已移除, 現改用 `.agents` 與 `.claude`/`.grok` symlink |
+| 2027-01-02 | `devops/` 監控系統整合 | `2026-02-18-monitoring-system-update.md` | OpenTSDB / Bosun / Grafana / CoreDNS 不在本 repo 範圍且目錄已移除 |
+| 2027-01-02 | `docker/golang-scratch/` 範本 | `2026-07-21-golang-scratch-template-design.md` | 目錄已於 Go CLI 遷移期間移除, 無替代 |
