@@ -56,6 +56,7 @@
     "run:backup:init": "bash scripts/backup/init.sh",
 
     "run:cleanup": "bash scripts/cleanup/all.sh",
+    "run:cleanup:wizard": "bash scripts/cleanup/wizard.sh",
     "run:cleanup:system-log": "bash scripts/cleanup/system_log.sh",
     "run:cleanup:system-tmp": "bash scripts/cleanup/system_tmp.sh",
     "run:cleanup:user-cache": "bash scripts/cleanup/user_cache.sh",
