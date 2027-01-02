@@ -57,7 +57,7 @@
 
 | 術語 | 定義 |
 | --- | --- |
-| Mac Manifest | `scripts/backup/brew.sh` 寫入的 `scripts/Brewfile`；包含目前 Homebrew taps、formulae、casks 與可取得的 Mac App Store entries。 |
+| Mac Manifest | `scripts/backup/brew.sh` 寫入的 `config/Brewfile`；包含目前 Homebrew taps、formulae、casks 與可取得的 Mac App Store entries。 |
 | IDE Extension Manifest | `scripts/backup/vscode.sh` 寫入的 tracked extension ID 清單；輸出固定排序、去重並以 newline 結尾。 |
 | Atomic Manifest Write | 先完整取得並正規化 extension output，再於目標目錄建立 temporary file 並 rename；外部命令失敗時不覆寫既有 manifest。 |
 | VS Code Extension Install | `scripts/setup/vscode.sh`；以 `code --install-extension --force` 逐項安裝 tracked manifest entries。 |

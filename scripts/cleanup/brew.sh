@@ -25,7 +25,7 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 BREW_CACHE_DIR="$(brew --cache 2>/dev/null || echo "${HOME}/Library/Caches/Homebrew")"
-BREWFILE="${REPO_DIR}/scripts/Brewfile"
+BREWFILE="${REPO_DIR}/config/Brewfile"
 
 if [ "${APPLY}" != true ]; then
     print_preview_header "Homebrew"

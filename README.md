@@ -70,7 +70,7 @@
 
 ### 開發環境清單同步 (Development Manifest Sync)
 
-`scripts/backup/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`brew.sh` 更新 `scripts/Brewfile`；`vscode.sh` 更新 `config/vscode/vscode_extension_list.txt`。`scripts/setup/vscode.sh` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
+`scripts/backup/` 將目前機器的 Homebrew 與 VSCode extension 狀態寫回 repo 內的 canonical manifests：`brew.sh` 更新 `config/Brewfile`；`vscode.sh` 更新 `config/vscode/vscode_extension_list.txt`。`scripts/setup/vscode.sh` 則依 tracked manifest 安裝 VSCode extensions，並在移除未列管 extensions 前要求明確確認。由 `pnpm run run:dump:*` 與 `pnpm run install:vscode` 提供統一任務入口。
 
 `領域流程 (Domain Flow):`
 

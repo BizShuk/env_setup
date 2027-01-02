@@ -71,8 +71,6 @@
 │   ├── settings.sh -> ../bin/settings.sh  # 共用設定與 OS 分派函式
 │   ├── test_bash_plugin.sh        # .bash_plugin 區塊替換單元測試
 │   ├── test_docker_install.sh     # Docker 容器隔離安裝與命令驗證測試
-│   ├── openssl.cnf
-│   ├── Brewfile
 │   ├── backup/                    # defaults 偏好設定備份、還原與檢視
 │   │   ├── backup.sh / list.sh / import.sh / init.sh
 │   ├── cleanup/                   # 系統暫存、快取、日誌與容器清理
@@ -107,6 +105,8 @@
 │   ├── vscode/                    # IDE profile 與 extension manifest
 │   ├── mac/                       # setup.sh / globalp.plist / LaunchAgents / applescript
 │   ├── sysctl/                    # PF firewall 樣板 (pf.conf)
+│   ├── openssl.cnf
+│   ├── Brewfile
 │   └── sshd_config                # SSH server 強化設定
 ├── docs/
 │   ├── bin_index.md               # bin/ 完整索引 (單一擁有者)
@@ -163,7 +163,7 @@
 | 機器初始化與開發工具安裝 (Machine Bootstrap & Tooling Install) | `scripts/setup/`, `config/bash/settings.sh`                                                                                  | `pnpm run run:install`, `pnpm run install:<os>`, `pnpm run install:<package>`, `./scripts/setup/bootstrap.sh` |
 | 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap) | `scripts/run.sh`, `config/bash/`, `config/vscode/`                                                                           | `./scripts/run.sh` (含 `link_ide_config()` 函式)                                 |
 | 硬體與系統狀態偵測 (Hardware & System Probe)      | `scripts/system/`                                                                                                         | `pnpm run run:system:show`, `pnpm run run:system:<information>`, `pnpm run run:system:disk-verify`；純腳本：`scripts/system/*.sh` |
-| 開發環境清單同步 (Development Manifest Sync)      | `scripts/backup/`, `scripts/Brewfile`, `config/vscode/vscode_extension_list.txt`                                          | `pnpm run run:dump:brew`, `pnpm run run:dump:vscode`；純腳本：`scripts/backup/{brew,vscode}.sh` |
+| 開發環境清單同步 (Development Manifest Sync)      | `scripts/backup/`, `config/Brewfile`, `config/vscode/vscode_extension_list.txt`                                           | `pnpm run run:dump:brew`, `pnpm run run:dump:vscode`；純腳本：`scripts/backup/{brew,vscode}.sh` |
 | IDE 擴充套件同步 (IDE Extension Sync)             | `scripts/setup/vscode.sh`, `config/vscode/vscode_extension_list.txt`                                                      | `pnpm run install:vscode`；純腳本：`scripts/setup/vscode.sh` |
 | macOS 設定備份 (macOS Defaults Backup)            | `scripts/backup/`                                                                                                         | `pnpm run run:backup:export`, `pnpm run run:backup:list`, `pnpm run run:backup:import`, `pnpm run run:backup:init`；純腳本：`scripts/backup/*.sh` |
 | macOS Codex 移除 (macOS Codex Uninstall)          | `scripts/setup/uninstall/`                                                                                                | `pnpm run run:uninstall`, `pnpm run run:uninstall:codex`；純腳本：`scripts/setup/uninstall/*.sh` |

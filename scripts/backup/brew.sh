@@ -19,7 +19,7 @@ if ! command -v brew >/dev/null 2>&1; then
     exit 1
 fi
 
-TARGET_FILE="${REPO_DIR}/scripts/Brewfile"
+TARGET_FILE="${REPO_DIR}/config/Brewfile"
 mkdir -p "$(dirname "${TARGET_FILE}")"
 
 echo "Dumping Mac Homebrew manifest to ${TARGET_FILE}..."

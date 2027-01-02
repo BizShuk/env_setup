@@ -92,7 +92,7 @@ fi
 export SSL_CERT_FILE="${cert_file}"
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-brewfile="${script_dir}/../Brewfile"
+brewfile="${script_dir}/../../config/Brewfile"
 if [ "${OS}" = "darwin" ] && [ -f "${brewfile}" ]; then
     while IFS= read -r tap_name; do
         [ -n "${tap_name}" ] || continue
