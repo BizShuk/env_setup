@@ -38,6 +38,7 @@
     "install:git-secret": "./scripts/setup/git_secret.sh",
     "install:go-tools": "./scripts/setup/go_tools.sh",
     "install:vscode": "bash scripts/setup/vscode.sh",
+    "install:superset": "./scripts/setup/superset.sh",
 
     "run:setup": "./scripts/run.sh",
     "run:prereq": "./scripts/check_prereq.sh",
