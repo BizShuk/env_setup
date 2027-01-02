@@ -7,10 +7,7 @@ set -euo pipefail
 # shellcheck source=./_lib_brew.sh
 . "$(dirname "${BASH_SOURCE[0]}")/_lib_brew.sh"
 
-if [ "$(uname -s)" != "Darwin" ]; then
-    echo "Notice: ctags.mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os mac
 
 ensure_brew_in_path
 

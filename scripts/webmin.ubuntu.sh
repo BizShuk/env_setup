@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$(uname -s)" != "Linux" ]; then
-    echo "Notice: webmin.ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+source "$(dirname "$0")/settings.sh"
+
+require_os ubuntu
 
 WEBMIN_TMP="$(mktemp -d)"
 trap 'rm -rf "${WEBMIN_TMP}"' EXIT

@@ -135,7 +135,7 @@ echo "=== Phase 5: Asserting macOS tasks exit 0 on Linux ==="
 ./scripts/backup/import.sh
 ./scripts/dump/mac.sh
 ./scripts/uninstall/codex.sh
-./scripts/mac.sh
+./scripts/setup.mac.sh
 ./scripts/brew.mac.sh
 ./scripts/basic.mac.sh
 ./scripts/bash.mac.sh

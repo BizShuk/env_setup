@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$(uname -s)" != "Linux" ]; then
-    echo "Notice: openssl.ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+source "$(dirname "$0")/settings.sh"
+
+require_os ubuntu
 
 openssl_ver="${OPENSSL_VER:-3.0.13}"
 openssl="openssl-${openssl_ver}"

@@ -2,13 +2,14 @@
 set -euo pipefail
 
 # ============================================================================
-# ubuntu.sh — Ubuntu full bootstrap orchestrator
+# setup.ubuntu.sh — Ubuntu full bootstrap orchestrator
 # ============================================================================
 # Sequentially runs the modular Ubuntu setup steps:
-#   1. Apt packages (apt.ubuntu.sh)
-#   2. Locale configuration (locale.ubuntu.sh)
-#   3. Timezone configuration (timezone.ubuntu.sh)
-#   4. User setup (user.ubuntu.sh)
+#   1. Apt packages (apt.sh)
+#   2. Locale configuration (locale.sh)
+#   3. Timezone configuration (timezone.sh)
+#   4. User setup (user.sh)
+#   5. uv Python toolchain (uv.sh)
 #
 # Individual steps can also be executed directly or via pnpm install:*
 # ============================================================================
@@ -16,16 +17,14 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/settings.sh"
 
-if [ "$(uname -s)" != "Linux" ]; then
-    echo "Notice: ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os ubuntu
 
 "${SCRIPT_DIR}/install_agenda.sh" ubuntu-bootstrap "$@" || exit 0
 
-"${SCRIPT_DIR}/apt.ubuntu.sh"
-"${SCRIPT_DIR}/locale.ubuntu.sh"
-"${SCRIPT_DIR}/timezone.ubuntu.sh"
-"${SCRIPT_DIR}/user.ubuntu.sh"
+"${SCRIPT_DIR}/apt.sh"
+"${SCRIPT_DIR}/locale.sh"
+"${SCRIPT_DIR}/timezone.sh"
+"${SCRIPT_DIR}/user.sh"
+"${SCRIPT_DIR}/uv.sh"
 
 echo "Ubuntu bootstrap complete."

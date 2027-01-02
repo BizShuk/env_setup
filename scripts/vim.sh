@@ -5,7 +5,7 @@ source "$(dirname "$0")/settings.sh"
 # shellcheck source=./_lib_brew.sh
 source "$(dirname "$0")/_lib_brew.sh"
 
-if [ "${OS}" = "darwin" ]; then
+if [ "${OS_NAME}" = "mac" ]; then
     ensure_brew_in_path
 fi
 
@@ -17,7 +17,7 @@ else
     python_config_dir=$(python3 -c "import sysconfig; print(sysconfig.get_config_var('LIBPL'))" 2>/dev/null)
 fi
 
-if [ "${OS}" = "darwin" ]; then
+if [ "${OS_NAME}" = "mac" ]; then
     PREFIX="${USER_LOCAL}"
     MAKE_INSTALL_CMD="make install"
     if command -v brew &>/dev/null; then
@@ -53,8 +53,8 @@ popd || exit
 rm -rf "$tmpdir"
 
 # for ctag
-if [ "${OS}" = "darwin" ]; then
-    . "$(dirname "$0")/ctags.mac.sh"
+if [ "${OS_NAME}" = "mac" ]; then
+    "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ctags.sh"
 elif ! command -v ctags >/dev/null 2>&1; then
     sudo apt-get install -y universal-ctags || sudo apt-get install -y ctags
 fi

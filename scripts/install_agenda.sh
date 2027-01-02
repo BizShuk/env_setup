@@ -162,11 +162,11 @@ case "${MODE}" in
         TITLE="macOS Full Installation (install:mac)"
         STEPS=(
             "run:bash-env|bash_env_setup.sh|Link bash & git dotfiles to HOME"
-            "install:brew|brew.mac.sh|Homebrew 5.0.3, CA cert & Brewfile packages"
-            "install:basic|basic.mac.sh|Basic CLI tools (curl, wget, jq)"
-            "install:bash|bash.mac.sh|Homebrew Bash & login shell setup"
-            "install:openssl|openssl.mac.sh|OpenSSL@3 toolchain & symlinks"
-            "install:ctags|ctags.mac.sh|Universal Ctags via Homebrew"
+            "install:brew|brew.sh|Homebrew 5.0.3, CA cert & Brewfile packages"
+            "install:basic|basic.sh|Basic CLI tools (curl, wget, jq)"
+            "install:bash|bash.sh|Homebrew Bash & login shell setup"
+            "install:openssl|openssl.sh|OpenSSL@3 toolchain & symlinks"
+            "install:ctags|ctags.sh|Universal Ctags via Homebrew"
             "install:go|go.sh|Go 1.26.12 & golangci-lint"
             "install:nodejs|nodejs.sh|nvm, Node.js v24.11.1 & standalone pnpm"
             "install:uv|uv.sh|Astral uv Python toolchain"
@@ -177,45 +177,46 @@ case "${MODE}" in
     ubuntu)
         TITLE="Ubuntu Full Installation (install:ubuntu)"
         STEPS=(
-            "install:apt|apt.ubuntu.sh|apt update/upgrade & core build/CLI packages"
-            "install:locale|locale.ubuntu.sh|Generate zh_TW.UTF-8 & en_US.UTF-8 locales"
-            "install:timezone|timezone.ubuntu.sh|Set system timezone to Asia/Taipei"
-            "install:user|user.ubuntu.sh|Ensure target user & group exist"
+            "install:apt|apt.sh|apt update/upgrade & core build/CLI packages"
+            "install:locale|locale.sh|Generate zh_TW.UTF-8 & en_US.UTF-8 locales"
+            "install:timezone|timezone.sh|Set system timezone to Asia/Taipei"
+            "install:user|user.sh|Ensure target user & group exist"
             "run:bash-env|bash_env_setup.sh|Link bash & git dotfiles to HOME"
-            "install:openssl|openssl.ubuntu.sh|OpenSSL 3.0.13 from source"
-            "install:git|git.ubuntu.sh|Git 2.45.2 from source with docs"
+            "install:openssl|openssl.sh|OpenSSL 3.0.13 from source"
+            "install:git|git.sh|Git 2.45.2 from source with docs"
             "install:go|go.sh|Go 1.26.12 & golangci-lint"
             "install:nodejs|nodejs.sh|nvm, Node.js v24.11.1 & standalone pnpm"
             "install:uv|uv.sh|Astral uv Python toolchain"
             "install:vim|vim.sh|Vim 9.2 from source, ctags & plugin submodules"
             "install:git-secret|git-secret.sh|git-secret from source"
-            "install:webmin|webmin.ubuntu.sh|Webmin apt repository & package"
+            "install:webmin|webmin.sh|Webmin apt repository & package"
         )
         ;;
     mac-bootstrap)
-        TITLE="macOS Bootstrap (scripts/mac.sh)"
+        TITLE="macOS Bootstrap (scripts/setup.mac.sh)"
         STEPS=(
             "run:bash-env|bash_env_setup.sh|Link bash & git dotfiles to HOME"
-            "install:brew|brew.mac.sh|Homebrew 5.0.3, CA cert & Brewfile packages"
-            "install:basic|basic.mac.sh|Basic CLI tools (curl, wget, jq)"
+            "install:brew|brew.sh|Homebrew 5.0.3, CA cert & Brewfile packages"
+            "install:basic|basic.sh|Basic CLI tools (curl, wget, jq)"
             "install:go|go.sh|Go 1.26.12 & golangci-lint"
             "install:uv|uv.sh|Astral uv Python toolchain"
         )
         ;;
     ubuntu-bootstrap)
-        TITLE="Ubuntu Bootstrap (scripts/ubuntu.sh)"
+        TITLE="Ubuntu Bootstrap (scripts/setup.ubuntu.sh)"
         STEPS=(
-            "install:apt|apt.ubuntu.sh|apt update/upgrade & core build/CLI packages"
-            "install:locale|locale.ubuntu.sh|Generate zh_TW.UTF-8 & en_US.UTF-8 locales"
-            "install:timezone|timezone.ubuntu.sh|Set system timezone to Asia/Taipei"
-            "install:user|user.ubuntu.sh|Ensure target user & group exist"
+            "install:apt|apt.sh|apt update/upgrade & core build/CLI packages"
+            "install:locale|locale.sh|Generate zh_TW.UTF-8 & en_US.UTF-8 locales"
+            "install:timezone|timezone.sh|Set system timezone to Asia/Taipei"
+            "install:user|user.sh|Ensure target user & group exist"
+            "install:uv|uv.sh|Astral uv Python toolchain"
         )
         ;;
 esac
 
 echo "================================================================================"
 echo "  Installation Agenda: ${TITLE}"
-echo "  Host OS: ${OS} (${ARCH}) | User: ${user}"
+echo "  Host OS: ${OS_NAME} (${OS}/${ARCH}) | User: ${user}"
 echo "================================================================================"
 printf "  %-4s  %-18s  %-20s  %-10s  %s\n" "Step" "Task" "Script" "Status" "Description"
 printf "  %-4s  %-18s  %-20s  %-10s  %s\n" "----" "------------------" "--------------------" "----------" "----------------------------------------"

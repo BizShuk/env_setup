@@ -2,12 +2,12 @@
 set -euo pipefail
 
 # ============================================================================
-# mac.sh — macOS full bootstrap orchestrator
+# setup.mac.sh — macOS full bootstrap orchestrator
 # ============================================================================
 # Sequentially runs the modular macOS setup steps:
 #   1. Dotfiles (bash_env_setup.sh)
-#   2. Package manager (brew.mac.sh)
-#   3. Basic utilities (basic.mac.sh: curl, wget, jq)
+#   2. Package manager (brew.sh)
+#   3. Basic utilities (basic.sh: curl, wget, jq)
 #   4. Go toolchain (go.sh)
 #   5. uv Python toolchain (uv.sh)
 #
@@ -19,10 +19,7 @@ source "${SCRIPT_DIR}/settings.sh"
 # shellcheck source=./_lib_brew.sh
 source "${SCRIPT_DIR}/_lib_brew.sh"
 
-if [ "$(uname -s)" != "Darwin" ]; then
-    echo "Notice: mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os mac
 
 "${SCRIPT_DIR}/install_agenda.sh" mac-bootstrap "$@" || exit 0
 
@@ -30,13 +27,13 @@ fi
 "${SCRIPT_DIR}/bash_env_setup.sh"
 
 # 2. Package manager
-"${SCRIPT_DIR}/brew.mac.sh"
+"${SCRIPT_DIR}/brew.sh"
 
 # Refresh Homebrew PATH and CA env for subsequent steps in this subshell
 ensure_brew_in_path
 
 # 3. Basic utilities (curl, wget, jq)
-"${SCRIPT_DIR}/basic.mac.sh"
+"${SCRIPT_DIR}/basic.sh"
 
 # 4. Toolchains
 "${SCRIPT_DIR}/go.sh"

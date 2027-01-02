@@ -7,10 +7,7 @@ set -euo pipefail
 
 source "$(dirname "$0")/settings.sh"
 
-if [ "$(uname -s)" != "Linux" ]; then
-    echo "Notice: locale.ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os ubuntu
 
 sudo locale-gen zh_TW.UTF-8 en_US.UTF-8
 

@@ -7,10 +7,7 @@ set -euo pipefail
 
 source "$(dirname "$0")/settings.sh"
 
-if [ "$(uname -s)" != "Linux" ]; then
-    echo "Notice: apt.ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os ubuntu
 
 # Update and Upgrade
 sudo apt-get update && sudo apt-get upgrade -y

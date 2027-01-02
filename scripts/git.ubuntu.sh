@@ -2,10 +2,7 @@
 set -euo pipefail
 source "$(dirname "$0")/settings.sh"
 
-if [ "$(uname -s)" != "Linux" ]; then
-    echo "Notice: git.ubuntu.sh is intended for Ubuntu/Linux only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os ubuntu
 
 
 GIT_VERSION=${GIT_VERSION:-2.45.2}

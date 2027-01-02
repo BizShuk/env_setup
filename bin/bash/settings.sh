@@ -19,6 +19,101 @@ OS=${os}
 export os
 export OS
 
+# Normalized OS suffix matching <script>.<os>.sh naming (mac, ubuntu, or distro ID / os)
+detect_os_name() {
+    local id=""
+    case "${OS}" in
+        darwin)
+            echo "mac"
+            ;;
+        linux)
+            if [ -r /etc/os-release ]; then
+                # shellcheck disable=SC1091
+                id="$(. /etc/os-release && printf '%s' "${ID:-}")"
+                if [ -n "${id}" ]; then
+                    printf '%s\n' "${id}" | tr '[:upper:]' '[:lower:]'
+                    return 0
+                fi
+            fi
+            echo "linux"
+            ;;
+        *)
+            echo "${OS}"
+            ;;
+    esac
+}
+
+OS_NAME="$(detect_os_name)"
+export OS_NAME
+
+# Exit 0 with a notice when current OS_NAME does not match the expected OS suffix.
+# Usage: require_os <expected-os> [script-label]
+require_os() {
+    local expected="${1:-}"
+    local label="${2:-$(basename "$0")}"
+    if [ "${OS_NAME}" != "${expected}" ]; then
+        echo "Notice: ${label} is intended for ${expected} only (current: ${OS_NAME}). Skipping."
+        exit 0
+    fi
+}
+
+# Run <script>.<os>.sh when present; otherwise run the general <script>.sh.
+# Usage: run_os_script <script-name-or-path> [args...]
+run_os_script() {
+    local target="${1:-}"
+    if [ -z "${target}" ]; then
+        echo "Error: run_os_script requires a script name or path." >&2
+        return 1
+    fi
+    shift
+
+    local base="${target%.sh}"
+    local dir_prefix=""
+    case "${base}" in
+        /*|./*|../*)
+            dir_prefix=""
+            ;;
+        *)
+            dir_prefix="${REPO_SCRIPTS}/"
+            ;;
+    esac
+
+    local os_script="${dir_prefix}${base}.${OS_NAME}.sh"
+    local general_script="${dir_prefix}${base}.sh"
+
+    if [ -f "${os_script}" ]; then
+        if [ -x "${os_script}" ]; then
+            "${os_script}" "$@"
+        else
+            bash "${os_script}" "$@"
+        fi
+        return $?
+    fi
+
+    # Prevent infinite self-dispatch when called from the general <script>.sh wrapper
+    local caller="${BASH_SOURCE[1]:-}"
+    if [ -n "${caller}" ] && [ -f "${general_script}" ]; then
+        local caller_abs general_abs
+        caller_abs="$(cd "$(dirname "${caller}")" && pwd)/$(basename "${caller}")"
+        general_abs="$(cd "$(dirname "${general_script}")" && pwd)/$(basename "${general_script}")"
+        if [ "${caller_abs}" = "${general_abs}" ]; then
+            echo "Notice: $(basename "${general_script}") has no implementation for ${OS_NAME} (expected: $(basename "${os_script}")). Skipping."
+            return 0
+        fi
+    fi
+
+    if [ -f "${general_script}" ]; then
+        if [ -x "${general_script}" ]; then
+            "${general_script}" "$@"
+        else
+            bash "${general_script}" "$@"
+        fi
+    else
+        echo "Error: no script found for '${target}' (checked '${os_script}' and '${general_script}')." >&2
+        return 1
+    fi
+}
+
 KERNEL_NAME=$(uname -s)
 KERNEL_VER=$(uname -r)
 export KERNEL_NAME

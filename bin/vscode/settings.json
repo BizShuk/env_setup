@@ -83,7 +83,7 @@
         "*.go": "${capture}_test.go,${capture}_string.go,${capture}.sql,${capture}*.jsonc,${capture}*.md,.env*,${capture}*.tmpl,${capture}.csv",
         "*.md": "${capture}*.md,${capture}.pdf,${capture}.json",
         "*.html": "${capture}*.md,${capture}.browser-check.json,${capture}.delivery.json,${capture}.finalize-summary.json,${capture}.finalize.json",
-        "*.sh": "${capture}*.md",
+        "*.sh": "${capture}*.md,${capture}.*.sh ",
         "README.md": "LICENSE,index.html,.gitignore,GEMINI.md,AGENTS.md,CLAUDE.md,.geminiignore,.gitmodules,docker-compose.yml,Dockerfile,.dockerignore,*.code-workspace,ecosystem.config.js,.markdownlint*,README.todo,ansible.cfg,playbook.yml",
         "*.sqlite": "${capture}.${extname}-*",
         "*.db": "${capture}.${extname}-*",

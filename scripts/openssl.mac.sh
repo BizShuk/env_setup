@@ -7,10 +7,7 @@ source "$(dirname "$0")/_lib_bash_plugin.sh"
 # shellcheck source=./_lib_brew.sh
 source "$(dirname "$0")/_lib_brew.sh"
 
-if [ "$(uname -s)" != "Darwin" ]; then
-    echo "Notice: openssl.mac.sh is intended for macOS only (current: $(uname -s)). Skipping."
-    exit 0
-fi
+require_os mac
 
 ensure_brew_in_path
 
