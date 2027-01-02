@@ -22,17 +22,17 @@
 
 ### 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap)
 
-`run.sh` 把全機設定 (`/etc/fstab`、`/etc/hosts`、`/etc/sysctl.conf`、`/var/log/auth.log`) 與使用者層級 dotfiles (`~/.config`、`~/.ssh`、`~/.vscode`、`~/.screenrc`、`~/.bash_plugin`、`~/lib`) 軟連結到 repo 內 `./tmp/`；同時依 OS (Darwin / Linux) 把 `config/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 套用到 VSCode 的 `User/` 目錄。
+`scripts/run.sh` 把全機設定 (`/etc/fstab`、`/etc/hosts`、`/etc/sysctl.conf`、`/var/log/auth.log`) 與使用者層級 dotfiles (`~/.config`、`~/.ssh`、`~/.vscode`、`~/.screenrc`、`~/.bash_plugin`、`~/lib`) 軟連結到 repo 內 `./tmp/`；同時依 OS (Darwin / Linux) 把 `config/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 套用到 VSCode 的 `User/` 目錄。
 
 `領域流程 (Domain Flow):`
 
-1. `run.sh` 先執行 `scripts/setup/go_tools.sh`，確保後續腳本依賴的工具 (pm2 等) 存在。
+1. `scripts/run.sh` 先執行 `scripts/setup/go_tools.sh`，確保後續腳本依賴的工具 (pm2 等) 存在。
 2. 讀取 `SYMLINKS` 陣列 (`/etc/*` + `~/.config` 等 17 條)，把已存在的普通檔案跳過、symlink 重新指向。
 3. 呼叫 `link_ide_config()`，依 `uname` 結果把 `config/vscode/` 內容連結到 `${HOME}/Library/Application Support/Code/User` (mac) 或 `${HOME}/.config/Code/User` (linux)。
 
 `核心實體 (Key Entities):` `系統設定檔 (System Config File)`, `使用者 dotfiles (User Dotfile)`, `IDE User 目錄 (IDE User Directory)`
 
-`相關處理器 (Related Handlers):` [run.sh](run.sh), [config/vscode/settings.json](config/vscode/settings.json), [config/vscode/keybindings.json](config/vscode/keybindings.json)
+`相關處理器 (Related Handlers):` [scripts/run.sh](scripts/run.sh), [config/vscode/settings.json](config/vscode/settings.json), [config/vscode/keybindings.json](config/vscode/keybindings.json)
 
 ---
 
@@ -186,7 +186,7 @@
 
 ```mermaid
 flowchart TD
-    Bootstrap["機器初始化<br/>scripts/setup/bootstrap.sh"] -->|"export settings.sh"| Symlink["軟連結建立<br/>run.sh"]
+    Bootstrap["機器初始化<br/>scripts/setup/bootstrap.sh"] -->|"export settings.sh"| Symlink["軟連結建立<br/>scripts/run.sh"]
     Bootstrap -->|"安裝開發環境"| Helpers["開發者輔助工具<br/>bin/<tool>"]
     Symlink -->|"~/.vscode -> config/vscode/"| IDE["IDE Profile"]
     Helpers -->|"audit script"| Cron["pm2 cron<br/>ecosystem.config.js"]

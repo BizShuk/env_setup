@@ -28,7 +28,7 @@ All setup, bootstrap, install, and uninstall scripts live under `scripts/setup/`
 ## Other
 
 - **`settings.sh`**: Shared settings and variables (symlink to `bin/settings.sh`, exports `OS_NAME`, `run_os_script`, `require_os`).
-- **`link.sh`**: Entry wrapper for root `run.sh` (symlinks system/home configs into `./tmp/` and applies VS Code profile).
+- **`run.sh`**: Symlinks system/home configs into `./tmp/` and applies the VS Code profile.
 
 ## Usage
 

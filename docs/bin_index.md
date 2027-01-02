@@ -49,7 +49,7 @@
 | macOS 系統清理 | `scripts/cleanup/` | `pnpm run run:cleanup:*` | 系統暫存、快取、日誌與容器清理 preview 與 `--apply` 清理 |
 | 網路拓撲掃描 | `scripts/network/` | `pnpm run run:network:*` | 私有路由拓撲 (`lanroute`) 與目標網段掃描 (`lanhosts`) |
 | 磁碟掛載範例 | `docs/notes/` | — | 磁碟掛載參考片段 (`mount_sample.sh`, `fstab_sample`) |
-| 防火牆樣板 | `pkg/sysctl/` | — | PF firewall template (`pf.conf`，非 executable) |
+| 防火牆樣板 | `config/sysctl/` | — | PF firewall template (`pf.conf`，非 executable) |
 
 ## 4. `config/vscode/` — IDE Profile
 

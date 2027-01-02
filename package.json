@@ -8,7 +8,7 @@
     "test": "bash scripts/test_bash_plugin.sh",
     "test:docker": "DOCKER_TEST_IMAGE=\"${DOCKER_TEST_IMAGE:-ubuntu:26.04}\" bash scripts/test_docker_install.sh",
     "deploy": "pm2 apply",
-    "lint": "bash -n run.sh && find scripts bin config -type f -name \"*.sh\" -exec bash -n {} + && node --check scripts/network/web/server.mjs && node --check scripts/network/web/public/webgl.js && node --check scripts/network/web/public/app.js",
+    "lint": "find scripts bin config -type f -name \"*.sh\" -exec bash -n {} + && node --check scripts/network/web/server.mjs && node --check scripts/network/web/public/webgl.js && node --check scripts/network/web/public/app.js",
     "clean": "find . -maxdepth 3 -not -path \"./tmp/*\" -not -path \"./.git/*\" -type f \\( -name \"*.log\" -o -name \".*.tmp.*\" -o -name \".*.err.*\" \\) -delete",
     "ci": "pnpm run lint && pnpm run test",
 
@@ -39,7 +39,7 @@
     "install:go-tools": "./scripts/setup/go_tools.sh",
     "install:vscode": "bash scripts/setup/vscode.sh",
 
-    "run:link": "./scripts/link.sh",
+    "run:setup": "./scripts/run.sh",
     "run:prereq": "./scripts/check_prereq.sh",
     "run:dotfiles": "./scripts/setup/dotfiles.sh",
     "run:settings": "./scripts/settings.sh",

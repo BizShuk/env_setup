@@ -10,7 +10,6 @@
 ├── README.todo                    # 待辦 + 已完成 Archive
 ├── AGENTS.md
 ├── GEMINI.md -> CLAUDE.md
-├── run.sh                         # 唯一 symlink 入口 + IDE profile 套用
 ├── ecosystem.config.js            # pm2 cron 任務
 ├── package.json                   # 唯一任務清單 (lint / test / clean / ci)
 ├── .claudeignore
@@ -68,7 +67,7 @@
 │   │   ├── go.sh / nodejs.sh / node_nvm.sh / pnpm.sh / uv.sh / vim.sh / vscode.sh / git_secret.sh
 │   │   ├── openssl.{sh,mac.sh,ubuntu.sh} / git.{sh,ubuntu.sh}
 │   │   └── uninstall/             # wizard.sh + codex.{uninstall.sh,mac.uninstall.sh}
-│   ├── link.sh                    # 根層 run.sh 軟連結入口
+│   ├── run.sh                     # 唯一 symlink 入口 + IDE profile 套用
 │   ├── settings.sh -> ../bin/settings.sh  # 共用設定與 OS 分派函式
 │   ├── test_bash_plugin.sh        # .bash_plugin 區塊替換單元測試
 │   ├── test_docker_install.sh     # Docker 容器隔離安裝與命令驗證測試
@@ -103,14 +102,12 @@
 │   ├── uninstall/                 # Codex 移除
 │   │   └── codex.sh
 │   └── README.md
-├── pkg/                           # 第三方 source + 樣板
-│   ├── libgit2.sh                 # libgit2 helper (submodule pkg/libgit2 需自行 init)
-│   ├── mac/
-│   │   ├── setup.sh / globalp.plist / README.md
-│   │   ├── LaunchAgents/          # plist 樣板
-│   │   └── applescript/           # toggleFn.scpt
-│   ├── sysctl/pf.conf             # PF firewall 樣板 (其餘樣板見 docs/templates/sysctl/)
-│   └── README.md
+├── config/                        # dotfiles, IDE profile 與 macOS / sysctl 樣板
+│   ├── bash/                      # dotfiles, settings.sh, .golangci.yml
+│   ├── vscode/                    # IDE profile 與 extension manifest
+│   ├── mac/                       # setup.sh / globalp.plist / LaunchAgents / applescript
+│   ├── sysctl/                    # PF firewall 樣板 (pf.conf)
+│   └── sshd_config                # SSH server 強化設定
 ├── docs/
 │   ├── bin_index.md               # bin/ 完整索引 (單一擁有者)
 │   ├── terminology.md             # 術語表
@@ -145,7 +142,7 @@
 - **`~/.bash_plugin` 寫入全面落實 idempotent 區塊替換**：所有安裝腳本 (`brew.mac.sh`, `go.sh`, `node_nvm.sh`, `pnpm.sh`, `openssl.mac.sh`, `bootstrap.mac.sh`, `ctags.mac.sh`) 統一透過 `scripts/_lib_bash_plugin.sh` 的 `update_bash_plugin_block` 管理。設定以 `# >>> env_setup <component> >>>` / `# <<< env_setup <component> <<<` marker 包夾，重跑時先刪除舊區塊與歷史未標記行再以原子方式覆寫，避免重複追加造成 PATH 膨脹與版本衝突。
 - **`config/bash/settings.sh` 為唯一環境變數入口**：所有腳本 `source settings.sh` 取得 `USER_BIN`、`REPO_DIR`、`REPO_SCRIPTS`、`OS`、`ARCH`、`KERNEL_NAME` 等；個人敏感值 (`passwd`/`email`/`token`) 改由 `~/.config/env_setup/settings.private.sh` 提供 (git-ignored)。
 - **`~/bin` symlink 到 `bin/`**：在 `settings.sh` 內 `[ ! -e "$USER_BIN" ] && ln -s "$USER_PROJECT/env_setup/bin" "$USER_BIN"`，新工具直接落入 `bin/<area>/<tool>` 即可被 `PATH` 找到。
-- **IDE profile 由 `run.sh` 依 OS 綁定**：把 `config/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 連結到 VSCode (`Code/User`) 目錄。
+- **IDE profile 由 `scripts/run.sh` 依 OS 綁定**：把 `config/vscode/{settings,keybindings,tasks}.json` 與 `snippets` 連結到 VSCode (`Code/User`) 目錄。
 - **`package.json` 是唯一任務清單**：`pnpm run ci` = `lint` → `test`，統一透過 pnpm scripts 管理所有安裝、同步、探測與生命週期任務；`lint` 透過 `bash -n` 靜態語法檢查驗證 `scripts/` 與 `bin/` 所有腳本；`clean` 僅清除日誌與暫存廢棄檔，安全保留 `tmp/` 目錄與符號連結。
 - **pnpm 是唯一 node package manager**：`scripts/setup/node_nvm.sh` 在裝完 Node.js 後即從每個 runtime 版本移除 `npm` / `npx` / `corepack`，`scripts/setup/pnpm.sh` 再以 standalone binary 安裝鎖版 pnpm 並在 `~/.local/bin` 放 `npm` symlink 與 `npx` (`pnpm dlx`) wrapper, 讓非互動 shell 也轉導到 pnpm；`scripts/check_prereq.sh` 會在 npm 仍留在 PATH 時提出警告，`scripts/cleanup/node.sh` 則直接刪除 `~/.npm` 殘留快取而非呼叫已不存在的 `npm cache clean`。
 - **pm2 為唯一排程器**：`ecosystem.config.js` 集中所有 cron 任務，namespace = `Local`；所有任務統一以 `./scripts/<domain>/<tool>.sh` 或 `./bin/<area>/<tool>` 全路徑註冊，包含磁碟清理 preview、Go build / module cache 清理、macOS 安全稽核、硬體與 I/O 探測、備份狀態檢測以及網路拓撲探測等全套非安裝類檢查任務；排程於離峰時段分散執行（週一至週六各時段），避免資源與網路競爭。
@@ -164,7 +161,7 @@
 | 業務領域 (Domain)                                 | 套件/模組 (Package/Module)                                                                                                | 進入點 (Entry Point)                                                             |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | 機器初始化與開發工具安裝 (Machine Bootstrap & Tooling Install) | `scripts/setup/`, `config/bash/settings.sh`                                                                                  | `pnpm run run:install`, `pnpm run install:<os>`, `pnpm run install:<package>`, `./scripts/setup/bootstrap.sh` |
-| 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap) | `run.sh`, `config/bash/`, `config/vscode/`                                                                                   | `./run.sh` (含 `link_ide_config()` 函式)                                         |
+| 使用者與 IDE 設定軟連結 (User Config & IDE Symlink Bootstrap) | `scripts/run.sh`, `config/bash/`, `config/vscode/`                                                                           | `./scripts/run.sh` (含 `link_ide_config()` 函式)                                 |
 | 硬體與系統狀態偵測 (Hardware & System Probe)      | `scripts/system/`                                                                                                         | `pnpm run run:system:show`, `pnpm run run:system:<information>`, `pnpm run run:system:disk-verify`；純腳本：`scripts/system/*.sh` |
 | 開發環境清單同步 (Development Manifest Sync)      | `scripts/backup/`, `scripts/Brewfile`, `config/vscode/vscode_extension_list.txt`                                          | `pnpm run run:dump:brew`, `pnpm run run:dump:vscode`；純腳本：`scripts/backup/{brew,vscode}.sh` |
 | IDE 擴充套件同步 (IDE Extension Sync)             | `scripts/setup/vscode.sh`, `config/vscode/vscode_extension_list.txt`                                                      | `pnpm run install:vscode`；純腳本：`scripts/setup/vscode.sh` |
@@ -206,7 +203,7 @@
 
 ### 測試 (Test)
 
-- `./run.sh` 驗證 symlink 全部建立
+- `./scripts/run.sh` 驗證 symlink 全部建立
 - `pnpm run lint` 驗證 `scripts/` 與 `bin/` 所有 `.sh` 腳本之語法正確性 (`bash -n`)
 - `pnpm test` 執行 `scripts/test_bash_plugin.sh` 驗證區塊替換 idempotent 單元測試
 - `pnpm run test:docker` 於隔離的 Ubuntu 容器中驗證完整 toolchain 安裝與命令驗證（需本機 Docker 或 Colima 運作中）

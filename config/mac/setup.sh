@@ -9,7 +9,7 @@ set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../config/bash/settings.sh"
 
 if [ "${OS:-$(uname -s | tr '[:upper:]' '[:lower:]')}" != "darwin" ]; then
-    echo "Notice: pkg/mac/setup.sh requires macOS. Skipping."
+    echo "Notice: config/mac/setup.sh requires macOS. Skipping."
     exit 0
 fi
 

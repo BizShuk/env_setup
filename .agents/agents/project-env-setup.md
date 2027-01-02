@@ -28,7 +28,7 @@ skills: [agent-spec]
 負責:
 
 - `scripts/<domain>/` 安裝腳本
-- `run.sh` 的 dotfiles 軟連結
+- `scripts/run.sh` 的 dotfiles 軟連結
 - `config/bash/settings.sh` 共用變數 (`USER_BIN`, `REPO_SCRIPTS`, `ARCH`)
 
 不負責:

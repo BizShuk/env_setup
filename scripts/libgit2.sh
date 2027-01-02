@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source ../bin/settings.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../config/bash/settings.sh"
 
 
 

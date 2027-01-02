@@ -1,6 +1,6 @@
-# pkg/mac — macOS 樣板與設定樣本
+# config/mac — macOS 樣板與設定樣本
 
-`pkg/mac/` 裝載 macOS 專用樣板資源, 給 `scripts/mac/` 內工具 (cleanup / audit / keyboard shortcuts / launch 稽核) 使用。
+`config/mac/` 裝載 macOS 專用樣板資源, 給 `scripts/mac/` 內工具 (cleanup / audit / keyboard shortcuts / launch 稽核) 使用。
 
 ## 內容
 

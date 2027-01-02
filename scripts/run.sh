@@ -12,8 +12,8 @@ set -e
 # ----------------------------------------------------------------------------
 # Environment: config/bash/settings.sh is the single source of REPO_DIR
 # ----------------------------------------------------------------------------
-# shellcheck source=config/bash/settings.sh
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/config/bash/settings.sh"
+# shellcheck source=../config/bash/settings.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../config/bash/settings.sh"
 
 # ----------------------------------------------------------------------------
 # Pre-flight: install Superset default tools (pm2, skills, dux, ...)

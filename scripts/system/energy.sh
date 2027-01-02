@@ -85,8 +85,8 @@ while [ $# -gt 0 ]; do
 done
 
 if [ "$OS" != "darwin" ]; then
-    echo "Error: energy.sh 只支援 macOS (darwin), 目前為 '${OS}'" >&2
-    exit 1
+    echo "Notice: energy.sh requires macOS (darwin), current: '${OS}'. Skipping."
+    exit 0
 fi
 
 case "$SORT_KEY" in

@@ -33,7 +33,7 @@ flowchart LR
     subgraph core [核心業務 Core]
         B1[scripts/* OS installer]
         B2[config/bash/settings.sh 共用變數]
-        B3[run.sh symlink 重建]
+        B3[scripts/run.sh symlink 重建]
         B4[env_setup system 硬體偵測]
         B5[env_setup cleanup 與 scripts/mac/* 稽核]
         B6[env_setup network 網路掃描]
